@@ -1,26 +1,26 @@
 ---
 name: uber-notebook
 description: >
-  Save, find, read and add to the user's notes in Uber Notebook, the notes app in the
+  Save, find, read and add to the user's notes in Grab Notebook (formerly Uber Notebook), the notes app in the
   Omarchy shell (its Pages: a tree of pages made of blocks). Use when the user asks
   to write something down, save or keep a note, a plan, summary, list, checklist or
   meeting notes, set a reminder in their notes, add to an existing page, or look
-  something up in their notes, or work with their Uber Notebook calendar, People
+  something up in their notes, or work with their Grab Notebook calendar, People
   (contacts), boards, pictures and galleries, templates, settings, page history,
   notebooks, profiles (notes kept apart: personal, work, a client, the demo),
-  backups (back up, restore) or Uber Notebook's version and updates.
-  Triggers: note, notes, Uber Notebook, profile, backup, "save this",
+  backups (back up, restore) or Grab Notebook's version and updates.
+  Triggers: note, notes, Grab Notebook, profile, backup, "save this",
   "write it down", "add to my notes", "put it in my notes", "remind me",
   "what did I write about", "my Inbox".
 ---
 
-# Uber Notebook
+# Grab Notebook
 
-Uber Notebook runs inside the Omarchy shell. Work with it only through
+Grab Notebook runs inside the Omarchy shell. Work with it only through
 `omarchy-shell uber-notebook <command>`: the app does every write, so a page shows up
 in its window as you add it, and its links and reminders work. Read and change
 notes only with those commands: don't open the folders the notes are kept in
-(each profile has its own), or Uber Notebook's own files and code. This skill
+(each profile has its own), or Grab Notebook's own files and code. This skill
 says everything its commands and its Markdown can do; `help` lists the commands.
 
 Every command prints JSON (`{"ok": false, "error": "..."}` when it can't),
@@ -89,12 +89,12 @@ except `read`, which prints the page as Markdown.
 | `omarchy-shell uber-notebook notebook <id>` | a notebook's pages in order: `[{id, n, title, day, text}]` (`text`: its first words) |
 | `omarchy-shell uber-notebook readNotebook <id> <page id>` | a notebook's page as Markdown |
 | `omarchy-shell uber-notebook addToNotebook <id> <file.md>` | a new page at the end of a notebook (headings, lists, to-dos, quotes, paragraphs) |
-| `omarchy-shell uber-notebook open <id>` | shows the page in Uber Notebook's window |
+| `omarchy-shell uber-notebook open <id>` | shows the page in Grab Notebook's window |
 | `omarchy-shell uber-notebook preferences` | every setting: `[{key, value, kind, choices, range}]` |
 | `omarchy-shell uber-notebook set <key> <value>` | changes a setting (checked as Settings does): `set scrollSpeed faster`, `set paper grid`, `set colorPage "#1e1e2e"`; a list as names with commas: `set sidebarHidden "calendar,trash"` (what Pages' sidebar leaves out: `search`, `calendar`, `library`, `people`, `today`, `favorites`, `projects`, `tags`, `import`, `templates`, `archive`, `trash`; `""` puts everything back), `set sidebarFolded "projects,tags"` (its sections folded). Only when the user asks |
 | `omarchy-shell uber-notebook profiles` | the user's profiles (notes kept apart): `[{id, name, folder, open, demo}]`; every other command works on the open one |
 | `omarchy-shell uber-notebook profile "<name or id>"` | opens another profile. Only when the user asks (say which one you're in when it matters) |
-| `omarchy-shell uber-notebook addProfile "<name>" "<folder>" true\|false` | a new profile; `""` folder for `~/Documents/Uber Notebook <name>` (an empty folder starts fresh; one with Uber Notebook's notes opens them); `true` opens it. It starts empty, with the templates |
+| `omarchy-shell uber-notebook addProfile "<name>" "<folder>" true\|false` | a new profile; `""` folder for `~/Documents/Uber Notebook <name>` (an empty folder starts fresh; one with Grab Notebook's notes opens them); `true` opens it. It starts empty, with the templates |
 | `omarchy-shell uber-notebook renameProfile "<name or id>" "<new name>"` | a profile's name |
 | `omarchy-shell uber-notebook profileFolder "<name or id>" "<folder>"` | a profile's notes looked for in another folder (nothing is moved) |
 | `omarchy-shell uber-notebook removeProfile "<name or id>"` | takes a profile off the list (not the open one); its notes stay in their folder. Only when the user asks |
@@ -116,12 +116,12 @@ same command again in a moment": the file is read for it first (only a plain
 file, not a link): run the same command again. So does a page just after Uber
 Notebook starts ("reading that page first"): run it again.
 
-Working in Uber Notebook's panel (the prompt says so, and names your working
+Working in Grab Notebook's panel (the prompt says so, and names your working
 folder): write the file with your file-writing tool, in that folder, and give
 its full path. There the commands go under their panel name: run each as
 `omarchy-shell uber-notebook-agent <command> ...` (the same commands and
 arguments as below); they read and change the user's notes, as asked; not
-Uber Notebook's settings, profiles or backups. Taking things away (`trash`,
+Grab Notebook's settings, profiles or backups. Taking things away (`trash`,
 `removeContact`, `removeEvent`, `removeTag`, an `editContact` that empties
 a field or removes a phone or email, an `editEvent` that empties its place
 or notes) asks the user in the panel
@@ -141,7 +141,7 @@ omarchy-shell uber-notebook add "" "$f"
 rm -f "$f"
 ```
 
-Markdown becomes Uber Notebook's blocks: headings, paragraphs, bulleted and numbered
+Markdown becomes Grab Notebook's blocks: headings, paragraphs, bulleted and numbered
 lists (nested), `- [ ]` and `- [x]` to-dos, code blocks with their language,
 quotes, `> [!NOTE]` callouts, **bold**, *italic*, ~~struck~~, `code`, links, and:
 
@@ -159,7 +159,7 @@ quotes, `> [!NOTE]` callouts, **bold**, *italic*, ~~struck~~, `code`, links, and
 ## Making a page look good
 
 When the user asks for a page to look better (clearer, more beautiful, more
-organized), use what Uber Notebook shows well. All of it goes in the Markdown
+organized), use what Grab Notebook shows well. All of it goes in the Markdown
 you `replace`, `insertAfter` or `append`, or is one command:
 
 - Structure: `#`, `##`, `###` headings, short paragraphs, bulleted and
@@ -281,7 +281,7 @@ card on a board, use `board` (it keeps the board's colors), not `replace`.
 ## Mind maps
 
 When the user asks for a mind map, write it as a `mindmap` code block and
-Uber Notebook draws it as one: the topic on the first line, each idea on a line of
+Grab Notebook draws it as one: the topic on the first line, each idea on a line of
 its own, indented two spaces under the idea it branches from.
 
 ````markdown
@@ -302,7 +302,7 @@ line: `Marketing {red}`, `Marketing {blue background}`, or both,
 `Marketing {red, yellow background}`. The colors are gray, brown, orange,
 yellow, green, blue, purple, pink and red, which follow the user's light or
 dark theme, or any hex color (`{#ff8800}`, `{#1e66f5 background}`), which
-stays as it is; Uber Notebook makes text readable on any background that has no
+stays as it is; Grab Notebook makes text readable on any background that has no
 text color of its own. A main idea's color (its
 background's, else its text's) colors its whole branch, so color the main
 ideas when the user asks for a colored map; with none, each branch gets a
@@ -385,7 +385,7 @@ Ctrl+S or Ctrl+C.
 ## Footnotes
 
 A footnote is `[^1]` where it belongs, with `[^1]: its words` at the end of
-the file, or `^[its words]` right there. Uber Notebook numbers them down the
+the file, or `^[its words]` right there. Grab Notebook numbers them down the
 page (the same words twice are one footnote) and lists them at its end.
 A footnote's words are plain text: Markdown's marks in them (`*italics*`,
 `**bold**`) are dropped, and a link becomes its words with its address after.
@@ -394,11 +394,11 @@ block at a time, as `^[its words]`.
 
 ## Tables
 
-A Markdown table is a table in Uber Notebook, its first row the header row. A
+A Markdown table is a table in Grab Notebook, its first row the header row. A
 cell can have **bold**, *italic*, links and `<br>` for a new line in it.
 `read` and `blocks` give a table back as Markdown (`blocks`: its `text`); to
 change one, `replace` its block with the whole table as you want it. Cell
-colors are set in Uber Notebook and aren't in the Markdown, so replacing a colored
+colors are set in Grab Notebook and aren't in the Markdown, so replacing a colored
 table takes its colors off: say so when you do.
 
 ```markdown
@@ -412,12 +412,12 @@ table takes its colors off: say so when you do.
 
 A page can have sketches (drawings the user made). `blocks` lists one as
 type `sketch`, text `(a drawing)`, and `read` as `*(A sketch, drawn in
-Uber Notebook)*`. You can't draw one or see what's in it; don't `replace` a sketch's
+Grab Notebook)*`. You can't draw one or see what's in it; don't `replace` a sketch's
 block unless the user asks for the drawing to go.
 
 ## Audio notes
 
-A page can have audio notes (recordings the user made in Uber Notebook). `blocks`
+A page can have audio notes (recordings the user made in Grab Notebook). `blocks`
 lists one as type `audio`, with `src` (its file in `Pages/assets`),
 `duration` (seconds) and `text`: what was said in it, as voxtype wrote it
 out, or `(an audio note, 1:42, not written out)`. `read` shows it as a link
@@ -488,7 +488,7 @@ page they have), and give it a `description` so it reads well in Templates.
 
 `preferences` lists every setting with its value and what it can be
 (`choices`, or a `range`); `set <key> <value>` changes one, as the Settings
-panel would (Uber Notebook's window follows at once). Change settings only when
+panel would (Grab Notebook's window follows at once). Change settings only when
 the user asks ("scroll faster" is `set scrollSpeed faster`; the colors
 `colorSidebar`, `colorPage`, `colorCards`, `colorText` take a hex, `""` for
 the theme's). Profiles have their own commands (`profiles`, `addProfile`...),
@@ -506,7 +506,7 @@ folder; use it only when the user asks, and tell them the new profiles'
 names (`profiles`).
 
 "Is there a new version?" is `checkUpdate`, then `appVersion` a few seconds
-later; `releaseNotes` says what's in it. Uber Notebook doesn't install
+later; `releaseNotes` says what's in it. Grab Notebook doesn't install
 updates: tell the user the command in `update`, to run in a terminal (it shows
 what changes and asks before it applies them).
 
@@ -517,7 +517,7 @@ one as type `meeting`, with `title`, `duration` (seconds) and `text`: who
 said what, a turn a line (`Sam (0:12): The notes are done.`; "You" is the
 user, "Remote" the other side of a call unless they named them), or
 `(a meeting recorded with voxtype, not written out yet)` while it's going.
-When the user asks you to summarize a meeting (Uber Notebook's Summarize button
+When the user asks you to summarize a meeting (Grab Notebook's Summarize button
 asks you this way), read it and put right after its block: a short summary,
 the decisions, and the action items as to-dos (`- [ ] Sam: screenshots by
 Thursday`). Don't change or `replace` the meeting block itself.
@@ -570,21 +570,21 @@ every change until it's unlocked; unlock one only when the user asks.
 
 ## Notebooks
 
-Besides Pages, Uber Notebook has Notebooks: handwritten-style notebooks on a
+Besides Pages, Grab Notebook has Notebooks: handwritten-style notebooks on a
 shelf (a journal, say). `notebooks`, `notebook <id>` and `readNotebook` read
 them; `addToNotebook` adds a page at the end of one. A notebook's page holds
 simple blocks (headings, lists, to-dos, quotes, paragraphs), not boards or
 tables. Write in a notebook only when the user names it.
 
-## When Uber Notebook asks you
+## When Grab Notebook asks you
 
-The user can ask you from inside Uber Notebook ("Ask agent", Ctrl+J). The prompt
+The user can ask you from inside Grab Notebook ("Ask agent", Ctrl+J). The prompt
 names the page and what they picked: blocks by id, the words they selected
 (in a block, by its id), or an empty line by its block id, which is where your
 writing goes (`replace` that block). Read what you need with `blocks` or
 `read`, make the change, and say what you did.
 
-Or they asked for a new page: Uber Notebook has made it (empty, and open in
+Or they asked for a new page: Grab Notebook has made it (empty, and open in
 front of them) and the prompt gives its id. Write it there: `rename` it to say
 what it is, an `icon` if one fits, and `append` what goes on it. Don't `add`
 another page, and don't append to an existing one instead (the "look before
@@ -592,7 +592,7 @@ you write" rule doesn't apply: they chose a new page).
 
 They can reply in the panel, and their reply comes to you in the same
 conversation (now, or later: each page keeps its conversation, even after
-Uber Notebook starts again): just their words, or first where they are now
+Grab Notebook starts again): just their words, or first where they are now
 when that's changed ("I'm on another page now: … (page id …)", the blocks or words
 they've picked since). If you need something from them to do it well (which
 city, which pages), ask in your answer and stop: they'll reply.
@@ -606,9 +606,9 @@ city, which pages), ask in your answer and stop: they'll reply.
 - Tell the user the page's title and where it went (`path`).
 - Never `trash` a page unless the user asked for that page to go.
 - A locked page can't be changed: say so, and don't work around it.
-- Uber Notebook keeps the page as it was (its *Page history*) before each change
+- Grab Notebook keeps the page as it was (its *Page history*) before each change
   you make, so the user can put it back; still, change only what was asked.
 - If a command says the pages aren't loaded yet, or omarchy-shell isn't
   running, wait a moment and try once more. Don't fall back to editing files.
-- Don't read Uber Notebook's code or its notes' files to learn what it can
+- Don't read Grab Notebook's code or its notes' files to learn what it can
   do: this skill and `help` say it all, and the commands are quicker.

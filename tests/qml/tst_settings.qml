@@ -6,7 +6,7 @@ import "../../Settings.js" as Settings
 import "../../Backups.js" as Backups
 
 // Settings in sections (each its own; the list at the left), the sidebar's
-// foot (who makes Uber Notebook, on X; a newer version, a click from its notes),
+// foot (who makes Grab Notebook, on X; a newer version, a click from its notes),
 // the update check (up to date, a newer one, none yet, GitHub out of reach;
 // updating, or the command to copy), and backups: made (this profile, all
 // of them; the backup folder left out), listed, automatic ones (the oldest
@@ -373,7 +373,7 @@ Item {
       click(reach(named(win(), "backupNow")))
       tryVerify(function() { return backups.list.length === 1 }, 2000, "made, and listed")
       var b = backups.list[0]
-      verify(/^Uber Notebook Personal \d{4}-\d{2}-\d{2} \d{4}\.tar\.gz$/.test(b.name), b.name)
+      verify(/^Grab Notebook Personal \d{4}-\d{2}-\d{2} \d{4}\.tar\.gz$/.test(b.name), b.name)
       compare(b.path, "/tmp/Documents/Uber Notebook Backups/" + b.name, "in the backup folder")
       var held = JSON.parse(String(files.disk[b.path]).slice(9))
       compare(held.manifest.profiles.map(function(p) { return p.name }), ["Personal"])
@@ -412,10 +412,10 @@ Item {
       var dir = "/tmp/Documents/Uber Notebook Backups/"
       var day = 24 * 3600
       var t0 = Date.now() / 1000 - 10 * day
-      files.disk[dir + "Uber Notebook Mine 2026-01-01 0900.tar.gz"] = "mine"
-      files.mtimes[dir + "Uber Notebook Mine 2026-01-01 0900.tar.gz"] = t0 - day
+      files.disk[dir + "Grab Notebook Mine 2026-01-01 0900.tar.gz"] = "mine"
+      files.mtimes[dir + "Grab Notebook Mine 2026-01-01 0900.tar.gz"] = t0 - day
       for (var i = 0; i < 5; i++) {
-        var n = dir + "Uber Notebook 2026-09-0" + (i + 1) + " 0900 (automatic).tar.gz"
+        var n = dir + "Grab Notebook 2026-09-0" + (i + 1) + " 0900 (automatic).tar.gz"
         files.disk[n] = "auto " + i
         files.mtimes[n] = t0 + i * day
       }
@@ -425,8 +425,8 @@ Item {
       service.setSettings({ backupEvery: "daily", backupKeep: 3 })
       backups.automaticNow()
       tryVerify(function() { return backups.list.filter(function(b) { return b.automatic }).length === 3 }, 2000, "made one, cleared the oldest out")
-      verify(files.disk[dir + "Uber Notebook Mine 2026-01-01 0900.tar.gz"] !== undefined, "yours: never")
-      verify(files.trashed.indexOf(dir + "Uber Notebook 2026-09-01 0900 (automatic).tar.gz") >= 0, "to the trash")
+      verify(files.disk[dir + "Grab Notebook Mine 2026-01-01 0900.tar.gz"] !== undefined, "yours: never")
+      verify(files.trashed.indexOf(dir + "Grab Notebook 2026-09-01 0900 (automatic).tar.gz") >= 0, "to the trash")
       var newest = backups.list.filter(function(b) { return b.automatic })[0]
       compare(JSON.parse(String(files.disk[newest.path]).slice(9)).manifest.profiles.length, 2, "every profile")
       // Not due again for a day.
@@ -622,7 +622,7 @@ Item {
       service.setSettings({ codexModel: "", codexEffort: "" })
     }
 
-    // The sites agents may have Uber Notebook contact without asking: listed
+    // The sites agents may have Grab Notebook contact without asking: listed
     // under AI, each taken back with Remove.
     function test_10b_sites_agents_may_contact() {
       fresh()
@@ -631,7 +631,7 @@ Item {
       tryVerify(function() { return panel() !== null && findAll(win(), function(it) { return it.objectName === "aiPermission" && it.visible }, []).length === 2 }, 1000, "both listed")
       var rows = findAll(win(), function(it) { return it.objectName === "aiPermission" && it.visible }, [])
       compare(rows[0].label, "docs.example.org")
-      compare(rows[0].note, "Grok may contact it without asking (or have Uber Notebook do so, for a link)")
+      compare(rows[0].note, "Grok may contact it without asking (or have Grab Notebook do so, for a link)")
       click(reach(named(rows[0], "aiPermissionRemove")))
       compare(JSON.stringify(service.settings.agentPermissions), JSON.stringify([{ agent: "claude", action: "contact", target: "e.org" }]), "taken back, only that one")
       // Any command, without asking: off unless you turn it on, for that agent only.
@@ -706,7 +706,7 @@ Item {
       tryVerify(function() { return backups.list.length === 1 }, 2000)
       var listed = JSON.parse(api.backupList())
       compare(listed.backups.length, 1)
-      verify(/^Uber Notebook Personal/.test(listed.backups[0].name))
+      verify(/^Grab Notebook Personal/.test(listed.backups[0].name))
       compare(listed.folder, "~/Documents/Uber Notebook Backups")
       compare(JSON.parse(api.backup("Nobody")).ok, false)
       compare(JSON.parse(api.restoreBackup("relative.tar.gz", "")).ok, false, "a full path")

@@ -29,9 +29,9 @@ check("names", () => {
   assert.equal(T.href("Caf\u00e9 Ideas"), "", "no spaces");
   assert.equal(T.href("Caf\u00e9"), "uber-notebook://tag/caf%C3%A9");
   assert.equal(T.of("uber-notebook://tag/caf%C3%A9"), "caf\u00e9");
-  assert.equal(T.of("uber-notebook://tag/Idea"), "", "only names as Uber Notebook writes them");
+  assert.equal(T.of("uber-notebook://tag/Idea"), "", "only names as Grab Notebook writes them");
   assert.equal(T.of("uber-notebook://page/x"), "");
-  assert.ok(Html.isInternal(T.href("idea")), "a link Uber Notebook keeps");
+  assert.ok(Html.isInternal(T.href("idea")), "a link Grab Notebook keeps");
   assert.ok(Html.isInternal(T.href("caf\u00e9/x")));
 });
 

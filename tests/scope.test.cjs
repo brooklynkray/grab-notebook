@@ -1,4 +1,4 @@
-// Checks what an agent working in the panel may do through Uber Notebook's
+// Checks what an agent working in the panel may do through Grab Notebook's
 // commands while it works (Scope.js).
 // Usage (from the plugin directory): node tests/scope.test.cjs
 
@@ -99,11 +99,11 @@ check("a file from outside its folders: asked about, then taken once you've said
   assert.equal(Scope.check(yes, "append", [A, "/usr/share/pixmaps/a.png"]), "", "any command that takes it");
 });
 
-check("Uber Notebook itself: not while it works", () => {
+check("Grab Notebook itself: not while it works", () => {
   for (const [cmd, args] of [["set", ["paper", "grid"]], ["mirror", []], ["profile", ["Work"]], ["addProfile", ["Work", ""]],
     ["renameProfile", ["Work", "Job"]], ["profileFolder", ["Work", "/x"]], ["removeProfile", ["Work"]], ["demo", []], ["restartDemo", []],
     ["backup", ["all"]], ["restoreBackup", ["/x.tar.gz", "true"]], ["installUpdate", []], ["someNewCommand", [A]]]) {
-    assert.match(Scope.check(scope(), cmd, args), /^not while Claude Code is working.*not Uber Notebook's settings, profiles or backups/, cmd);
+    assert.match(Scope.check(scope(), cmd, args), /^not while Claude Code is working.*not Grab Notebook's settings, profiles or backups/, cmd);
   }
 });
 
@@ -111,9 +111,9 @@ check("by who calls: yours as always, the panel's agent's by its rules, and none
   const s = scope();
   assert.equal(Scope.forCaller(false, s, "set", ["paper", "grid"]), "", "yours (a script, a terminal's agent): as always, an agent working or not");
   assert.equal(Scope.forCaller(false, s, "append", [A, "/tmp/x.md"]), "", "files from anywhere");
-  assert.match(Scope.forCaller(true, s, "set", ["paper", "grid"]), /not Uber Notebook's settings/);
+  assert.match(Scope.forCaller(true, s, "set", ["paper", "grid"]), /not Grab Notebook's settings/);
   assert.equal(Scope.forCaller(true, s, "append", [A, dir + "/a.md"]), "");
-  assert.match(Scope.forCaller(true, null, "read", [A]), /no agent is working in Uber Notebook's panel/, "the panel's name, none working: nothing");
+  assert.match(Scope.forCaller(true, null, "read", [A]), /no agent is working in Grab Notebook's panel/, "the panel's name, none working: nothing");
   assert.ok(!/omarchy-shell uber-notebook\b(?!-)/.test(Scope.forCaller(true, null, "read", [A])), "and it doesn't point an agent at yours");
 });
 

@@ -20,7 +20,7 @@ var SECTIONS = [
     "rows": [
      [
       "Super+N",
-      "Open or close Uber Notebook, from anywhere (or click the notebook in the top bar).",
+      "Open or close Grab Notebook, from anywhere (or click the notebook in the top bar).",
       ""
      ],
      [
@@ -70,12 +70,12 @@ var SECTIONS = [
      ],
      [
       "Ctrl+/ or F1",
-      "This Help, from anywhere in Uber Notebook.",
+      "This Help, from anywhere in Grab Notebook.",
       "Ctrl+? where / needs Shift."
      ],
      [
       "Choose what to turn on",
-      "Opens once, the first time: the Uber Notebook skill for Claude Code, Codex and other agents, and reminder details in notifications. Both are off till you turn them on.",
+      "Opens once, the first time: the Grab Notebook skill for Claude Code, Codex and other agents, and reminder details in notifications. Both are off till you turn them on.",
       "While one's off, a strip over Pages has Turn on and Dismiss. The skill is in Settings → AI too, and reminder details in Settings → Notifications."
      ]
     ]
@@ -93,7 +93,7 @@ var SECTIONS = [
     "rows": [
      [
       "Super+N",
-      "Open or close Uber Notebook from anywhere on the desktop",
+      "Open or close Grab Notebook from anywhere on the desktop",
       "You can change it, or clear it to turn it off, in Settings → General → Shortcuts. It is not registered when another Hyprland binding already uses those keys, and Settings names that binding. When Hyprland's bindings can't be read, neither shortcut is registered. A shortcut needs a modifier unless the key is F1-F24 or an XF86 media key."
      ],
      [
@@ -444,7 +444,7 @@ var SECTIONS = [
      [
       "Enter",
       "Write in the first picked block. If it's a picture, show it large",
-      "In Pages, the picture opens in Uber Notebook's own viewer. In a notebook, it opens in its own app."
+      "In Pages, the picture opens in Grab Notebook's own viewer. In a notebook, it opens in its own app."
      ]
     ]
    },
@@ -898,7 +898,7 @@ var SECTIONS = [
      ],
      [
       "Esc",
-      "Put Uber Notebook away (hide the window)",
+      "Put Grab Notebook away (hide the window)",
       "Only on the shelf. Esc does not hide the window in Pages or in an open notebook."
      ]
     ]
@@ -1684,7 +1684,7 @@ var SECTIONS = [
      ],
      [
       "/image",
-      "Adds a picture from Uber Notebook's picture picker (Pictures, Downloads, Desktop, Home) or 'The file dialog…'",
+      "Adds a picture from Grab Notebook's picture picker (Pictures, Downloads, Desktop, Home) or 'The file dialog…'",
       ""
      ],
      [
@@ -2095,7 +2095,7 @@ var SECTIONS = [
     "rows": [
      [
       "Templates at the sidebar's foot",
-      "Shows every template as a card, yours first, then Uber Notebook's. Click one to make a new page from it",
+      "Shows every template as a card, yours first, then Grab Notebook's. Click one to make a new page from it",
       ""
      ],
      [
@@ -2203,8 +2203,8 @@ var SECTIONS = [
     "rows": [
      [
       "Click the notebook icon in the Omarchy top bar (or Super+N)",
-      "Opens or closes Uber Notebook",
-      "Super+N is the default; change it in Settings → General → Shortcuts. The icon's tooltip shows the shortcut and says 'right-click for a quick note'. Settings → General → Window → Show Uber Notebook in the top bar hides the icon."
+      "Opens or closes Grab Notebook",
+      "Super+N is the default; change it in Settings → General → Shortcuts. The icon's tooltip shows the shortcut and says 'right-click for a quick note'. Settings → General → Window → Show Grab Notebook in the top bar hides the icon."
      ],
      [
       "Right-click the notebook icon in the top bar",
@@ -2217,7 +2217,7 @@ var SECTIONS = [
     "title": "Sidebar",
     "rows": [
      [
-      "Click 'Uber Notebook' (the app name) at the top of the sidebar or the shelf",
+      "Click 'Grab Notebook' (the app name) at the top of the sidebar or the shelf",
       "Opens Settings at About",
       ""
      ],
@@ -2574,7 +2574,7 @@ var SECTIONS = [
      ],
      [
       "omarchy-shell uber-notebook-agent <command> ...",
-      "The same commands under a second name, used only by the agent working in Uber Notebook's panel (Claude Code, Grok or Codex). It can read and change your notes but not Uber Notebook's settings, profiles or backups. When no agent is working in the panel, the commands that are checked refuse.",
+      "The same commands under a second name, used only by the agent working in Grab Notebook's panel (Claude Code, Grok or Codex). It can read and change your notes but not Grab Notebook's settings, profiles or backups. When no agent is working in the panel, the commands that are checked refuse.",
       "toggle, show, hide, search, shelf, pages, calendar, open, settings and status skip the scope check, so they work under this name at any time. While the agent is being stopped, it can't change anything."
      ],
      [
@@ -2594,13 +2594,13 @@ var SECTIONS = [
      ],
      [
       "A panel-agent link (bookmark, setLink)",
-      "The card keeps just the link. Uber Notebook reads the site's page for a title and picture only if you allowed that site, and otherwise asks in the panel: Allow once, Always for <site>, or No.",
+      "The card keeps just the link. Grab Notebook reads the site's page for a title and picture only if you allowed that site, and otherwise asks in the panel: Allow once, Always for <site>, or No.",
       "Only https links are read for the agent. Other links stay link-only until you refresh the card."
      ],
      [
-      "Settings → AI → Enable Uber Notebook skill",
-      "On, while Uber Notebook runs, its skill is linked as uber-notebook into ~/.agents/skills, ~/.claude/skills, ~/.codex/skills, ~/.hermes/skills and ~/.pi/agent/skills, so Claude Code, Codex and other agents know the commands, wherever you use them. Off (the default), its own links are removed. They're removed when it stops, too.",
-      "A link is only made where the folder exists and nothing called uber-notebook is already there. Only its own links are removed. The panel agent, and agents started from Uber Notebook, are given the skill either way."
+      "Settings → AI → Enable Grab Notebook skill",
+      "On, while Grab Notebook runs, its skill is linked as uber-notebook into ~/.agents/skills, ~/.claude/skills, ~/.codex/skills, ~/.hermes/skills and ~/.pi/agent/skills, so Claude Code, Codex and other agents know the commands, wherever you use them. Off (the default), its own links are removed. They're removed when it stops, too.",
+      "A link is only made where the folder exists and nothing called uber-notebook is already there. Only its own links are removed. The panel agent, and agents started from Grab Notebook, are given the skill either way."
      ]
     ]
    }
@@ -2647,7 +2647,7 @@ var SECTIONS = [
      ],
      [
       "People icon at a page's top right, or /meeting",
-      "A meeting block: voxtype's meeting mode records your microphone and the computer's sound. With meeting mode on, the icon and /meeting start recording at once. While a meeting records, the icon goes to the page it was started on (if started in Uber Notebook since it last started); otherwise it puts that meeting on this page.",
+      "A meeting block: voxtype's meeting mode records your microphone and the computer's sound. With meeting mode on, the icon and /meeting start recording at once. While a meeting records, the icon goes to the page it was started on (if started in Grab Notebook since it last started); otherwise it puts that meeting on this page.",
       "The icon shows only when voxtype is installed."
      ],
      [
@@ -2748,7 +2748,7 @@ var SECTIONS = [
      ],
      [
       "Esc on the shelf",
-      "Hides Uber Notebook",
+      "Hides Grab Notebook",
       ""
      ],
      [
@@ -2881,7 +2881,7 @@ var SECTIONS = [
      ],
      [
       "Settings → Backups → Back up automatically (Off, Daily, Weekly) and Keep (3, 5, 10, 20, 50)",
-      "Backs up every profile but the demo, while Uber Notebook runs. The oldest automatic backups go to the trash; backups you make yourself are never cleared.",
+      "Backs up every profile but the demo, while Grab Notebook runs. The oldest automatic backups go to the trash; backups you make yourself are never cleared.",
       ""
      ],
      [
@@ -2907,7 +2907,7 @@ var SECTIONS = [
      [
       "Markdown copy → Copy to (folder field) and the folder button",
       "Sets the folder (default: Markdown/ in your notes folder). The folder button opens the copy",
-      "Refuses your home folder, the root folder, the notes folder (or a folder containing it), and Uber Notebook's own folders. Only shown while the copy is on."
+      "Refuses your home folder, the root folder, the notes folder (or a folder containing it), and Grab Notebook's own folders. Only shown while the copy is on."
      ]
     ]
    },
@@ -2954,12 +2954,12 @@ var SECTIONS = [
     "rows": [
      [
       "Settings → General → Shortcuts",
-      "Change the keys that open/close Uber Notebook and jot a quick note, and choose where quick notes go (Pages Inbox or Quick notes)",
+      "Change the keys that open/close Grab Notebook and jot a quick note, and choose where quick notes go (Pages Inbox or Quick notes)",
       ""
      ],
      [
       "Settings → General → Window",
-      "Float in the middle of the screen (off: tiles like other windows), Size (Small, Medium, Large; applies when floating), Show Uber Notebook in the top bar",
+      "Float in the middle of the screen (off: tiles like other windows), Size (Small, Medium, Large; applies when floating), Show Grab Notebook in the top bar",
       ""
      ],
      [
@@ -2998,8 +2998,8 @@ var SECTIONS = [
       ""
      ],
      [
-      "Settings → AI → Enable Uber Notebook skill",
-      "Links the skill into Claude Code's, Codex's and other agents' skill folders while Uber Notebook runs, so they know its commands",
+      "Settings → AI → Enable Grab Notebook skill",
+      "Links the skill into Claude Code's, Codex's and other agents' skill folders while Grab Notebook runs, so they know its commands",
       "Off by default"
      ],
      [
@@ -3058,8 +3058,8 @@ var SECTIONS = [
       ""
      ],
      [
-      "Settings → General → Shortcuts → Open and close Uber Notebook (or: set shortcut \"SUPER + N\")",
-      "shortcut (default SUPER + N): the global shortcut that opens and closes Uber Notebook. Leave it empty for none.",
+      "Settings → General → Shortcuts → Open and close Grab Notebook (or: set shortcut \"SUPER + N\")",
+      "shortcut (default SUPER + N): the global shortcut that opens and closes Grab Notebook. Leave it empty for none.",
       "It needs a modifier (SUPER, CTRL, ALT or SHIFT) unless it's F1-F24 or an XF86 media key. If another binding already uses it, the shortcut is left alone and Settings says which binding has it."
      ],
      [
@@ -3083,8 +3083,8 @@ var SECTIONS = [
       "Values are kept within 640-5000 (width) and 480-4000 (height)."
      ],
      [
-      "Settings → General → Window → Show Uber Notebook in the top bar (or: set barIcon true|false)",
-      "barIcon (default true): shows the notebook icon in the top bar. When off, the icon takes no space and Uber Notebook keeps running.",
+      "Settings → General → Window → Show Grab Notebook in the top bar (or: set barIcon true|false)",
+      "barIcon (default true): shows the notebook icon in the top bar. When off, the icon takes no space and Grab Notebook keeps running.",
       ""
      ],
      [
@@ -3140,11 +3140,11 @@ var SECTIONS = [
      [
       "Settings → Writing → Markdown copy → Copy to (or: set mirrorFolder ~/Vault)",
       "mirrorFolder (default \"\"): where the Markdown copy goes. \"\" means Markdown/ in the notes folder. The folder button opens it.",
-      "Each profile has its own. It must be an absolute or ~/ path with no ... Copying refuses your home folder, the notes folder itself, and Uber Notebook's own folders inside it."
+      "Each profile has its own. It must be an absolute or ~/ path with no ... Copying refuses your home folder, the notes folder itself, and Grab Notebook's own folders inside it."
      ],
      [
-      "Settings → AI → Enable Uber Notebook skill (or: set agentSkill true|false)",
-      "agentSkill (default false): Uber Notebook's skill linked into agents' skill folders while it runs. Off, its own links are removed.",
+      "Settings → AI → Enable Grab Notebook skill (or: set agentSkill true|false)",
+      "agentSkill (default false): Grab Notebook's skill linked into agents' skill folders while it runs. Off, its own links are removed.",
       ""
      ],
      [
@@ -3154,13 +3154,13 @@ var SECTIONS = [
      ],
      [
       "Settings → AI → Model and effort (or: set claudeModel <model>, set claudeEffort <effort>; same for grok and codex)",
-      "claudeModel, claudeEffort, grokModel, grokEffort, codexModel, codexEffort (default \"\"): the model and effort Claude Code, Grok and Codex use in Uber Notebook. \"\" uses each agent's own setup.",
+      "claudeModel, claudeEffort, grokModel, grokEffort, codexModel, codexEffort (default \"\"): the model and effort Claude Code, Grok and Codex use in Grab Notebook. \"\" uses each agent's own setup.",
       "The ask box's model and effort buttons set these too. The values are cleaned before they're passed to the agent."
      ],
      [
       "Settings → AI → Commands → <Claude Code|Grok> may run any command",
       "Lets Claude Code or Grok run any command in the panel without asking. Off by default. It's stored in agentPermissions as a shell/any entry.",
-      "There's no toggle for Codex. Commands it runs can read and change any file you can, including your notes and Uber Notebook's settings, and can use the network."
+      "There's no toggle for Codex. Commands it runs can read and change any file you can, including your notes and Grab Notebook's settings, and can use the network."
      ],
      [
       "Settings → AI → What agents may do without asking → Remove",
@@ -3214,7 +3214,7 @@ var SECTIONS = [
      ],
      [
       "Settings → Backups → Automatic backups → Back up automatically (or: set backupEvery off|daily|weekly)",
-      "backupEvery (default off): backs up every profile except the demo, in one file, daily or weekly, while Uber Notebook runs.",
+      "backupEvery (default off): backs up every profile except the demo, in one file, daily or weekly, while Grab Notebook runs.",
       "It checks 3 minutes after starting and then every 30 minutes. Automatic backups stop, with a notification, if the backup folder can't be kept private."
      ],
      [
@@ -3259,7 +3259,7 @@ var SECTIONS = [
      ],
      [
       "Settings → About → Your notes",
-      "Where your notes live: plain files on your computer, yours alone (each page and notebook a JSON file, pictures copied in beside them). Uber Notebook goes online only to ask GitHub for a newer version and to read a link's page for a bookmark; an agent you ask works through its own account and is given what it needs of the page.",
+      "Where your notes live: plain files on your computer, yours alone (each page and notebook a JSON file, pictures copied in beside them). Grab Notebook goes online only to ask GitHub for a newer version and to read a link's page for a bookmark; an agent you ask works through its own account and is given what it needs of the page.",
       ""
      ],
      [
@@ -3294,12 +3294,12 @@ var SECTIONS = [
      ],
      [
       "Switching between Pages and Notebooks (internal: space)",
-      "space (default pages): whether Uber Notebook opens in Pages or Notebooks. It remembers the one you were in last.",
+      "space (default pages): whether Grab Notebook opens in Pages or Notebooks. It remembers the one you were in last.",
       "Internal key, hidden from preferences."
      ],
      [
       "(automatic) lastNotebook, lastPage",
-      "Remember the notebook and the Pages page you were on, so Uber Notebook reopens there.",
+      "Remember the notebook and the Pages page you were on, so Grab Notebook reopens there.",
       "Internal keys, kept per profile and through reset."
      ],
      [
@@ -3327,8 +3327,8 @@ var SECTIONS = [
     "rows": [
      [
       "omarchy-shell uber-notebook <command> [arguments]",
-      "Runs one of Uber Notebook's commands in the running app, over the Omarchy shell's IPC. Arguments go by position; use \"\" to leave one empty. Most commands answer in JSON ({ ok: false, error } when they can't). read, version, readNotebook, releaseNotes and skill answer in Markdown.",
-      "Content goes in as a Markdown file, by its full path (/... or ~/...): a relative path (note.md, ./new.md) is refused. It must be a plain file, not a link, of at most 2 MB (importContacts up to 32 MB, importCalendar up to 16 MB). The first time a file is named, the answer can be \"run the same command again in a moment\". toggle, show, hide, search, shelf, pages, calendar, open, settings and reset answer nothing; set answers in plain text when it refuses. Until a profile exists, most commands answer \"Uber Notebook has no profile yet: make one with addProfile\"."
+      "Runs one of Grab Notebook's commands in the running app, over the Omarchy shell's IPC. Arguments go by position; use \"\" to leave one empty. Most commands answer in JSON ({ ok: false, error } when they can't). read, version, readNotebook, releaseNotes and skill answer in Markdown.",
+      "Content goes in as a Markdown file, by its full path (/... or ~/...): a relative path (note.md, ./new.md) is refused. It must be a plain file, not a link, of at most 2 MB (importContacts up to 32 MB, importCalendar up to 16 MB). The first time a file is named, the answer can be \"run the same command again in a moment\". toggle, show, hide, search, shelf, pages, calendar, open, settings and reset answer nothing; set answers in plain text when it refuses. Until a profile exists, most commands answer \"Grab Notebook has no profile yet: make one with addProfile\"."
      ],
      [
       "omarchy-shell uber-notebook help",
@@ -3337,7 +3337,7 @@ var SECTIONS = [
      ],
      [
       "omarchy-shell uber-notebook toggle",
-      "Opens or closes the Uber Notebook window.",
+      "Opens or closes the Grab Notebook window.",
       ""
      ],
      [
@@ -3698,7 +3698,7 @@ var SECTIONS = [
      [
       "omarchy-shell uber-notebook removeContact <id>",
       "Removes someone from People. It needs their id.",
-      "Undo in People can bring them back while Uber Notebook is running. For the panel agent, you're asked first."
+      "Undo in People can bring them back while Grab Notebook is running. For the panel agent, you're asked first."
      ],
      [
       "omarchy-shell uber-notebook renameTag <tag> <new name>",
@@ -3787,7 +3787,7 @@ var SECTIONS = [
      ],
      [
       "omarchy-shell uber-notebook skill",
-      "Prints Uber Notebook's skill (SKILL.md) as Markdown: how an AI uses these commands.",
+      "Prints Grab Notebook's skill (SKILL.md) as Markdown: how an AI uses these commands.",
       ""
      ],
      [
@@ -3812,13 +3812,13 @@ var SECTIONS = [
     "rows": [
      [
       "omarchy plugin add https://github.com/marcho78/ubernotebook.git --enable",
-      "Installs and enables Uber Notebook. There's no setup step and your Hyprland config isn't edited: shortcuts and window rules are registered while it runs.",
+      "Installs and enables Grab Notebook. There's no setup step and your Hyprland config isn't edited: shortcuts and window rules are registered while it runs.",
       ""
      ],
      [
-      "Uber Notebook in the app launcher",
-      "While Uber Notebook runs, it adds an Uber Notebook entry with its icon to the app launcher, which opens the window (it runs omarchy-shell uber-notebook show). The entry is removed when it stops.",
-      "It's only created when nothing with that name exists, and only removed if it's still exactly what Uber Notebook made."
+      "Grab Notebook in the app launcher",
+      "While Grab Notebook runs, it adds an Grab Notebook entry with its icon to the app launcher, which opens the window (it runs omarchy-shell uber-notebook show). The entry is removed when it stops.",
+      "It's only created when nothing with that name exists, and only removed if it's still exactly what Grab Notebook made."
      ],
      [
       "omarchy bar move marcho78.uber-notebook --section left",
@@ -3827,22 +3827,22 @@ var SECTIONS = [
      ],
      [
       "omarchy plugin update marcho78.uber-notebook && omarchy restart shell",
-      "Installs a newer version, then restarts the Omarchy shell (either way) so all of it runs. Run it in a terminal; it shows what will change and asks first. Uber Notebook never installs anything itself.",
+      "Installs a newer version, then restarts the Omarchy shell (either way) so all of it runs. Run it in a terminal; it shows what will change and asks first. Grab Notebook never installs anything itself.",
       "This works for a git checkout. Otherwise appVersion says to reinstall from git with `omarchy plugin add <its git URL>` first."
      ],
      [
       "omarchy plugin remove marcho78.uber-notebook",
-      "Uninstalls Uber Notebook. It saves anything pending, removes its shortcuts, launcher entry and agent skill links, and deletes its settings entry and plugin folder. Your notes are never touched.",
+      "Uninstalls Grab Notebook. It saves anything pending, removes its shortcuts, launcher entry and agent skill links, and deletes its settings entry and plugin folder. Your notes are never touched.",
       "Your notes folders, backups (~/Documents/Uber Notebook Backups), the demo (~/.local/share/uber-notebook) and voxtype's meeting mode stay. Run `omarchy-shell uber-notebook profiles` first to see where every profile's notes are."
      ],
      [
       "voxtype config set meeting.enabled false",
-      "Turns voxtype's meeting mode off again, if you turned it on for Uber Notebook's meetings.",
+      "Turns voxtype's meeting mode off again, if you turned it on for Grab Notebook's meetings.",
       ""
      ],
      [
       "omarchy voxtype install",
-      "Installs voxtype, Omarchy's dictation. Uber Notebook needs it for dictation, transcribing audio notes, and meetings.",
+      "Installs voxtype, Omarchy's dictation. Grab Notebook needs it for dictation, transcribing audio notes, and meetings.",
       ""
      ]
     ]

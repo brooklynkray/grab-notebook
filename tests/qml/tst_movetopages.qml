@@ -10,7 +10,7 @@ import "../../Workspace.js" as Workspace
 // drawn on them a sketch at their end; the notebook in the trash, and Pages
 // open at the page. A picture that can't be copied: the pages are made
 // without it, and the notebook stays on the shelf. And Pages is where
-// Uber Notebook opens, and where quick notes go, unless you say.
+// Grab Notebook opens, and where quick notes go, unless you say.
 Item {
   id: root
   width: 1320

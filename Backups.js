@@ -2,7 +2,7 @@
 // put back as profiles of their own.
 //
 // A backup is a .tar.gz any archive tool opens: `uber-notebook-backup.json` (what's
-// in it: which profiles, when, which Uber Notebook made it), and each profile's
+// in it: which profiles, when, which Grab Notebook made it), and each profile's
 // folder as it was, under p1/, p2/... Putting one back never writes over
 // anything: each profile in it comes back as a new profile, in a new folder.
 // Automatic ones (daily or weekly, in Settings) are named so they're told
@@ -13,7 +13,7 @@
 // with the real tar), so keep it plain JavaScript with no QML or Node APIs.
 .pragma library
 
-var APP = "Uber Notebook"
+var APP = "Grab Notebook"
 var APP_ID = "uber-notebook"
 var FORMAT = 1
 var MANIFEST = "uber-notebook-backup.json"
@@ -38,16 +38,18 @@ function safeLabel(text) {
 
 // A backup's file name, before ".tar.gz" (and the " 2" that tells two
 // made in the same minute apart): { stem, suffix }.
-//   "Uber Notebook Personal 2026-10-03 0130" + ".tar.gz"
-//   "Uber Notebook 2026-10-03 0130" + " (automatic).tar.gz"
+//   "Grab Notebook Personal 2026-10-03 0130" + ".tar.gz"
+//   "Grab Notebook 2026-10-03 0130" + " (automatic).tar.gz"
 function fileName(label, date, automatic) {
   if (automatic) return { stem: APP + " " + stamp(date), suffix: " (automatic).tar.gz" }
   return { stem: APP + " " + (safeLabel(label) || "backup") + " " + stamp(date), suffix: ".tar.gz" }
 }
 function isAutomatic(name) {
   var n = String(name || "")
-  var pre = APP + " "
-  return n.indexOf(pre) === 0 && /^\d{4}-\d{2}-\d{2} \d{4}( \d+)? \(automatic\)\.tar\.gz$/.test(n.slice(pre.length))
+  // Backups made before the rename to Grab Notebook start "Uber Notebook ".
+  return [APP + " ", "Uber Notebook "].some(function(pre) {
+    return n.indexOf(pre) === 0 && /^\d{4}-\d{2}-\d{2} \d{4}( \d+)? \(automatic\)\.tar\.gz$/.test(n.slice(pre.length))
+  })
 }
 
 // What a backup holds, as its uber-notebook-backup.json says: the profiles, each

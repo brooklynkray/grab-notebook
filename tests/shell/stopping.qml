@@ -4,11 +4,11 @@ import Quickshell.Io
 // (tests/run writes the plugin folder here, as a file: URL.)
 import "@PLUGIN@" as UN
 
-// Uber Notebook's skill links: made when it's turned on (one from an install
+// Grab Notebook's skill links: made when it's turned on (one from an install
 // before, gone, pointed here; anyone else's left); its own taken out when
 // it's turned off (an install before's too); made only once the lock is
 // free; turned on and off, or on, off and on, quickly: as it was left. Then
-// Uber Notebook taking itself out as it stops, when its folder may be gone
+// Grab Notebook taking itself out as it stops, when its folder may be gone
 // already (`omarchy plugin remove` moves it away as soon as it's unloaded):
 // by the files helper run from its text, kept as it started, not from its
 // file; a link being made then taken out after it's made; one asked for

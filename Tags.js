@@ -12,7 +12,7 @@
 .import "Html.js" as Html
 
 var PREFIX = "uber-notebook://tag/"
-// (What tags' links said before Uber Notebook was renamed: read the same.)
+// (What tags' links said before Grab Notebook was renamed: read the same.)
 var LEGACY_PREFIX = "omanote://tag/"
 var MAX = 60
 // What a tag's name is made of (no white space, no punctuation but _ - /).
@@ -51,7 +51,7 @@ function of(url) {
   return clean(name) === name ? name : ""
 }
 
-// Is it a tag's link, as Uber Notebook writes them?
+// Is it a tag's link, as Grab Notebook writes them?
 function isLink(url) { return of(url) !== "" }
 
 // A tag's link in a block's text.

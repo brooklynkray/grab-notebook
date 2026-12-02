@@ -1,4 +1,4 @@
-// Settings.js - Uber Notebook's settings: the defaults from Defaults.js with the
+// Settings.js - Grab Notebook's settings: the defaults from Defaults.js with the
 // user's overrides on top, validated against its SCHEMA, plus the shortcut and
 // window-rule registration handed to hypr/uber-notebook.lua.
 //
@@ -16,8 +16,8 @@ var EVENTS = ["toggle", "quick"]
 var EVENT_PREFIX = "marcho78.uber-notebook|"
 
 // The window titles Hyprland's rules match (Notebook.qml sets them).
-var WINDOW_TITLE = "Uber Notebook"
-var QUICK_TITLE = "Uber Notebook Quick Note"
+var WINDOW_TITLE = "Grab Notebook"
+var QUICK_TITLE = "Grab Notebook Quick Note"
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value))
@@ -246,7 +246,7 @@ function overrides(defaults, settings) {
   return out
 }
 
-// Uber Notebook's own entry, without its id, from the copy of the bar configuration
+// Grab Notebook's own entry, without its id, from the copy of the bar configuration
 // the Omarchy shell hands plugins (its `barConfig`). With its bar icon, the
 // entry lives in bar.layout, where updateEntryInline() writes it.
 function entryInBar(barConfig, pluginId) {
@@ -268,7 +268,7 @@ function entryInBar(barConfig, pluginId) {
 
 // ---- Hyprland --------------------------------------------------------------------
 
-var BIND_SUFFIX = " (Uber Notebook)"
+var BIND_SUFFIX = " (Grab Notebook)"
 
 function wantedBinds(settings) {
   var out = []
@@ -301,7 +301,8 @@ function checkBinds(wanted, hyprBinds) {
       if (!other || other.mouse === true) continue
       if (String(other.submap || "") !== "") continue
       var description = String(other.description || "")
-      if (description.length >= BIND_SUFFIX.length && description.slice(-BIND_SUFFIX.length) === BIND_SUFFIX) continue
+      // Ours, by either name (bindings made before the rename end " (Uber Notebook)").
+      if ([BIND_SUFFIX, " (Uber Notebook)"].some(function(s) { return description.length >= s.length && description.slice(-s.length) === s })) continue
       if (Number(other.modmask) === bind.modmask && String(other.key || "").toUpperCase() === bind.key.toUpperCase()) {
         clash = description || String(other.dispatcher || "another binding")
         break
@@ -333,7 +334,7 @@ function hyprOptions(freeBinds, settings) {
   }
 }
 
-// The same, from the module's text (kept as Uber Notebook started): what's
+// The same, from the module's text (kept as Grab Notebook started): what's
 // run as it stops, when its folder may be gone already (`omarchy plugin
 // remove` moves it away as soon as it's unloaded).
 function hyprRegistrationText(source, options) {
@@ -391,7 +392,7 @@ function parseEvent(data) {
 
 // ---- the app launcher ---------------------------------------------------------------
 
-// Uber Notebook's entry in ~/.local/share/applications, so it's in the app
+// Grab Notebook's entry in ~/.local/share/applications, so it's in the app
 // launcher with its icon; "" when the plugin's folder isn't a plain absolute
 // path. Backslashes are escaped as the Desktop Entry spec asks.
 function desktopEntry(pluginDir) {
@@ -399,7 +400,7 @@ function desktopEntry(pluginDir) {
   if (!/^\/[^\u0000-\u001f\u007f]{1,4000}$/.test(dir)) return ""
   return "[Desktop Entry]\n"
     + "Type=Application\n"
-    + "Name=Uber Notebook\n"
+    + "Name=Grab Notebook\n"
     + "GenericName=Notebook\n"
     + "Comment=Notebooks that look and feel like paper\n"
     + "Exec=/usr/bin/omarchy-shell uber-notebook show\n"

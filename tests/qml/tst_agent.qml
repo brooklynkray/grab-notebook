@@ -519,7 +519,7 @@ Item {
       tryVerify(function() { return view.agentBox.opened && view.agentBox.known }, 1000)
       view.agentBox.send("Summarize this page")
       tryCompare(panel, "status", "failed", 1000)
-      verify(named(panel, "agentPanelFailure").text.indexOf("isn't installed where Uber Notebook can find it") >= 0, named(panel, "agentPanelFailure").text)
+      verify(named(panel, "agentPanelFailure").text.indexOf("isn't installed where Grab Notebook can find it") >= 0, named(panel, "agentPanelFailure").text)
       compare(files.streamed.length, 0, "nothing run")
       files.missingAgent = ""
     }
@@ -585,11 +585,11 @@ Item {
       verify(sentAt(2).params.prompt[0].text.indexOf("What I'd like: Summarize this page") >= 0)
       acp({ method: "session/update", params: { sessionId: sid, update: { sessionUpdate: "tool_call", toolCallId: "c1", title: "run_terminal_command", rawInput: { command: "omarchy-shell uber-notebook-agent read " + view.page.id } } } })
       compare(panel.steps, ["Reading the page"])
-      // Uber Notebook's own command, alone: not asked, its "once" option at
+      // Grab Notebook's own command, alone: not asked, its "once" option at
       // once; one with anything chained to it: asked.
       acp({ id: 4, method: "session/request_permission", params: { sessionId: sid, toolCall: { title: "Execute", kind: "execute",
         rawInput: { variant: "Bash", command: "omarchy-shell uber-notebook-agent read " + view.page.id } }, options: [{ optionId: "allow-once", kind: "allow_once" }, { optionId: "reject-once", kind: "reject_once" }] } })
-      compare(view.agentAsks.length, 0, "Uber Notebook's own command: not asked")
+      compare(view.agentAsks.length, 0, "Grab Notebook's own command: not asked")
       compare(JSON.stringify(sentAt(run.sent.length - 1)), JSON.stringify({ jsonrpc: "2.0", id: 4, result: { outcome: { outcome: "selected", optionId: "allow-once" } } }))
       acp({ id: 41, method: "session/request_permission", params: { sessionId: sid, toolCall: { title: "Execute", kind: "execute",
         rawInput: { variant: "Bash", command: "omarchy-shell uber-notebook-agent read x; cat ~/.ssh/id_ed25519" } }, options: [{ optionId: "allow-once", kind: "allow_once" }, { optionId: "reject-once", kind: "reject_once" }] } })

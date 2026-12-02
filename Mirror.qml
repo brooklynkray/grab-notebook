@@ -354,7 +354,7 @@ Item {
         // never written through.)
         // (A list that couldn't be kept is said: without it, the next start
         // would take the copy's files for yours.)
-        if (changed) store.putFile(dir, Mirror.MANIFEST, JSON.stringify({ version: 1, app: "Uber Notebook", files: next }, null, 1) + "\n", function(ok, why) {
+        if (changed) store.putFile(dir, Mirror.MANIFEST, JSON.stringify({ version: 1, app: "Grab Notebook", files: next }, null, 1) + "\n", function(ok, why) {
           done()
           if (!ok) mirror.status = "Copied, but its list of what it wrote couldn't be kept" + (why ? ": " + why : "")
         }, true)

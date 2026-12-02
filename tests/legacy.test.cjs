@@ -1,4 +1,4 @@
-// Checks that notes written before Omanote became Uber Notebook still work:
+// Checks that notes written before Omanote became Grab Notebook still work:
 // their omanote:// links (to pages, dates, reminders, people and tags) are
 // read as the new uber-notebook:// ones are, kept as they are when a page
 // is saved again, and turned into new ones when they're changed (a tag

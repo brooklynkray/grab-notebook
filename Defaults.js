@@ -1,7 +1,7 @@
-// Defaults.js - Uber Notebook's settings: their defaults, and what each may be.
+// Defaults.js - Grab Notebook's settings: their defaults, and what each may be.
 //
-// Code rather than a JSON file, so Uber Notebook reads no settings file of its own.
-// Settings are stored on Uber Notebook's entry in shell.json (by the Omarchy shell),
+// Code rather than a JSON file, so Grab Notebook reads no settings file of its own.
+// Settings are stored on Grab Notebook's entry in shell.json (by the Omarchy shell),
 // holding only what differs from DEFAULTS; Settings.merge() validates them
 // against SCHEMA before anything uses them.
 
@@ -44,7 +44,7 @@ var DEFAULTS = {
   // Where the last session left off, so the notebook opens there again.
   lastNotebook: "",
   zoom: 100,
-  // Pages or Notebooks: which one Uber Notebook opens in (the one you were in;
+  // Pages or Notebooks: which one Grab Notebook opens in (the one you were in;
   // Pages, the first time), and the page you were on in Pages.
   space: "pages",
   lastPage: "",
@@ -75,11 +75,11 @@ var DEFAULTS = {
   // keep each one's words for a moment on a command line, where every
   // account on the computer can read them.
   reminderWords: false,
-  // The Uber Notebook skill (skills/uber-notebook) linked into the folders
+  // The Grab Notebook skill (skills/uber-notebook) linked into the folders
   // agents read skills from (~/.claude/skills, ~/.codex/skills...) while
-  // Uber Notebook runs, so Claude Code, Codex and other agents anywhere know
+  // Grab Notebook runs, so Claude Code, Codex and other agents anywhere know
   // its commands: off till you turn it on. (The agent panel, and agents
-  // started from Uber Notebook, are given it either way.)
+  // started from Grab Notebook, are given it either way.)
   agentSkill: false,
   // The panel that asks about the skill and reminder details: opened once by
   // itself (app/SetupPanel.qml). What the strip over Pages no longer asks about
@@ -110,11 +110,11 @@ var DEFAULTS = {
   backupFolder: "",
   backupEvery: "off",
   backupKeep: 10,
-  // Whether Uber Notebook asks GitHub, once a day, if there's a newer version
+  // Whether Grab Notebook asks GitHub, once a day, if there's a newer version
   // (Updates.qml); off, only when you ask.
   checkUpdates: true,
   // The model and effort Claude Code, Grok and Codex work with when they
-  // work in Uber Notebook (Agent.js): "" for as each is set up.
+  // work in Grab Notebook (Agent.js): "" for as each is set up.
   claudeModel: "",
   claudeEffort: "",
   grokModel: "",

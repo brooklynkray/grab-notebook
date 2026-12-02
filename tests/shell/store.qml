@@ -229,7 +229,7 @@ ShellRoot {
       })
     })
   }
-  // Nothing Uber Notebook writes can be read by another account: notes and
+  // Nothing Grab Notebook writes can be read by another account: notes and
   // their folders (by the files helper), whatever a program it runs writes,
   // folders made with mkdir -p, a notes folder from before (755) made 700,
   // and an agent's request in a file of its own, never on a command line.
@@ -435,7 +435,7 @@ ShellRoot {
   // the folder it's in, so nothing's put where that drive goes; said
   // ("made"). Looked at again once it's there (Try again, the folder
   // picked again): opened. A new profile's is made, and the folders it's
-  // in; so is one in Uber Notebook's own data folder (the demo's).
+  // in; so is one in Grab Notebook's own data folder (the demo's).
   function unmountedChecks(d) {
     var until = root.until
     function later(ms, fn) {
@@ -472,7 +472,7 @@ ShellRoot {
                     store2.dataFolder = d + "/data"
                     store2.folder = d + "/data/demo"
                     until(function() { return store2.ready && store2.rootPath === d + "/data/demo" }, function() {
-                      say("private: Uber Notebook's own data folder made as it's needed (the demo's in it)", store2.blockedFolder === "" && store2.rootPath === d + "/data/demo", store2.rootPath + " | " + store2.blockedFolder)
+                      say("private: Grab Notebook's own data folder made as it's needed (the demo's in it)", store2.blockedFolder === "" && store2.rootPath === d + "/data/demo", store2.rootPath + " | " + store2.blockedFolder)
                       store2.newProfile = true
                       store2.folder = d + "/new/Work/Notes"
                       until(function() { return store2.ready && store2.rootPath === d + "/new/Work/Notes" }, function() {

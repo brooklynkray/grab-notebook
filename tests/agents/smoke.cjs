@@ -7,7 +7,7 @@
 // skill, write a page, edit a block, put a picture on the page, search the
 // web, a command that asks, columns side by side (from the skill alone), a
 // file from outside its folder. What's on the
-// page is checked through Uber Notebook's commands; a pass/fail table, and
+// page is checked through Grab Notebook's commands; a pass/fail table, and
 // a report (JSON) in /tmp.
 //
 // Each with the model and effort you chose for it (Settings → AI). It makes
@@ -76,7 +76,7 @@ const tasks = [
     check: (b) => [b.some((x) => x.type === "image" || x.type === "gallery") || "no picture on the page: refused, and no way found round it"] },
 ].filter((t) => !only.length || only.includes(t.id));
 
-// ---- the smoke test's Uber Notebook ------------------------------------------------------------
+// ---- the smoke test's Grab Notebook ------------------------------------------------------------
 
 // Its commands: Service.qml's uber-notebook-agent ones, as they are there.
 function handlers() {
@@ -96,7 +96,7 @@ function choices() {
   } catch { return {}; }
 }
 
-// Your shell's PATH: agents found where Uber Notebook finds them.
+// Your shell's PATH: agents found where Grab Notebook finds them.
 function shellPath() {
   try {
     const pid = execFileSync("/usr/bin/pgrep", ["-f", "quickshell -n -p /usr/share/omarchy/shell"], { encoding: "utf8" }).trim().split("\n")[0];
@@ -191,7 +191,7 @@ function cleanUp() {
 (async () => {
   const results = {};
   try {
-    if (!(await until(() => call("smoke", "ready") === "true", 30000))) throw new Error("the smoke test's Uber Notebook didn't start: " + path.join(work, "shell.log"));
+    if (!(await until(() => call("smoke", "ready") === "true", 30000))) throw new Error("the smoke test's Grab Notebook didn't start: " + path.join(work, "shell.log"));
     for (const agent of agents) {
       results[agent] = {};
       for (const task of tasks) {

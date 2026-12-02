@@ -1002,7 +1002,7 @@ Item {
       files.deferHelperReads = false
     }
 
-    // While an agent works, Uber Notebook contacts a site for it only with
+    // While an agent works, Grab Notebook contacts a site for it only with
     // your yes: asked in its panel (Allow once, Always for that agent and
     // site, No); redirects and pictures only from sites it may contact.
     // The panel's agent taking things away: pages to the trash, Always may
@@ -1195,7 +1195,7 @@ Item {
       compare(view.agentAsks.length, 2)
       // Asked in the panel, in words; Allow once: that link read, nothing kept.
       tryVerify(function() { return find(view.agentPanel, "agentAskText") !== null }, 1000)
-      verify(find(view.agentPanel, "agentAskText").text.indexOf("Grok wants to have Uber Notebook contact e.org") === 0, find(view.agentPanel, "agentAskText").text)
+      verify(find(view.agentPanel, "agentAskText").text.indexOf("Grok wants to have Grab Notebook contact e.org") === 0, find(view.agentPanel, "agentAskText").text)
       files.fetchPages["https://e.org/?note=private+text"] = '<html><head><title>One</title></head></html>'
       files.fetchPages["https://e.org/two"] = '<html><head><title>Two</title></head></html>'
       view.answerAgentAsk(view.agentAsks[0].key, "once")
@@ -1249,7 +1249,7 @@ Item {
       api.settings = null
     }
 
-    // Just after Uber Notebook starts, while the files helper reads the pages
+    // Just after Grab Notebook starts, while the files helper reads the pages
     // in the background: a page not read yet is read first, and the command
     // says to run it again (never "isn't there"); one that can't be read
     // says so, not "again" over and over.

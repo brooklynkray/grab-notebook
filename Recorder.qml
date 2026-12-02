@@ -26,7 +26,7 @@ import "Env.js" as Env
 // never through a shell, as the leader of a process group of its own
 // (setsid), with only the environment a tool needs (Env.js). It's stopped
 // with SIGINT, which has it finish its file; if it doesn't, it's ended with
-// anything it started (its group, SIGKILL), as it is when Uber Notebook
+// anything it started (its group, SIGKILL), as it is when Grab Notebook
 // closes. What it prints is read in pieces, a line at most 4 KB, 64 MB in
 // all (counted in characters, as they're kept), and as many levels as its
 // longest recording has.

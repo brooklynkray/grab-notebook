@@ -10,7 +10,7 @@ import "Agent.js" as Agent
 import "QuickQueue.js" as QuickQueue
 import "Dates.js" as Dates
 
-// Uber Notebook: notebooks that look and feel like paper, and pages made of
+// Grab Notebook: notebooks that look and feel like paper, and pages made of
 // blocks (Pages), on Omarchy.
 //
 // This service is the part that's always running. It keeps the shortcuts and
@@ -36,7 +36,7 @@ Item {
   property bool hyprIntegration: true
   property bool launcherEntry: true
   // The uber-notebook skill (skills/uber-notebook), linked into agents' skill folders
-  // while Uber Notebook runs, once you turn it on (Settings → AI: the
+  // while Grab Notebook runs, once you turn it on (Settings → AI: the
   // agentSkill setting), so whichever agent you use knows its commands. (The
   // development harness never links it, nor takes a link out.)
   property bool skillLinks: true
@@ -58,9 +58,9 @@ Item {
     }, "document")
   }
   function showSkill() { Quickshell.execDetached(["/usr/bin/uwsm-app", "--", "/usr/bin/xdg-open", skillDir]) }
-  // Its links as the setting says: made while it's on; Uber Notebook's own
+  // Its links as the setting says: made while it's on; Grab Notebook's own
   // taken out when it's off (one left by a run that didn't stop as it
-  // should, too). A moment after it changes, or Uber Notebook starts, so
+  // should, too). A moment after it changes, or Grab Notebook starts, so
   // what shell.json says is in first.
   readonly property bool skillOn: settings.agentSkill === true
   onSkillOnChanged: if (skillLinks) skillTimer.restart()
@@ -94,7 +94,7 @@ Item {
 
   // ---- settings ----------------------------------------------------------------------
   //
-  // Kept inline on Uber Notebook's own shell.json entry (only what differs from
+  // Kept inline on Grab Notebook's own shell.json entry (only what differs from
   // Defaults.js): the shell writes the entry (updateEntryInline) and hands
   // plugins a copy of the bar configuration it lives in (barConfig).
 
@@ -108,7 +108,7 @@ Item {
 
   // While the shell saves an entry it hands plugins a copy of its
   // configuration from just before the save; a copy that still shows the
-  // entry as it was must not undo Uber Notebook's own save.
+  // entry as it was must not undo Grab Notebook's own save.
   property bool saving: false
   property string entryBeforeSave: ""
 
@@ -146,7 +146,7 @@ Item {
   // can't be, said where you'll see it (it goes on trying).
   function windowClosed() {
     storeItem.retryUnsaved(function(left) {
-      if (left > 0) storeItem.notify("Not saved yet", (left === 1 ? "A change" : left + " changes") + " to your notes couldn't be saved (is the disk full?). Uber Notebook keeps trying.", "", "")
+      if (left > 0) storeItem.notify("Not saved yet", (left === 1 ? "A change" : left + " changes") + " to your notes couldn't be saved (is the disk full?). Grab Notebook keeps trying.", "", "")
     })
   }
 
@@ -292,7 +292,7 @@ Item {
     })
   }
 
-  // Whether there's a newer Uber Notebook, and what's in it (Updates.qml).
+  // Whether there's a newer Grab Notebook, and what's in it (Updates.qml).
   Updates {
     id: updatesItem
     files: storeItem
@@ -406,7 +406,7 @@ Item {
       // hypr/uber-notebook.lua raises what didn't register; hyprctl prints it as "error: …".
       var text = String(output || "").trim().replace(/^error:\s*/i, "")
       root.hyprStatus = ok && (text === "" || text === "ok") ? "ok" : (text.slice(0, 600) || "Hyprland didn't answer")
-      if (root.hyprStatus !== "ok") console.warn("Uber Notebook: registering with Hyprland:", root.hyprStatus)
+      if (root.hyprStatus !== "ok") console.warn("Grab Notebook: registering with Hyprland:", root.hyprStatus)
       root.registering = false
       if (root.registerAgain) {
         root.registerAgain = false
@@ -429,7 +429,7 @@ Item {
     return Settings.shortcutLabel(key)
   }
 
-  // Take the shortcuts and rules back out of Hyprland when Uber Notebook is
+  // Take the shortcuts and rules back out of Hyprland when Grab Notebook is
   // disabled or reloaded; write everything waiting to be written.
   Component.onDestruction: {
     // (Only the entry as it was written: one changed or put there since is left.)
@@ -519,7 +519,7 @@ Item {
   function keepQuick(text) {
     var value = String(text || "").trim()
     // (No profile yet: the window, to make one; a note isn't kept.)
-    if (profilesItem.firstRun) { show({}); return { ok: value === "", said: (value ? "Not saved: " : "") + "Uber Notebook has no profile yet. Make one in its window" } }
+    if (profilesItem.firstRun) { show({}); return { ok: value === "", said: (value ? "Not saved: " : "") + "Grab Notebook has no profile yet. Make one in its window" } }
     if (!value) {
       if (ui && typeof ui.openQuick === "function") ui.openQuick()
       return { ok: true, said: "" }
@@ -546,7 +546,7 @@ Item {
   // (`quiet`: one waiting, tried again: not said when it can't be yet.)
   function quickToNotebook(value, quiet) {
     if (storeItem.quickNote(value)) return quickSaid(true, "Saved to Quick notes")
-    return quickSaid(false, quickRefusal() || "Not saved: Uber Notebook's notes aren't open yet", quiet)
+    return quickSaid(false, quickRefusal() || "Not saved: Grab Notebook's notes aren't open yet", quiet)
   }
 
   // Into the Pages Inbox, once Pages has loaded (a note made before then
@@ -663,9 +663,9 @@ Item {
 
   // ---- in the app launcher ----------------------------------------------------------------------
   //
-  // An entry in ~/.local/share/applications, so Uber Notebook is in the Omarchy
+  // An entry in ~/.local/share/applications, so Grab Notebook is in the Omarchy
   // launcher (and any other) with its icon, like an app. It's made when
-  // Uber Notebook starts and taken out when it stops, so turning Uber Notebook off (or
+  // Grab Notebook starts and taken out when it stops, so turning Grab Notebook off (or
   // removing it) leaves nothing behind. Only ever its own: it's made only where
   // there's nothing of that name, and taken out only if it's exactly what was
   // made (the archive helper's create-owned and remove-owned).
@@ -686,7 +686,7 @@ Item {
         storeItem.helper(["create-owned", root.desktopFile, entry], function(made, out) {
           var r = String(out || "").trim()
           if (made && (r === "made" || r === "same")) { root.launcherText = entry; return }
-          // (One Uber Notebook left from another place, the same but for its
+          // (One Grab Notebook left from another place, the same but for its
           // icon's, which is gone: taken out, if it's still that, and made
           // again. One you changed is left.)
           var there = storeItem.readNow(root.desktopFile, 8192) || ""
@@ -707,7 +707,7 @@ Item {
 
   // ---- IPC --------------------------------------------------------------------------------------
 
-  // While an agent works in Uber Notebook's panel (DocView), what it may do
+  // While an agent works in Grab Notebook's panel (DocView), what it may do
   // through the commands below: Scope.js. null the rest of the time.
   property var agentScope: null
   // (`agent`: its name, `id`: which it is, claude, grok or codex: Permissions.js.)
@@ -794,7 +794,7 @@ Item {
         function settings(): void { root.show({ settings: true }) }
         // omarchy-shell uber-notebook set paper grid   (values are checked like the settings panel's)
         function set(key: string, value: string): string {
-          if (commands.agent) return "not for the panel's agent: Uber Notebook's settings are yours"
+          if (commands.agent) return "not for the panel's agent: Grab Notebook's settings are yours"
           if (!root.defaults || !Object.prototype.hasOwnProperty.call(root.defaults, key)) return "unknown setting"
           // (The open profile's folder, or another profile opened: as
           // Settings does them, Profiles.qml.)
@@ -895,7 +895,7 @@ Item {
         function backups(): string { return root.scoped(commands.agent, "backups", [], function() { return apiItem.backupList() }) }
         function restoreBackup(file: string, open: string): string { return root.scoped(commands.agent, "restoreBackup", [file, open], function() { return apiItem.restoreBackup(file, open) }) }
         function appVersion(): string { return root.scoped(commands.agent, "appVersion", [], function() { return apiItem.appVersion() }) }
-        // omarchy-shell uber-notebook skill: Uber Notebook's skill, for any AI.
+        // omarchy-shell uber-notebook skill: Grab Notebook's skill, for any AI.
         function skill(): string { return root.scoped(commands.agent, "skill", [], function() { return root.skillText() || JSON.stringify({ ok: false, error: "the skill couldn't be read" }) }) }
         function checkUpdate(): string { return root.scoped(commands.agent, "checkUpdate", [], function() { return apiItem.checkUpdate() }) }
         function releaseNotes(): string { return root.scoped(commands.agent, "releaseNotes", [], function() { return apiItem.releaseNotes() }) }

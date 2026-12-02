@@ -16,7 +16,7 @@ QtObject {
   property var service: null
   // Store.qml: home, and programs to run (exec).
   property var files: null
-  // Uber Notebook's own data folder ("~/.local/share/uber-notebook"): the demo's is in it.
+  // Grab Notebook's own data folder ("~/.local/share/uber-notebook"): the demo's is in it.
   property string dataFolder: "~/.local/share/uber-notebook"
 
   readonly property var list: service ? service.settings.profiles : []
@@ -25,7 +25,7 @@ QtObject {
   property bool settled: false
   // Then every profile's notes folder that's there made yours alone (700),
   // not only the one opened: one from before was open to other accounts
-  // (755). Only the folder (in your home folder itself, what Uber Notebook
+  // (755). Only the folder (in your home folder itself, what Grab Notebook
   // keeps there); nothing in it is touched, and one that can't be is left
   // till it's opened (then said).
   onSettledChanged: if (settled) makeAllPrivate()
@@ -38,7 +38,7 @@ QtObject {
       if (!h || !path || seen[path]) return
       seen[path] = true
       if (path !== h) { files.makePrivate(path); return }
-      // (In your home folder itself: what Uber Notebook keeps there, its
+      // (In your home folder itself: what Grab Notebook keeps there, its
       // notebooks' folders too, never anything else.)
       if (typeof files.notebookFoldersIn === "function") files.notebookFoldersIn(h, function(ids) { files.privateEntries(h, files.ownEntries.concat(ids)) })
       else files.privateEntries(h, files.ownEntries)
@@ -114,7 +114,7 @@ QtObject {
       var had = rows.map(function(r) { return r[0] === true })
       var made = null
       if (set) {
-        // The folder Uber Notebook's been using is open; the default place, if it
+        // The folder Grab Notebook's been using is open; the default place, if it
         // has notes and isn't that one, is a profile too: "Personal", with
         // the Inbox, the page and the notebook the settings name if they're its.
         made = Profiles.fromBefore(set)
@@ -238,7 +238,7 @@ QtObject {
     return ""
   }
 
-  // The demo: its profile open (made the first time, in Uber Notebook's data folder).
+  // The demo: its profile open (made the first time, in Grab Notebook's data folder).
   readonly property var demo: list.filter(function(p) { return p.demo })[0] || null
   function openDemo() {
     // (Refused (an audio note being recorded): the welcome screen stays.)
@@ -266,7 +266,7 @@ QtObject {
     var demoOpen = current !== null && current.id === demo.id
     var changes = Profiles.switchTo(list2, demoOpen ? { profile: "" } : service.settings, demo.id)
     apply(changes)
-    // (Only ever a demo folder of Uber Notebook's own: "demo", or "demo-" and
+    // (Only ever a demo folder of Grab Notebook's own: "demo", or "demo-" and
     // the time it was made, in its own data folder.)
     // (What couldn't be saved in it isn't tried again: it would bring it back.)
     if (old.indexOf(base + "/") === 0 && /^demo(-[0-9a-z]{1,13})?$/.test(old.slice(base.length + 1))) {

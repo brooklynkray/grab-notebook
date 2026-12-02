@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -IS
-# uber-notebook-files - the archives Uber Notebook opens: a zip of notes to
+# uber-notebook-files - the archives Grab Notebook opens: a zip of notes to
 # import (a Notion or Obsidian export), and a backup to look into and put
 # back. Run as /usr/bin/python3 -I -S <this file> <command> ... (isolated:
 # no user site, no environment), by Workspace.qml and Backups.qml.
@@ -12,7 +12,7 @@
 # given (bytes and files, counted as they're written).
 #
 #   unzip <zip> <folder> <max bytes> <max files>
-#       The zip into <folder> (an empty folder of Uber Notebook's own), and
+#       The zip into <folder> (an empty folder of Grab Notebook's own), and
 #       the zips that were in it (Notion exports in parts) into the same
 #       folder, all within one budget. Prints JSON: { ok, files, bytes,
 #       skipped } or { ok: false, error }.
@@ -34,18 +34,18 @@
 #       folder may be a link (a vault kept elsewhere), as long as where it
 #       leads is a folder of yours; nothing below it is followed.
 #   create-owned <file> <text>
-#       A small file of Uber Notebook's own (its entry in the app launcher):
+#       A small file of Grab Notebook's own (its entry in the app launcher):
 #       made only where nothing is ("made"); one that's there already is left
 #       as it is ("same" when it's exactly that text, else "taken").
 #   remove-owned <file> <text>
 #       That file taken away only if it's still exactly that text, a plain
 #       file ("removed"); anything else there is left ("kept").
 #   unlink-link <link> <target> [<lock> [<run>]]
-#       A link of Uber Notebook's own (its skill, in an agent's folder) taken
+#       A link of Grab Notebook's own (its skill, in an agent's folder) taken
 #       away only if it's a link to <target>, or to its skill in another
 #       place when <target> is its skill (an install before), ("removed",
 #       else "kept"). With <lock>: once the lock linking takes is free, so a
-#       link being made as Uber Notebook stops is taken away after it's made;
+#       link being made as Grab Notebook stops is taken away after it's made;
 #       with <run> (its run, stopping: when it started, 9 characters that
 #       sort, then a random part), that run marked stopped beside the lock
 #       (<lock>.stopped-<run>), under it, so a link that run asked for and
@@ -53,7 +53,7 @@
 #       that hasn't stopped has linked or unlinked since (<lock>.active):
 #       those links are its. (Marks over a week old are cleared away.)
 #   serve <notes folder>
-#       Your notes, read and written for Uber Notebook as long as it runs:
+#       Your notes, read and written for Grab Notebook as long as it runs:
 #       a request a line on its input (JSON: { id, op, ... }), an answer a
 #       line on its output ({ id, ok, ... } or { id, ok: false, error }).
 #       The folder's opened once (yours, a folder); every path in a request
@@ -124,7 +124,7 @@
 #       fingerprint }, removed: [path], kept: [path], failed: { path: why } }.
 #   export-html <assets folder> <work folder> <max bytes>
 #       A page made a document (Export.js wrote <work folder>/page.src.html,
-#       a folder of Uber Notebook's own) with its pictures put in, as
+#       a folder of Grab Notebook's own) with its pictures put in, as
 #       <work folder>/page.html: each src="uber-notebook-asset:<name>" (in
 #       <assets folder>) and "uber-notebook-drawing:<name>" (in <work
 #       folder>/drawings), read without following a link, a plain file that's
@@ -319,7 +319,7 @@ def write_new(dir_fd, name, source, budget):
     os.close(fd)
 
 
-# ---- your notes, as long as Uber Notebook runs -----------------------------------------------------
+# ---- your notes, as long as Grab Notebook runs -----------------------------------------------------
 
 def walk(root_fd, parts):
     """The folder at `parts` below root_fd (none made), every step opened
@@ -763,7 +763,7 @@ def cmd_export_html(assets, work, max_bytes):
         check.feed(out)
         check.close()
         if check.problem:
-            raise Refused("not a document Uber Notebook wrote: " + check.problem)
+            raise Refused("not a document Grab Notebook wrote: " + check.problem)
         data = out.encode("utf-8")
         fd = os.open("page.html", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=work_fd)
         with os.fdopen(fd, "wb") as f:
@@ -1265,7 +1265,7 @@ def cmd_read(max_bytes, path, within=None):
 
 
 def cmd_put(folder, path, follow_top=False):
-    """A file of Uber Notebook's own in a folder of its own (an agent's
+    """A file of Grab Notebook's own in a folder of its own (an agent's
     sandbox profile), what's on its input: every folder below opened without
     following a link (made as needed), the file written new beside it, then
     put in its place, over whatever's there (a link included: the link is
@@ -1305,7 +1305,7 @@ def cmd_put(folder, path, follow_top=False):
     print("put")
 
 
-# ---- files of Uber Notebook's own ---------------------------------------------------------------
+# ---- files of Grab Notebook's own ---------------------------------------------------------------
 
 def parent_of(path):
     """(the folder's fd, the name in it) for an absolute path."""
@@ -1680,7 +1680,7 @@ def cmd_inspect(path):
             manifest = b""
             for tf, m in tar_members(src, INSPECT_BYTES, INSPECT_MEMBERS):
                 # (A sparse file: its holes would be written out whole, far
-                # more than the backup's size. Uber Notebook's never have one.)
+                # more than the backup's size. Grab Notebook's never have one.)
                 types.add("S" if m.issparse() else TYPES.get(m.type, "?"))
                 raw = m.name
                 if parts_of(raw) is None:
@@ -2200,7 +2200,7 @@ def cmd_notify():
     argv = [_bus_text(a, 200) for a in argv]
 
     b = _Wire()
-    b.string("Uber Notebook")  # app_name
+    b.string("Grab Notebook")  # app_name
     b.u32(0)  # replaces_id
     b.string("")  # app_icon
     b.string(summary)

@@ -513,7 +513,7 @@ var EMAIL_LABELS = ["home", "work", "other"]
 // A link to a person, and the person a link goes to ("" for none).
 function href(id) { return "uber-notebook://contact/" + id }
 function idOf(url) {
-  // (omanote://: written before Uber Notebook was renamed.)
+  // (omanote://: written before Grab Notebook was renamed.)
   var m = /^(?:uber-notebook|omanote):\/\/contact\/([A-Za-z0-9_-]{1,40})$/.exec(String(url || ""))
   return m ? m[1] : ""
 }

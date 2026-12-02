@@ -118,7 +118,7 @@ Item {
       // A profile of your own starts with the templates, no examples.
       pagesOpen()
       verify(Workspace.templates(ws.index).length >= 5, "the templates")
-      compare(titles().indexOf("Welcome to Uber Notebook"), -1, "no examples")
+      compare(titles().indexOf("Welcome to Grab Notebook"), -1, "no examples")
       compare(ws.contacts.contacts.length, 0, "nobody in People")
       compare(named(win(), "profileSwitchName").text, "Home", "the switch says which")
     }
@@ -207,8 +207,8 @@ Item {
       tryVerify(function() { return profiles.current && profiles.current.demo }, 1000)
       compare(service.settings.folder, "/tmp/uber-notebook-data/demo")
       pagesOpen()
-      tryVerify(function() { return titles().indexOf("Welcome to Uber Notebook") >= 0 }, 2000, "the examples")
-      compare(app.docView.page.title, "Welcome to Uber Notebook")
+      tryVerify(function() { return titles().indexOf("Welcome to Grab Notebook") >= 0 }, 2000, "the examples")
+      compare(app.docView.page.title, "Welcome to Grab Notebook")
       // A profile of your own, then back to the demo from the dropdown (no new one).
       verify(profiles.add("Mine", "~/Mine", true) === "")
       compare(profiles.list.length, 2)
@@ -433,14 +433,14 @@ Item {
       verify(!profiles.firstRun)
       // A folder set in Settings, and notes in the usual place too: both, the set one open.
       fresh({ sounds: false, folder: "~/Documents/Uber Notebook Demo", inbox: "keep-inbox" }, { "/tmp/Documents/Uber Notebook/Pages/index.json": "{}" })
-      compare(profiles.list.map(function(p) { return p.name }).join(","), "Uber Notebook Demo,Personal")
-      compare(profiles.current.name, "Uber Notebook Demo")
+      compare(profiles.list.map(function(p) { return p.name }).join(","), "Grab Notebook Demo,Personal")
+      compare(profiles.current.name, "Grab Notebook Demo")
       compare(service.settings.inbox, "keep-inbox", "its settings, as they were")
       // Its Inbox in the usual place's notes: Personal's, not the open one's.
       fresh({ sounds: false, folder: "~/Documents/Uber Notebook Demo", inbox: "real-inbox", lastPage: "demo-page" }, {
         "/tmp/Documents/Uber Notebook/library.json": "{}", "/tmp/Documents/Uber Notebook/Pages/real-inbox.json": "{}",
         "/tmp/Documents/Uber Notebook Demo/Pages/demo-page.json": "{}" })
-      compare(profiles.current.name, "Uber Notebook Demo")
+      compare(profiles.current.name, "Grab Notebook Demo")
       compare(service.settings.inbox, "", "not the demo's")
       compare(service.settings.lastPage, "demo-page", "the demo's page, its")
       compare(profiles.list.filter(function(p) { return p.name === "Personal" })[0].saved.inbox, "real-inbox")
@@ -457,7 +457,7 @@ Item {
 
     // Once the profiles are in: every one's notes folder made yours alone,
     // not only the one opened (one from before was open to others); in your
-    // home folder itself, only what Uber Notebook keeps there.
+    // home folder itself, only what Grab Notebook keeps there.
     function test_6_every_profiles_folder_made_private() {
       fresh({ sounds: false, profile: "p-a", folder: "~/Documents/Uber Notebook", profiles: [
         { id: "p-a", name: "Personal", folder: "~/Documents/Uber Notebook" },

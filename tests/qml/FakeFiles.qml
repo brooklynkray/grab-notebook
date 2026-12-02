@@ -110,7 +110,7 @@ QtObject {
   property var fetchPages: ({})
   property var fetchPictures: ({})
   // GitHub, for the update check: { url: { code, body } } (a URL not in it:
-  // GitHub can't be reached). Uber Notebook installed from git, and what
+  // GitHub can't be reached). Grab Notebook installed from git, and what
   // `omarchy plugin update` was asked to update.
   property var http: ({})
   property bool gitCheckout: false
@@ -244,7 +244,7 @@ QtObject {
   property var printed: []
   function openPrint(path, done) { printed = printed.concat([path]); if (done) done(true) }
 
-  // A file of Uber Notebook's own (Store.putFile: the files helper's put).
+  // A file of Grab Notebook's own (Store.putFile: the files helper's put).
   property bool failPut: false
   function putFile(folder, path, text, done) {
     if (failPut) { if (done) done(false); return }

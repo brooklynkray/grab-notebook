@@ -201,7 +201,7 @@ function href(at, time, remind) {
 
 // "uber-notebook://remind/2026-10-05T09:30" -> { remind, at, time }, or null.
 function fromHref(url) {
-  // (omanote://: written before Uber Notebook was renamed.)
+  // (omanote://: written before Grab Notebook was renamed.)
   var m = /^(?:uber-notebook|omanote):\/\/(date|remind)\/([0-9T:-]{10,16})$/.exec(String(url || ""))
   if (!m) return null
   var d = fromIso(m[2])

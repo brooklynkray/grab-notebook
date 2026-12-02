@@ -30,7 +30,7 @@ check("merging validates", () => {
   assert.equal(merged.quickTo, "pages", "quick notes go to Pages or a notebook, nowhere else");
   assert.equal(plain(Settings.merge(defaults, { quickTo: "notebook" }, schema)).quickTo, "notebook");
   assert.equal(defaults.quickTo, "pages", "quick notes go to the Pages Inbox, unless you say");
-  assert.equal(defaults.space, "pages", "Uber Notebook opens in Pages the first time");
+  assert.equal(defaults.space, "pages", "Grab Notebook opens in Pages the first time");
   assert.equal(plain(Settings.merge(defaults, { space: "notebooks" }, schema)).space, "notebooks", "or where you were");
   assert.equal(merged.paper, "grid");
   assert.equal(merged.pen, "sans", "not a choice");
@@ -109,7 +109,7 @@ check("wanted binds and conflicts", () => {
 
   const hypr = [
     { modmask: 72, key: "n", description: "Something of yours" },
-    { modmask: 64, key: "N", description: "Open or close the notebook (Uber Notebook)" },
+    { modmask: 64, key: "N", description: "Open or close the notebook (Grab Notebook)" },
     { modmask: 64, key: "N", description: "Ours, in a submap", submap: "resize" },
   ];
   const checked = plain(Settings.checkBinds(wanted, hypr));
@@ -125,7 +125,7 @@ check("wanted binds and conflicts", () => {
 check("hyprland options", () => {
   const options = plain(Settings.hyprOptions(plain(Settings.wantedBinds(defaults)), defaults));
   assert.deepEqual(options.window, { floating: true, width: 1320, height: 900 });
-  assert.equal(options.binds[0].description, "Open or close the notebook (Uber Notebook)");
+  assert.equal(options.binds[0].description, "Open or close the notebook (Grab Notebook)");
   const odd = plain(Settings.hyprOptions([{ keys: "SUPER + N; x", event: "toggle", description: "" }, { keys: "SUPER + N", event: "exec", description: "" }], { floating: false, width: 1e9, height: 12 }));
   assert.equal(odd.binds.length, 0, "only plain keys and known events");
   assert.deepEqual(odd.window, { floating: false, width: 5000, height: 480 });
@@ -178,7 +178,7 @@ check("the app launcher entry, with its icon", () => {
   const os = require("node:os");
   const entry = Settings.desktopEntry("/home/u/.config/omarchy/plugins/marcho78.uber-notebook");
   assert.match(entry, /^\[Desktop Entry\]\n/);
-  assert.match(entry, /\nName=Uber Notebook\n/);
+  assert.match(entry, /\nName=Grab Notebook\n/);
   assert.match(entry, /\nExec=\/usr\/bin\/omarchy-shell uber-notebook show\n/);
   assert.match(entry, /\nIcon=\/home\/u\/\.config\/omarchy\/plugins\/marcho78\.uber-notebook\/icon\.svg\n/);
   assert.equal(Settings.desktopEntry("relative/dir"), "", "only an absolute folder");

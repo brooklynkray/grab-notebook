@@ -93,7 +93,7 @@ check("code, tables, pictures", () => {
   const ctx = { image: (src) => (src === "img/a.png" ? "assets/a.png" : "") };
   const pics = md("![A](img/a.png)\n\n![Web](https://x.org/b.png)", ctx).blocks;
   assert.deepEqual([pics[0].type, pics[0].src], ["image", "assets/a.png"]);
-  assert.equal(pics[1].type, "p", "a picture on the web stays a link (Uber Notebook never goes online)");
+  assert.equal(pics[1].type, "p", "a picture on the web stays a link (Grab Notebook never goes online)");
   assert.ok(pics[1].html.includes('href="https://x.org/b.png"'));
 });
 

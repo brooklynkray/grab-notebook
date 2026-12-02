@@ -428,8 +428,8 @@ Pop {
       wrapMode: Text.Wrap
       textFormat: Text.PlainText
       text: Agent.runsHere(pop.agent)
-        ? Agent.name(pop.agent) + " works here, in a panel on the page, through Uber Notebook's commands: what it changes shows up as it goes, each change a step you can undo. The terminal button beside Ask asks it in a terminal instead, with all its own controls."
-        : "It opens in a terminal and works through Uber Notebook's commands: what it changes shows up here, each change a step you can undo."
+        ? Agent.name(pop.agent) + " works here, in a panel on the page, through Grab Notebook's commands: what it changes shows up as it goes, each change a step you can undo. The terminal button beside Ask asks it in a terminal instead, with all its own controls."
+        : "It opens in a terminal and works through Grab Notebook's commands: what it changes shows up here, each change a step you can undo."
       font.family: pop.theme.uiFont
       font.pixelSize: 11
       color: pop.theme.faint

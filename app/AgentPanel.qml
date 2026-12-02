@@ -612,7 +612,7 @@ Item {
             width: parent.width
             wrapMode: Text.Wrap
             textFormat: Text.PlainText
-            text: "A command runs programs that can read and change any file you can (your notes and Uber Notebook's settings too) and use the network. Allowed for this conversation, no command is asked about again until it ends."
+            text: "A command runs programs that can read and change any file you can (your notes and Grab Notebook's settings too) and use the network. Allowed for this conversation, no command is asked about again until it ends."
             font.family: panel.theme.uiFont
             font.pixelSize: 11
             color: panel.theme.faint

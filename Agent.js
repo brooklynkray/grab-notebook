@@ -1,4 +1,4 @@
-// Agent.js - asking your agent from Uber Notebook. The agent is Omarchy's default
+// Agent.js - asking your agent from Grab Notebook. The agent is Omarchy's default
 // coding agent: whichever harness `omarchy default agent` set (Claude Code,
 // Codex, OpenCode, Gemini...), launched by Omarchy with a prompt that says
 // where you are in your notes and what you'd like. It does the work through
@@ -67,7 +67,7 @@ function clip(text, max) {
 function prompt(o) {
   var page = o.page || {}
   var out = []
-  out.push("I'm in Uber Notebook, the notes app in my Omarchy shell, and I'd like your help with my notes.")
+  out.push("I'm in Grab Notebook, the notes app in my Omarchy shell, and I'd like your help with my notes.")
   out.push("")
   // A new page, made for it and open: written there, not somewhere else.
   if (o.scope === "new") {
@@ -101,9 +101,9 @@ function prompt(o) {
   out.push("What I'd like" + (earlier.length ? " now" : "") + ": " + clip(o.request, MAX_REQUEST))
   out.push("")
   if (o.here) {
-    out.push("You're working inside Uber Notebook, with no terminal: what you write shows in a small panel on the page, "
+    out.push("You're working inside Grab Notebook, with no terminal: what you write shows in a small panel on the page, "
       + "so keep it short, and end by saying what you changed in a sentence or two.")
-    out.push("Here Uber Notebook's commands go under their panel name: run each as omarchy-shell uber-notebook-agent <command> ... "
+    out.push("Here Grab Notebook's commands go under their panel name: run each as omarchy-shell uber-notebook-agent <command> ... "
       + "(the skill's omarchy-shell uber-notebook <command> ..., the same commands and arguments), and only so: if one's refused, "
       + "say why rather than trying it another way.")
     // (What it writes for a command: a file of its own, not one made in a
@@ -112,13 +112,13 @@ function prompt(o) {
       + o.dir + " (your working folder), and give the command that file's full path.")
     // (Codex's sandbox has no network here, which keeps its commands from
     // the shell's socket too: they go outside it, each reviewed by Codex.)
-    if (o.agent === "codex") out.push("Your sandbox has no network here, and that keeps Uber Notebook's commands from reaching it "
+    if (o.agent === "codex") out.push("Your sandbox has no network here, and that keeps Grab Notebook's commands from reaching it "
       + "(they'd say omarchy-shell is not running): run each omarchy-shell uber-notebook-agent command with escalated "
       + "permissions, outside the sandbox.")
     out.push("")
   }
   // (One way to it that works in any sandbox and needs no file tool: the
-  // skill command, one of Uber Notebook's own; else the file.)
+  // skill command, one of Grab Notebook's own; else the file.)
   var name = o.here ? "omarchy-shell uber-notebook-agent" : "omarchy-shell uber-notebook"
   out.push("Use the uber-notebook skill: it explains the omarchy-shell uber-notebook commands that read and change my notes "
     + "(blocks, read, replace, insertAfter, append, add, find). Get it with `" + name + " skill`, which prints it (and `"
@@ -126,7 +126,7 @@ function prompt(o) {
   out.push("")
   out.push("  " + o.skill)
   out.push("")
-  out.push("Read and change my notes only through those commands: don't open the files my notes are kept in, or Uber Notebook's own "
+  out.push("Read and change my notes only through those commands: don't open the files my notes are kept in, or Grab Notebook's own "
     + "files and code, its skill excepted (the skill says what its commands and its Markdown can do). Change only what my request "
     + "is about. When you're done, tell me what you changed.")
   return out.join("\n")
@@ -176,7 +176,7 @@ function menuAgents(text) {
 //
 // Claude Code, Grok and Codex can work without their terminal and say each
 // step as a line of JSON as they go: what they're doing, their answer (as
-// it's written, for Claude Code and Grok), how it ended. Uber Notebook shows
+// it's written, for Claude Code and Grok), how it ended. Grab Notebook shows
 // those in a panel on the page (app/AgentPanel.qml). Each is started with
 // the permission mode Omarchy starts it with (omarchy-agent); the other
 // agents open in a terminal, as Omarchy starts them.
@@ -193,8 +193,8 @@ function cleanChoice(v) {
 
 // The command, the agent run by its full path (`where`: { exe, dir, skill }:
 // the program, found where it's installed and checked, its working folder,
-// and Uber Notebook's skill folder). What it does beyond the panel's needs
-// (Uber Notebook's commands, files in its own folder) is asked of you:
+// and Grab Notebook's skill folder). What it does beyond the panel's needs
+// (Grab Notebook's commands, files in its own folder) is asked of you:
 //   Claude Code: print mode, stream-json on its input and output (its
 //     request, and your answers: input, answer). Your own setup as in your
 //     terminal (your plugins and MCP servers, CLAUDE.md, your allow rules);
@@ -279,7 +279,7 @@ function input(agent, prompt) {
 // is (Store.launchAgent wrote it there, a file yours alone), never the
 // request itself, which its command line would show to every account.
 function requestPointer(path) {
-  return "Your request from Uber Notebook is in the file " + String(path) + ". Read that file first and do what it asks."
+  return "Your request from Grab Notebook is in the file " + String(path) + ". Read that file first and do what it asks."
 }
 
 // Whether its input's closed once its request is on it (Codex reads it to
@@ -362,20 +362,20 @@ function answerFor(agent, ev, allow) {
   }
   return answer(ev.id, allow, ev.input)
 }
-// To anything else it asks Uber Notebook, which it doesn't do.
+// To anything else it asks Grab Notebook, which it doesn't do.
 function unsupportedFor(agent, id) {
-  if (agent === "grok") return JSON.stringify({ jsonrpc: "2.0", id: id, error: { code: -32601, message: "Uber Notebook doesn't do that" } }) + "\n"
+  if (agent === "grok") return JSON.stringify({ jsonrpc: "2.0", id: id, error: { code: -32601, message: "Grab Notebook doesn't do that" } }) + "\n"
   return unsupported(id)
 }
 // Your answer to what it asked (Claude Code's can_use_tool): a line for its
-// input. And to anything else it asks Uber Notebook, which it doesn't do.
+// input. And to anything else it asks Grab Notebook, which it doesn't do.
 function answer(id, allow, toolInput, message) {
   var response = allow ? { behavior: "allow", updatedInput: toolInput && typeof toolInput === "object" ? toolInput : {} }
     : { behavior: "deny", message: String(message || "The user said no.") }
   return JSON.stringify({ type: "control_response", response: { subtype: "success", request_id: String(id), response: response } }) + "\n"
 }
 function unsupported(id) {
-  return JSON.stringify({ type: "control_response", response: { subtype: "error", request_id: String(id), error: "Uber Notebook doesn't do that" } }) + "\n"
+  return JSON.stringify({ type: "control_response", response: { subtype: "error", request_id: String(id), error: "Grab Notebook doesn't do that" } }) + "\n"
 }
 
 // Text it shows you in a question, every character as it is: what can't be
@@ -468,10 +468,10 @@ function grokPictures(grokHome, dir) {
   return h + "/sessions/" + encodeURIComponent(d)
 }
 
-// One of Uber Notebook's own commands, alone: `omarchy-shell
+// One of Grab Notebook's own commands, alone: `omarchy-shell
 // uber-notebook-agent <command> ...` with nothing chained or put in it (no
 // ; & | $ ` < > \ or a line break): run without asking you, as Claude
-// Code's are (its --allowedTools); what it may do is Uber Notebook's to say
+// Code's are (its --allowedTools); what it may do is Grab Notebook's to say
 // (Scope.js). Anything else an agent runs is asked about.
 function ownCommand(command) {
   var c = String(command || "").trim()
@@ -502,7 +502,7 @@ function ownFile(tool, toolInput, dir) {
 // Grok's sandbox for the panel, kept in its working folder's
 // .grok/sandbox.toml: strict (it reads its folder and the system's, writes
 // there and in temp), and it may read where the shell's socket is
-// (`runtime`: $XDG_RUNTIME_DIR), so Uber Notebook's commands reach it, and
+// (`runtime`: $XDG_RUNTIME_DIR), so Grab Notebook's commands reach it, and
 // the uber-notebook skill's folder (`skill`), so it can read the skill the
 // prompt names (as Claude Code's --add-dir); nothing else of yours.
 var GROK_PROFILE = "uber-notebook"
@@ -513,8 +513,8 @@ function grokSandbox(runtime, skill) {
   var reads = [r + "/quickshell"]
   var k = String(skill || "")
   if (safe.test(k) && !/(^|\/)\.\.?(\/|$)/.test(k)) reads.push(k)
-  return "# Uber Notebook's panel: Grok reads only its own folder, the system's and\n"
-    + "# Uber Notebook's skill, writes only there and in temp, and reaches Uber\n"
+  return "# Grab Notebook's panel: Grok reads only its own folder, the system's and\n"
+    + "# Grab Notebook's skill, writes only there and in temp, and reaches Uber\n"
     + "# Notebook's commands.\n"
     + "[profiles." + GROK_PROFILE + "]\n"
     + "extends = \"strict\"\n"
@@ -579,7 +579,7 @@ function cleanTurn(t) {
     answer: clip(t.answer, 8000), status: status, failure: status === "failed" ? clip(t.failure, 400) : "" }
 }
 function cleanId(id) { return /^[A-Za-z0-9_-]{1,64}$/.test(String(id || "")) ? String(id) : "" }
-// A conversation's folder of its own (in Uber Notebook's agent folder): "c-"
+// A conversation's folder of its own (in Grab Notebook's agent folder): "c-"
 // and 12 hex.
 function isConversationFolder(name) { return /^c-[0-9a-f]{12}$/.test(String(name || "")) }
 function cleanChats(raw) {
@@ -701,7 +701,7 @@ function choiceLabel(list, model, effort) {
 
 // What a step is, said simply.
 var STEP_WORDS = {
-  help: "Reading Uber Notebook's commands", skill: "Reading the uber-notebook skill", read: "Reading the page", blocks: "Reading the page",
+  help: "Reading Grab Notebook's commands", skill: "Reading the uber-notebook skill", read: "Reading the page", blocks: "Reading the page",
   find: "Searching your notes", list: "Looking through your pages", library: "Looking through the Library",
   tags: "Looking at your tags", tagged: "Looking at a tag", contacts: "Looking in People", contact: "Looking in People",
   events: "Looking at your calendar", templates: "Looking at your templates", projects: "Looking at your projects",

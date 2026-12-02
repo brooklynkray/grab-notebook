@@ -1,4 +1,4 @@
-// Checks what a new Uber Notebook starts with (Starter.js, from starter/): that
+// Checks what a new Grab Notebook starts with (Starter.js, from starter/): that
 // StarterContent.js is up to date, every page is made (each after the page
 // it's in), its links, people, events and files are there, dates are for
 // the day it's made, and nothing's left unfilled but the templates' own.
@@ -30,7 +30,7 @@ check("the pages, the templates, the people and the events", () => {
   assert.ok(templates.length >= 5, "templates: " + templates.length);
   assert.equal(made.contacts.length, 4);
   assert.equal(made.events.length, 6);
-  assert.equal(made.pages[0].page.title, "Welcome to Uber Notebook", "the first page");
+  assert.equal(made.pages[0].page.title, "Welcome to Grab Notebook", "the first page");
   assert.equal(made.favorites.length, 2);
   // A page comes after the page it's in.
   const seen = new Set();
@@ -101,7 +101,7 @@ check("the files: the PDF and picture copied, the email written", () => {
   const names = made.assets.map((a) => a.name).sort();
   assert.deepEqual(names, ["example-flight-confirmation.eml", "example-keyboard-shortcuts.pdf", "example-notebooks-shelf.jpg"]);
   for (const a of made.assets) if (a.text === undefined) assert.ok(require("node:fs").existsSync("starter/assets/" + a.file), a.file);
-  const file = W.flatten(byTitle("Welcome to Uber Notebook").page).find((b) => b.type === "file");
+  const file = W.flatten(byTitle("Welcome to Grab Notebook").page).find((b) => b.type === "file");
   assert.equal(file.data.src, "assets/example-keyboard-shortcuts.pdf");
   assert.equal(file.data.kind, "pdf");
   assert.ok(file.data.size > 1000);

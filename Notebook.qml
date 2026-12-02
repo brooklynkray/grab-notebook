@@ -43,7 +43,7 @@ Item {
   }
   onShellChanged: resolveService()
   Component.onCompleted: if (!resolveService()) serviceLookup.start()
-  // Going away (the shell stopping, Uber Notebook turned off): the page you're on
+  // Going away (the shell stopping, Grab Notebook turned off): the page you're on
   // is written first, and the write finishes before anything else goes.
   Component.onDestruction: {
     if (!service) return
@@ -147,7 +147,7 @@ Item {
 
   FloatingWindow {
     id: window
-    title: "Uber Notebook"
+    title: "Grab Notebook"
     visible: false
     color: Color.background
     implicitWidth: root.service ? root.service.settings.width : 1320
@@ -320,7 +320,7 @@ Item {
 
   FloatingWindow {
     id: quickWindow
-    title: "Uber Notebook Quick Note"
+    title: "Grab Notebook Quick Note"
     visible: false
     color: "transparent"
     implicitWidth: 520

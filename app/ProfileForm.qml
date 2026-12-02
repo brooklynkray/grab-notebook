@@ -107,7 +107,7 @@ Column {
     width: form.width
     wrapMode: Text.Wrap
     textFormat: Text.PlainText
-    text: "An empty folder starts fresh; one with Uber Notebook's notes in it opens them."
+    text: "An empty folder starts fresh; one with Grab Notebook's notes in it opens them."
     font.family: form.theme.uiFont
     font.pixelSize: 11
     color: form.theme.faint

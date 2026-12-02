@@ -1,4 +1,4 @@
-// Starter.js - what a new Uber Notebook's Pages starts with: example pages that
+// Starter.js - what a new Grab Notebook's Pages starts with: example pages that
 // show what it can do (a project with its board, meeting notes with the
 // meeting in them, a trip with its flight's email, a mind map, a reading
 // list, a recipe...), the people and events they name, and templates of

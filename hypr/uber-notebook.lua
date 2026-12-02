@@ -1,4 +1,4 @@
--- Uber Notebook (marcho78.uber-notebook): the Hyprland half.
+-- Grab Notebook (marcho78.uber-notebook): the Hyprland half.
 --
 -- The service runs this inside Hyprland with `hyprctl eval` when the shell
 -- starts, after every Hyprland config reload, and when the settings change:
@@ -21,8 +21,8 @@ local PREFIX = "marcho78.uber-notebook|"
 local EVENTS = { toggle = true, quick = true }
 local STATE = "__marcho78_uber_notebook"
 local CLASS = "^org\\.quickshell$"
-local MAIN_TITLE = "^Uber Notebook$"
-local QUICK_TITLE = "^Uber Notebook Quick Note$"
+local MAIN_TITLE = "^Grab Notebook$"
+local QUICK_TITLE = "^Grab Notebook Quick Note$"
 local PICKER_TITLE = "^(Choose a picture|Import notes|Import a folder of notes|Export to)$"
 
 return function(options)
@@ -106,7 +106,7 @@ return function(options)
       problem("skipped " .. keys .. ": unknown action")
     else
       if type(description) ~= "string" or #description > 80 or not description:match("^[%w%p ]*$") then
-        description = "Uber Notebook"
+        description = "Grab Notebook"
       end
       local done, handle = pcall(hl.bind, keys, hl.dsp.event(PREFIX .. event), { description = description })
       if done and handle then

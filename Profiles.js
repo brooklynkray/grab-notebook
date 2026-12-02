@@ -18,7 +18,7 @@
 var MAX = 30
 // A profile's own settings, besides its folder.
 var KEYS = Settings.PROFILE_KEYS
-// The demo's folder, under Uber Notebook's data folder (a new one each time it starts over).
+// The demo's folder, under Grab Notebook's data folder (a new one each time it starts over).
 var DEMO_NAME = "Demo"
 
 function line(value, max) {

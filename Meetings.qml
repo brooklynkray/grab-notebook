@@ -13,7 +13,7 @@ import "Meeting.js" as Meeting
 //
 // Meeting mode is off until voxtype's settings turn it on: enable() does
 // (`voxtype config set meeting.enabled true`), when you ask it to. It takes
-// effect when voxtype starts again, which Uber Notebook leaves to you (it
+// effect when voxtype starts again, which Grab Notebook leaves to you (it
 // never manages a service): until it has, `waiting`, and it says so.
 Item {
   id: mt
@@ -97,7 +97,7 @@ Item {
   }
 
   function run(argv, done, options) {
-    if (!files) { done(false, "Uber Notebook runs without the shell"); return }
+    if (!files) { done(false, "Grab Notebook runs without the shell"); return }
     files.exec(argv, function(ok, out) {
       var problem = ok ? "" : String(out || "").replace(/^Error:\s*/m, "").split("\n").filter(function(l) { return l.trim() !== "" })[0] || "voxtype couldn't do it"
       done(ok, ok ? out : problem)
@@ -144,7 +144,7 @@ Item {
   function fetch(id, done) {
     var clean = Meeting.cleanId(id)
     if (!clean) { done(false, "That isn't a meeting"); return }
-    if (!files) { done(false, "Uber Notebook runs without the shell"); return }
+    if (!files) { done(false, "Grab Notebook runs without the shell"); return }
     // (Its words in any language: back as ASCII, through Store.execText.)
     files.execText(["/usr/bin/voxtype", "meeting", "export", clean, "--format", "json"], function(ok, out) {
       done(ok, ok ? out : String(out || "").replace(/^Error:\s*/m, "").split("\n").filter(function(l) { return l.trim() !== "" })[0] || "voxtype couldn't do it")

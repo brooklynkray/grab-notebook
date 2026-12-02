@@ -141,15 +141,15 @@ Item {
       var path = "Pages/Getting started.md"
       verify(text(path) !== undefined)
       files.disk["/tmp/copy/" + path] = "# My own edits\n\nkept, please"
-      // The page changes in Uber Notebook: yours is kept, its copy beside it.
+      // The page changes in Grab Notebook: yours is kept, its copy beside it.
       var p = ws.readPageNow(id)
-      p.blocks[p.content[0]].html = "Changed in Uber Notebook"
+      p.blocks[p.content[0]].html = "Changed in Grab Notebook"
       p.modified = new Date(Date.now() + 1000).toISOString()
       ws.savePage(p)
       tryVerify(function() { return text("Pages/Getting started (2).md") !== undefined }, 3000, "the page's copy, beside it")
       tryVerify(function() { return !mirror.busy }, 2000)
       compare(text(path), "# My own edits\n\nkept, please", "yours, as you left it")
-      verify(text("Pages/Getting started (2).md").indexOf("Changed in Uber Notebook") >= 0)
+      verify(text("Pages/Getting started (2).md").indexOf("Changed in Grab Notebook") >= 0)
       // The page in the trash: its copy goes; yours stays.
       ws.trashPage(id, false)
       tryVerify(function() { return text("Pages/Getting started (2).md") === undefined }, 3000)
@@ -160,11 +160,11 @@ Item {
       fresh()
       files.disk["/tmp/copy/Pages/Mine.md"] = "my own notes"
       files.disk["/tmp/copy/notes.txt"] = "keep me"
-      var made = ws.createPage({ parent: "", title: "Mine", blocks: [{ type: "p", html: "from Uber Notebook", indent: 0 }] })
+      var made = ws.createPage({ parent: "", title: "Mine", blocks: [{ type: "p", html: "from Grab Notebook", indent: 0 }] })
       mirror.on = true
       tryVerify(function() { return mirror.status === "Up to date" }, 2000)
       compare(text("Pages/Mine.md"), "my own notes", "a file of yours keeps its name")
-      verify(text("Pages/Mine (2).md").indexOf("from Uber Notebook") >= 0, "the page takes the next one")
+      verify(text("Pages/Mine (2).md").indexOf("from Grab Notebook") >= 0, "the page takes the next one")
       ws.trashPage(made.id, false)
       tryVerify(function() { return text("Pages/Mine (2).md") === undefined }, 2000, "the copy's own file goes")
       compare(text("Pages/Mine.md"), "my own notes", "yours stays")
@@ -208,7 +208,7 @@ Item {
       compare(Object.keys(files.disk).filter(function(p) { return /\.md$/.test(p) }).length, 0, "nothing written")
       mirror.folder = files.rootPath + "/Pages"
       mirror.sync()
-      verify(mirror.problem !== "", "not in Uber Notebook's own folders")
+      verify(mirror.problem !== "", "not in Grab Notebook's own folders")
       mirror.folder = "/tmp/copy"
       mirror.sync()
       tryVerify(function() { return mirror.status === "Up to date" }, 2000, "a good folder: it copies")
@@ -234,7 +234,7 @@ Item {
         compare(mds.length, 10)
         var total = mds.reduce(function(t, p) { return t + text(p).length }, 0)
         verify(total < 1000000 + 100000 + 50000, "within it: " + total)
-        verify(mds.some(function(p) { return text(p).indexOf("*(A synced block: open the page in Uber Notebook)*") >= 0 }), "past it: said")
+        verify(mds.some(function(p) { return text(p).indexOf("*(A synced block: open the page in Grab Notebook)*") >= 0 }), "past it: said")
       } finally {
         mirror.syncedMax = 16000000
         mirror.on = false

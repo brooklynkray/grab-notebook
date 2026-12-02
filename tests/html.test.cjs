@@ -111,7 +111,7 @@ check("pasted text keeps what it says, not how it looked", () => {
   const web = '<span style=" font-family:\'Comic Sans\'; font-size:40px; color:#123456; background-color:#000; font-weight:600;">Hi</span>'
     + ' <a href="javascript:evil()">bad</a> <a href="https://ok.org">ok</a><img src="x.png" /> t\u0007x';
   assert.equal(Html.sanitize(web), '<span style="font-weight:700;">Hi</span> bad <a href="https://ok.org">ok</a> tx');
-  assert.match(Html.sanitize(web, true), /color:#123456/, "unless it's Uber Notebook's own");
+  assert.match(Html.sanitize(web, true), /color:#123456/, "unless it's Grab Notebook's own");
 });
 
 check("the paragraph around a block", () => {
@@ -142,7 +142,7 @@ check("odd html doesn't break it", () => {
   assert.equal(Html.sanitize('<img src="x" onerror="alert(1)" />'), "", "pictures never come in with a paste");
 });
 
-check("links inside Uber Notebook", () => {
+check("links inside Grab Notebook", () => {
   const page = "uber-notebook://page/6f1c2b9e-0d3a-4f6e-9b1c-2e8a7d5f4c3b";
   const kept = Html.sanitize('<a href="' + page + '">Plans</a> <a href="uber-notebook://remind/2026-10-01T09:30">Thu 1 Oct 9:30</a> <a href="uber-notebook://page/../../x">bad</a> <a href="uber-notebook://run/rm">no</a>', true);
   assert.ok(kept.includes('href="' + page + '"'), "a page link is kept");
@@ -175,7 +175,7 @@ check("text from a page file can't become anything but text: no pictures, no odd
     html = plain(Blocks.cleanList(Workspace.flatten({ content: [blockId], blocks: { [blockId]: { id: blockId, type: "p", html: html } } }), { nest: true }))[0].html;
   }
   assert.equal(Html.plainText(html), "hello");
-  // Every kept look is one Uber Notebook could have written; anything else goes.
+  // Every kept look is one Grab Notebook could have written; anything else goes.
   const looks = [
     ['<span style="color: red&quot; onclick=&quot;x">a</span>', ""],
     ['<span style="color:#C00">a</span>', "color:#cc0000;"],
@@ -194,7 +194,7 @@ check("text from a page file can't become anything but text: no pictures, no odd
     assert.equal(out, css ? '<span style="' + css + '">a</span>' : "a", input);
     assert.equal(Html.sanitize(out, true), out, "the same the second time: " + input);
   }
-  // Links: the web, email, Uber Notebook's own; nothing else.
+  // Links: the web, email, Grab Notebook's own; nothing else.
   for (const [href, kept] of [["https://e.org", true], ["mailto:a@b.org", true], ["uber-notebook://page/" + pageId, true],
     ["file:///etc/passwd", false], ["javascript:alert(1)", false], ["data:text/html,x", false], ["FILE:///x", false], ["vbscript:x", false]]) {
     const out = Html.sanitize('<a href="' + href + '">a</a>', true);

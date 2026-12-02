@@ -144,7 +144,7 @@ Item {
     function test_3_turn_on() {
       fresh({ setupShown: true })
       tryVerify(function() { return strip().visible }, 1000)
-      compare(stripText(), "Use the Uber Notebook skill in Claude Code and Codex, and see reminder details in notifications.")
+      compare(stripText(), "Use the Grab Notebook skill in Claude Code and Codex, and see reminder details in notifications.")
       // (Pages starts under it: nothing of the page is under the strip.)
       compare(app.docView.anchors.topMargin, strip().height)
       var before = ws.index ? JSON.stringify(ws.index) : ""
@@ -156,7 +156,7 @@ Item {
       tryVerify(function() { return service.settings.reminderWords === true }, 1000)
       click(named(win(), "setupDone"))
       tryVerify(function() { return !app.setupPopup.visible }, 1000)
-      compare(stripText(), "Use the Uber Notebook skill in Claude Code and Codex.")
+      compare(stripText(), "Use the Grab Notebook skill in Claude Code and Codex.")
       click(named(win(), "setupStripTurnOn"))
       tryVerify(function() { return service.settings.agentSkill === true }, 1000, "one: turned on")
       verify(!app.setupPopup.opened, "no panel for one")

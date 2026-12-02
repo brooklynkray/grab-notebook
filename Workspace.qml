@@ -222,12 +222,12 @@ Item {
     // damaged too: never taken for an empty file, and written over.)
     var parsed = raw ? files.parseJson(raw) : null
     if (parsed === null && String(raw || "").trim() !== "") {
-      console.warn("Uber Notebook: " + path + " couldn't be read: it isn't JSON")
+      console.warn("Grab Notebook: " + path + " couldn't be read: it isn't JSON")
       keepUnreadable(path, [path])
       return clean(null)
     }
     try { return clean(parsed) } catch (e) {
-      console.warn("Uber Notebook: " + path + " couldn't be read: " + e)
+      console.warn("Grab Notebook: " + path + " couldn't be read: " + e)
       keepUnreadable(path, [path])
       return clean(null)
     }
@@ -334,7 +334,7 @@ Item {
     return text === null ? null : Workspace.cleanPage(files.parseJson(text), id)
   }
 
-  // A page a command asked for before it was read (just after Uber Notebook
+  // A page a command asked for before it was read (just after Grab Notebook
   // starts, while the rest are read in the background): read now, first, so
   // the command run again has it (isWarming(id) meanwhile). One that can't
   // be read isn't tried again for ten seconds: "couldn't read" meanwhile.
@@ -608,7 +608,7 @@ Item {
   // ---- reminders ---------------------------------------------------------------------------
 
   // A reminder comes as an Omarchy notification with what the block says;
-  // clicking it opens the page. One that came while Uber Notebook wasn't running
+  // clicking it opens the page. One that came while Grab Notebook wasn't running
   // comes when it starts, if it was in the last 12 hours.
   readonly property int lateness: 12 * 3600000
 
@@ -761,7 +761,7 @@ Item {
 
   // Pages/chats.json: each page's conversation with your agent (Agent.js
   // cleanChats), so it can be gone back to, after the panel's closed or
-  // Uber Notebook's started again.
+  // Grab Notebook's started again.
   property var chats: ({})
   property int chatsRevision: 0
   // (Read for this folder: till then, none shown or written.)
@@ -956,7 +956,7 @@ Item {
   }
 
   // Out of the trash for good: its file (and those of the pages in it) go to
-  // the notebooks folder's .trash, as nothing in Uber Notebook is ever deleted.
+  // the notebooks folder's .trash, as nothing in Grab Notebook is ever deleted.
   function deleteForever(id) {
     if (!index.pages[id]) return
     var all = Workspace.withDescendants(index, id)
@@ -1225,12 +1225,12 @@ Item {
   // fetchPage reads any; a redirect followed only to one of them; the
   // picture only from one of them. Then as fetchBookmark: done(bookmark
   // data, or null and why).
-  readonly property string fetchAgent: "Mozilla/5.0 (X11; Linux) Uber Notebook"
+  readonly property string fetchAgent: "Mozilla/5.0 (X11; Linux) Grab Notebook"
   function fetchBookmarkWithin(url, hosts, done) {
     var u = Bookmark.cleanUrl(url)
     var allowed = (hosts || []).map(function(h) { return Permissions.cleanHost(h) }).filter(function(h) { return h !== "" })
     function within(link) { var h = Permissions.hostOf(link); return h !== "" && allowed.indexOf(h) >= 0 }
-    if (!u || !within(u)) { done(null, "Uber Notebook may not contact that site for it"); return }
+    if (!u || !within(u)) { done(null, "Grab Notebook may not contact that site for it"); return }
     function kept(why) { done({ url: u, title: "", description: "", site: Bookmark.domain(u), image: "" }, why) }
     var at = { gen: generation, dest: Workspace.assetsDir(files.rootPath) }
     fetchPage(u, true, function(link) { return within(link) ? "" : "It goes on to a site you haven't let it contact: the link's kept" }, function(html, from, why) {
@@ -1550,7 +1550,7 @@ Item {
     files.pasteInto(Workspace.assetsDir(files.rootPath), done)
   }
 
-  // ---- out of Uber Notebook --------------------------------------------------------------------------
+  // ---- out of Grab Notebook --------------------------------------------------------------------------
 
   // A page and the pages in it as Markdown files, with their pictures, in
   // "<notebooks>/Exports/<title> <date>/"; the folder opens.

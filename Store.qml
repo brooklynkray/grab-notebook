@@ -28,7 +28,7 @@ Item {
 
   property string home: Quickshell.env("HOME")
   // Where imports are unpacked and converted for a moment (a tmpfs of your
-  // own). Without one (no XDG_RUNTIME_DIR), a folder of Uber Notebook's own in
+  // own). Without one (no XDG_RUNTIME_DIR), a folder of Grab Notebook's own in
   // your cache, yours alone (made as it starts), never /tmp, which every
   // account on the computer can look in.
   readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || cacheDir + "/run"
@@ -209,7 +209,7 @@ Item {
     }, { maxBytes: 3 * max + 1024 * 1024, timeoutMs: 30000 })
   }
 
-  // A file of Uber Notebook's own in a folder of its own (an agent's sandbox
+  // A file of Grab Notebook's own in a folder of its own (an agent's sandbox
   // profile), by the files helper (put): never through a link planted there.
   // done(ok).
   // (`copy`: the Markdown copy's folder, which may be a link to where you
@@ -287,7 +287,7 @@ Item {
       if (store.notes === h) store.notes = null
       if (code !== 0 && code !== -1) {
         store.notesFailures++
-        console.warn("Uber Notebook: the files helper stopped (" + code + "): " + String(errors || "").slice(0, 300))
+        console.warn("Grab Notebook: the files helper stopped (" + code + "): " + String(errors || "").slice(0, 300))
       }
       var left = h.waiting
       h.waiting = {}
@@ -324,7 +324,7 @@ Item {
       if (!h || h.dead) return
       var now = Date.now()
       for (var id in h.sent) {
-        if (now - h.sent[id] > 60000) { console.warn("Uber Notebook: the files helper isn't answering: started again"); h.run.stop(); return }
+        if (now - h.sent[id] > 60000) { console.warn("Grab Notebook: the files helper isn't answering: started again"); h.run.stop(); return }
       }
     }
   }
@@ -378,7 +378,7 @@ Item {
 
   // Omarchy launches it, in its own terminal; nothing here waits for it.
   // Its request (your words, the page's, what was said) is put in a file of
-  // its own, yours alone, in Uber Notebook's agent folder (in
+  // its own, yours alone, in Grab Notebook's agent folder (in
   // $XDG_RUNTIME_DIR), and it starts with a line saying to read it: a
   // program's command line is there for every account on the computer to
   // read, as long as it runs. done(ok) once it's launched (or not).
@@ -391,7 +391,7 @@ Item {
       if (!made) { if (done) done(false); return }
       putFile(dir, name, String(prompt), function(ok) {
         if (ok) Quickshell.execDetached(agentLauncher.concat([Agent.requestPointer(dir + "/" + name)]))
-        else console.warn("Uber Notebook: the agent's request couldn't be written")
+        else console.warn("Grab Notebook: the agent's request couldn't be written")
         if (done) done(ok)
       })
     })
@@ -445,8 +445,8 @@ Item {
 
   // The uber-notebook skill, linked into the folders agents read skills from (the
   // ones Omarchy links its own skills into) once you turn it on, so whichever
-  // agent you use knows Uber Notebook's commands. A link is only made where
-  // nothing has that name, and only Uber Notebook's own links are taken out
+  // agent you use knows Grab Notebook's commands. A link is only made where
+  // nothing has that name, and only Grab Notebook's own links are taken out
   // (to `target`, or to its skill in another place: an install before).
   readonly property var skillFolders: [".agents/skills", ".claude/skills", ".codex/skills", ".hermes/skills", ".pi/agent/skills"]
   // (Under a lock, `skillLock`, the one taking them out as it stops waits
@@ -473,12 +473,12 @@ Item {
   // once, as it starts.
   readonly property string skillToken: ("000000000" + Date.now().toString(36)).slice(-9) + (Math.random().toString(36) + "00000000").slice(2, 10)
   property string skillLock: { var r = Quickshell.env("XDG_RUNTIME_DIR"); return (r && r.indexOf("/") === 0 ? r : store.home + "/.cache") + "/uber-notebook-skills.lock" }
-  // Linked (`on`), or Uber Notebook's own links taken out: one at a time, the
+  // Linked (`on`), or Grab Notebook's own links taken out: one at a time, the
   // last asked for done last, so turning it on and off quickly ends as it was
   // left.
   property bool skillBusy: false
   property var skillNext: null
-  // Uber Notebook stopping (Service.qml, as it goes): never linked again,
+  // Grab Notebook stopping (Service.qml, as it goes): never linked again,
   // it's taking them out. (Not `stopping`: the window sets that as it's
   // reloaded, while this goes on running.)
   property bool skillsStopped: false
@@ -496,7 +496,7 @@ Item {
     }, { timeoutMs: 5000 })
   }
   // Only as this run stops (it marks the run stopped: nothing it asks for
-  // links after). (Each link taken out only if it's still Uber Notebook's:
+  // links after). (Each link taken out only if it's still Grab Notebook's:
   // read where it's kept, then taken out there; by the archive helper:
   // `runner`, the helper run from its text, kept as it started, when its
   // folder may be gone by now.)
@@ -548,7 +548,7 @@ Item {
       if (view) view.destroy()
       if (!ok && !quiet) failed("Couldn't save " + path.replace(home, "~") + (error ? ": " + error : ""))
       waiters.forEach(function(w) {
-        try { w(ok) } catch (e) { console.warn("Uber Notebook: after saving " + path + ": " + e) }
+        try { w(ok) } catch (e) { console.warn("Grab Notebook: after saving " + path + ": " + e) }
       })
       var next = queued[path]
       if (next) {
@@ -560,7 +560,7 @@ Item {
     function asBefore() {
       view = writerComponent.createObject(store, { path: path, blockWrites: stopping })
       view.saved.connect(function() {
-        // (Yours alone, as everything Uber Notebook writes: Qt makes a new
+        // (Yours alone, as everything Grab Notebook writes: Qt makes a new
         // file readable by others. As the shell stops, nothing more runs;
         // what's written then is in a folder that's yours alone.)
         if (!stopping) exec(["/usr/bin/chmod", "go-rwx", "--", path], null, { okCodes: [0, 1] })
@@ -695,7 +695,7 @@ Item {
     })
   }
 
-  // A folder of Uber Notebook's own (a profile's notes, the backups') made
+  // A folder of Grab Notebook's own (a profile's notes, the backups') made
   // yours alone (700), as one from before was made (755): nothing in it can
   // be reached by another account on the computer, whatever it holds. Never
   // your home folder itself (a profile there: its own files and folders in
@@ -714,7 +714,7 @@ Item {
     if (!paths.length) { if (done) done(true); return }
     exec(["/usr/bin/bash", "-c", privateScript, "uber-notebook-private"].concat(paths), function(ok) { if (done) done(ok) }, { okCodes: [0] })
   }
-  // What Uber Notebook keeps in a notes folder (a profile in your home
+  // What Grab Notebook keeps in a notes folder (a profile in your home
   // folder itself: these made yours alone, not the home folder).
   readonly property var ownEntries: ["Pages", ".trash", "library.json", "Exports", "Markdown"]
   // The notebooks' folders in a notes folder (each one with its
@@ -797,13 +797,13 @@ Item {
   function retry() {
     if (blockedFolder && active) locateTimer.restart()
   }
-  // Uber Notebook's own data folder (the demo's notes are in it).
+  // Grab Notebook's own data folder (the demo's notes are in it).
   property string dataFolder: ""
   // The open profile is new: its folder hasn't been opened yet (Profiles,
   // `fresh`).
   property bool newProfile: false
   // The notes folder made, if it isn't there yet: only a new profile's
-  // (and the folders it's in), or one in Uber Notebook's own data folder
+  // (and the folders it's in), or one in Grab Notebook's own data folder
   // (the demo's). One that was opened before and isn't there now is never
   // made again (a drive mounted in a folder of yours, ~/GDrive/Notes, not
   // mounted now: its mount point is an empty folder of yours), so nothing's
@@ -1239,7 +1239,7 @@ Item {
       paper: { pattern: "ruled", color: "ivory", spacing: "regular" },
       pen: "sans"
     }, [{
-      title: "Welcome to Uber Notebook",
+      title: "Welcome to Grab Notebook",
       blocks: [
         { type: "p", html: "This is your notebook. Everything you write is <span style=\"font-weight:700;\">saved as you go</span>, as plain files in " + Html.escapeText(rootPath.replace(home, "~")) + "." },
         { type: "h2", html: "Things to try" },
@@ -1249,7 +1249,7 @@ Item {
         tip("Turn the page with Ctrl+PgDown, or click the page's bottom corner"),
         tip("Paste or drop a picture onto the page"),
         tip("Give a page an index tab: \u22ef, then Add a tab"),
-        { type: "callout", tone: "yellow", html: "<span style=\"font-weight:700;\">Super+N</span> opens and closes Uber Notebook from anywhere. <span style=\"font-weight:700;\">Super+Alt+N</span> jots a quick note." },
+        { type: "callout", tone: "yellow", html: "<span style=\"font-weight:700;\">Super+N</span> opens and closes Grab Notebook from anywhere. <span style=\"font-weight:700;\">Super+Alt+N</span> jots a quick note." },
         { type: "p", html: "Back to the shelf (top left) to start another notebook, with the cover, paper and pen you like." }
       ]
     }, {}])
@@ -1471,7 +1471,7 @@ Item {
     }, { okCodes: [0, 1], timeoutMs: 3000, maxBytes: 64 * 1024 })
   }
 
-  // ---- out of Uber Notebook -----------------------------------------------------------------------
+  // ---- out of Grab Notebook -----------------------------------------------------------------------
 
   // Text onto the clipboard, given to wl-copy on its stdin (never as an
   // argument, which anyone on the computer could read while it's held).
@@ -1496,7 +1496,7 @@ Item {
   // `path` (a PNG, or as its ending says): true when it is.
   function saveGrab(result, path) {
     var ok = !!result && result.saveToFile(path)
-    // (Yours alone, as everything Uber Notebook writes.)
+    // (Yours alone, as everything Grab Notebook writes.)
     if (ok) exec(["/usr/bin/chmod", "go-rwx", "--", path], null, { okCodes: [0, 1] })
     return ok
   }
@@ -1516,7 +1516,7 @@ Item {
       if (ok && /^open$/m.test(String(out || ""))) store.failed(store.openDriveNote(to))
     }, { timeoutMs: 120000, maxBytes: 8192 })
   }
-  // Files of a folder of Uber Notebook's own (Pages/assets), by their names,
+  // Files of a folder of Grab Notebook's own (Pages/assets), by their names,
   // copied into `to` (an export's assets folder, made yours alone first):
   // only those (never the whole folder), each a new file yours alone (as
   // umask 077 leaves it, whatever the one copied was), a link copied as a
@@ -1545,7 +1545,7 @@ Item {
     Quickshell.execDetached(["/usr/bin/uwsm-app", "--", "/usr/bin/xdg-open", u])
   }
 
-  // A folder or file of Uber Notebook's own, by its full path (a profile's
+  // A folder or file of Grab Notebook's own, by its full path (a profile's
   // folder, the backups folder, a notebook's picture): never from a page.
   function openLocal(path) {
     var p = String(path || "")
@@ -1614,11 +1614,11 @@ Item {
   function notify(title, text, pageId, day) {
     var note = notification(title, text, pageId, day)
     helper(["notify"], function(ok, out) {
-      if (!ok) console.warn("Uber Notebook: a notification wasn't sent: " + String(out || "").trim().slice(0, 200))
+      if (!ok) console.warn("Grab Notebook: a notification wasn't sent: " + String(out || "").trim().slice(0, 200))
     }, { input: JSON.stringify(note), timeoutMs: 10000, maxBytes: 4096 })
   }
 
-  // A folder Uber Notebook made (an export), in the file manager.
+  // A folder Grab Notebook made (an export), in the file manager.
   function openPath(path) {
     if (path && path.indexOf(rootPath + "/") === 0) Quickshell.execDetached(["/usr/bin/uwsm-app", "--", "/usr/bin/xdg-open", path])
   }

@@ -7,7 +7,7 @@ import "@PLUGIN@" as UN
 
 // Text in any script, read through real pipes, in a real Quickshell (tests/run
 // starts it offscreen): Quickshell decodes what a program prints a piece at a
-// time, so every way Uber Notebook reads long text has it arrive ASCII, and
+// time, so every way Grab Notebook reads long text has it arrive ASCII, and
 // nothing comes back with a character cut in two (U+FFFD). Megabytes of
 // "é中😀" through the notes helper, the fallback read, execText, and the
 // agents' line filter. Prints PASS/FAIL lines, then DONE.

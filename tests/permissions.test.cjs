@@ -90,7 +90,7 @@ check("files from a folder you've said Always to: that folder and the ones in it
   assert.equal(P.without(list, "grok", "files", "/home/me/Pictures").length, 0, "taken back");
 });
 
-check("Uber Notebook's own folders: a file anywhere in one, not a folder whose name starts the same", () => {
+check("Grab Notebook's own folders: a file anywhere in one, not a folder whose name starts the same", () => {
   const kept = ["/home/me/Documents/Omanote", "/home/me/Documents/Uber Notebook Backups/", "", "/"];
   assert.ok(P.inAny(kept, "/home/me/Documents/Omanote/Pages/a.json"));
   assert.ok(P.inAny(kept, "/home/me/Documents//Omanote/b.png"), "however many slashes");

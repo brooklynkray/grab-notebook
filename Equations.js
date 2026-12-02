@@ -49,7 +49,7 @@ function clean(tex) {
 
 // ---- what's been drawn -------------------------------------------------------------
 
-// Drawings kept while Uber Notebook runs, shared by every editor: key ("D:"
+// Drawings kept while Grab Notebook runs, shared by every editor: key ("D:"
 // on its own, "I:" in a line, then its LaTeX) -> { svg, error }. Up to
 // MAX_DRAWN of them, with up to MAX_DRAWN_SVG characters of SVG in all;
 // then they're all let go (and drawn again as they're needed).

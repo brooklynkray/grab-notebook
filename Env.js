@@ -1,6 +1,6 @@
-// Env.js - the environment Uber Notebook's commands run in.
+// Env.js - the environment Grab Notebook's commands run in.
 //
-// The programs Uber Notebook runs (Run.qml, Stream.qml) don't inherit the
+// The programs Grab Notebook runs (Run.qml, Stream.qml) don't inherit the
 // shell's whole environment. A tool's own command gets only what it needs to
 // find your session (your home, your language, the Wayland, D-Bus and
 // PipeWire sockets, Hyprland's instance, a proxy you set), with PATH as the
@@ -15,7 +15,7 @@
 
 var PATH = "/usr/bin"
 
-// How every program Uber Notebook runs is started: leading a process group
+// How every program Grab Notebook runs is started: leading a process group
 // of its own (setsid, so it's stopped with everything it started), and
 // making whatever it writes yours alone (umask 077: files 600, folders 700),
 // never readable by another account on the computer: a picture pasted, a

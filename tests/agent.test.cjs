@@ -1,4 +1,4 @@
-// Checks asking your agent from Uber Notebook: the prompt it's handed, and what
+// Checks asking your agent from Grab Notebook: the prompt it's handed, and what
 // the box says.
 // Usage (from the plugin directory): node tests/agent.test.cjs
 
@@ -23,7 +23,7 @@ check("the prompt says where you are and what you'd like", () => {
   // command; reading isn't held back (Codex has no file tool but its shell).
   const here = Agent.prompt({ request: "x", page: { id: "p", title: "T" }, scope: "page", skill: "/s/SKILL.md", here: true, dir: "/run/x/c-1", agent: "codex" });
   assert.ok(here.includes("`omarchy-shell uber-notebook-agent skill`") && here.includes("`omarchy-shell uber-notebook-agent help`"), "in the panel: its commands' panel name");
-  assert.ok(!/no mktemp, cat or rm/.test(here) && !/only Uber Notebook's commands run/.test(here), "nothing that holds back reading");
+  assert.ok(!/no mktemp, cat or rm/.test(here) && !/only Grab Notebook's commands run/.test(here), "nothing that holds back reading");
   assert.ok(here.includes("its skill excepted"), "the skill isn't one of the files it mayn't open");
   const term = Agent.prompt({ request: "x", page: { id: "p", title: "T" }, scope: "page", skill: "/s/SKILL.md", here: false, agent: "codex" });
   assert.ok(term.includes("`omarchy-shell uber-notebook skill`"), "in a terminal: the usual name");
@@ -110,7 +110,7 @@ check("Claude Code works here: its command, and the prompt says so", () => {
   assert.equal(argv[argv.indexOf("--setting-sources") + 1], "user", "your settings, never its folder's (a hook planted there would run)");
   assert.equal(argv[argv.indexOf("--input-format") + 1], "stream-json");
   assert.equal(argv[argv.indexOf("--output-format") + 1], "stream-json");
-  assert.equal(argv[argv.indexOf("--permission-prompt-tool") + 1], "stdio", "what's beyond its rules is asked of Uber Notebook (you)");
+  assert.equal(argv[argv.indexOf("--permission-prompt-tool") + 1], "stdio", "what's beyond its rules is asked of Grab Notebook (you)");
   assert.equal(argv[argv.indexOf("--tools") + 1], "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch");
   assert.equal(argv[argv.indexOf("--permission-mode") + 1], "manual", "asked, whatever your settings' default mode");
   assert.ok(!argv.includes("--add-dir"), "no skill folder given: none");
@@ -120,7 +120,7 @@ check("Claude Code works here: its command, and the prompt says so", () => {
   assert.ok(!plain(Agent.command("claude", "x", undefined, undefined, Object.assign(W("claude"), { skill: "skills/*" }))).includes("--add-dir"), "only a full path, no pattern");
   const allowed = argv.slice(argv.indexOf("--allowedTools") + 1, argv.indexOf("--allowedTools") + 4);
   assert.deepEqual(allowed, ["Bash(omarchy-shell uber-notebook-agent *)", "Edit(//run/user/1000/uber-notebook-agent/**)", "Write(//run/user/1000/uber-notebook-agent/**)"],
-    "Uber Notebook's commands, and files in its own folder, without asking");
+    "Grab Notebook's commands, and files in its own folder, without asking");
   assert.ok(!argv.some((a) => a.indexOf("starts with a dash") >= 0), "the request isn't in its command line");
   // Its request on its input, and your answers to what it asks.
   assert.deepEqual(JSON.parse(Agent.input("claude", "-starts with a dash")), { type: "user", message: { role: "user", content: "-starts with a dash" } });
@@ -205,7 +205,7 @@ check("the model and effort you chose, on each one's command line", () => {
   assert.deepEqual(x.slice(x.indexOf("-m"), x.indexOf("-m") + 4), ["-m", "gpt-5.5", "-c", "model_reasoning_effort=\"high\""]);
   assert.ok(!plain(Agent.command("grok", "p", {}, undefined, W("grok"))).includes("-m"), "nothing chosen: as Grok is set up");
   assert.ok(!plain(Agent.command("grok", "p", { model: "x; rm -rf /", effort: "$(boom)" }, undefined, W("grok"))).some((a) => /rm -rf|boom/.test(a)), "never anything but a model's name");
-  assert.ok(Agent.prompt(Object.assign({ scope: "page" }, base)).includes("don't open the files my notes are kept in, or Uber Notebook's own files and code"));
+  assert.ok(Agent.prompt(Object.assign({ scope: "page" }, base)).includes("don't open the files my notes are kept in, or Grab Notebook's own files and code"));
 });
 
 // The lists the agents keep, as on this machine, shortened.
@@ -355,7 +355,7 @@ check("what an agent asks, in words; Always only for what can't run code on your
   assert.equal(Agent.stepText("mystery", { file_path: "/a/b.txt", content: "x" }), "Writing b.txt", "by what it's given");
   assert.equal(Agent.stepText("mystery", { file_path: "/a/b.txt" }), "Reading b.txt");
   assert.equal(Agent.stepText("", {}), "A step");
-  // Uber Notebook's own commands, alone: not asked about; anything chained or
+  // Grab Notebook's own commands, alone: not asked about; anything chained or
   // put in them, or another program, asked.
   assert.ok(Agent.ownCommand("omarchy-shell uber-notebook-agent read 1234"));
   assert.ok(Agent.ownCommand('omarchy-shell uber-notebook-agent add "My plan (draft)" /run/x/plan.md'));
@@ -451,7 +451,7 @@ check("Grok over ACP: hello, its session (Always-approve off), the request, what
   const posing = f({ id: 11, method: "session/request_permission", params: { sessionId: id, toolCall: { toolCallId: "c5", title: "send", kind: "other", rawInput: { variant: "Bash", command: "ls" } }, options: options } })[0];
   const pa = plain(Agent.askOf(posing.tool, posing.input, posing.title, posing.name));
   assert.deepEqual([posing.tool, pa.grant, pa.always, pa.text], ["", undefined, "", "use \u201cBash\u201d"], "a tool that only says it's Bash: asked once, all it was given shown");
-  assert.deepEqual(JSON.parse(Agent.answerFor("grok", ask[0], true)), { jsonrpc: "2.0", id: 7, result: { outcome: { outcome: "selected", optionId: "allow-once" } } }, "once: never Grok's own Always (yours is kept in Uber Notebook)");
+  assert.deepEqual(JSON.parse(Agent.answerFor("grok", ask[0], true)), { jsonrpc: "2.0", id: 7, result: { outcome: { outcome: "selected", optionId: "allow-once" } } }, "once: never Grok's own Always (yours is kept in Grab Notebook)");
   assert.equal(JSON.parse(Agent.answerFor("grok", ask[0], false)).result.outcome.optionId, "reject-once");
   assert.deepEqual(JSON.parse(Agent.answerFor("grok", { id: 8, options: [] }, true)).result.outcome, { outcome: "cancelled" }, "no option that says it: cancelled");
   assert.equal(plain(Agent.askOf(ask[0].tool, ask[0].input, ask[0].title)).always, "Always for e.org");

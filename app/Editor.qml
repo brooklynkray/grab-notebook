@@ -3941,7 +3941,7 @@ FocusScope {
 
   // ---- the clipboard -------------------------------------------------------------------------
 
-  // What Uber Notebook itself last copied, so pasting it back keeps everything.
+  // What Grab Notebook itself last copied, so pasting it back keeps everything.
   property string lastCopied: ""
   property var copiedBlocks: null
 
@@ -3975,7 +3975,7 @@ FocusScope {
   function withClipboard(fn, primary) {
     function go() {
       clipReady = true
-      try { fn() } catch (e) { console.warn("Uber Notebook: pasting: " + e) } finally { clipReady = false; clipPlain = null }
+      try { fn() } catch (e) { console.warn("Grab Notebook: pasting: " + e) } finally { clipReady = false; clipPlain = null }
     }
     if (typeof readClipboard !== "function") {
       if (primary === true) return

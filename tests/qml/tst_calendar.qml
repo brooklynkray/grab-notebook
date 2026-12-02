@@ -140,7 +140,7 @@ Item {
       fresh()
       var e = add({ title: "Dentist", start: iso(today(), 15), end: iso(today(), 15, 45), color: "blue" })
       tryVerify(function() { var d = onDisk(); return d && d.events.length === 1 && d.events[0].title === "Dentist" }, 1000, "in Pages/calendar.json")
-      // Read again, as when Uber Notebook starts.
+      // Read again, as when Grab Notebook starts.
       ws.calendar = Calendar.make()
       ws.loadCalendar()
       tryVerify(function() { return ws.calendar.events.length === 1 }, 1000)

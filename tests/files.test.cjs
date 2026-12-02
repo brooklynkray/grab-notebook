@@ -120,7 +120,7 @@ try {
   });
   check("a file of its own: made only where nothing is, taken out only as it was made", () => {
     const d = folder("owned");
-    const text = "[Desktop Entry]\nName=Uber Notebook\n";
+    const text = "[Desktop Entry]\nName=Grab Notebook\n";
     const at = path.join(d, "entry.desktop");
     assert.equal(helperRun(["create-owned", at, text]).out.trim(), "made");
     assert.equal(fs.readFileSync(at, "utf8"), text);
@@ -137,7 +137,7 @@ try {
     assert.equal(helperRun(["remove-owned", at, text]).out.trim(), "kept");
     fs.writeFileSync(at, text);
     assert.equal(helperRun(["remove-owned", at, text]).out.trim(), "removed");
-    // As Uber Notebook stops, run from its text (kept as it started), its
+    // As Grab Notebook stops, run from its text (kept as it started), its
     // file gone already: the same.
     assert.equal(helperRun(["create-owned", at, text]).out.trim(), "made");
     const fromText = spawnSync("/usr/bin/python3", ["-I", "-S", "-c", fs.readFileSync(helper, "utf8"), "remove-owned", at, text], { encoding: "utf8" });
@@ -280,7 +280,7 @@ try {
     assert.ok(!fs.existsSync(path.join(outside, "new.json")));
     assert.equal(overFolder.ok, false);
     assert.deepEqual([odd.id, odd.ok], [null, false]);
-    assert.deepEqual([unknown.ok, unknown.error], [false, "no such request"], "only what Uber Notebook asks for");
+    assert.deepEqual([unknown.ok, unknown.error], [false, "no such request"], "only what Grab Notebook asks for");
     assert.ok(fs.existsSync(path.join(root, "Pages", "a.json")));
     assert.deepEqual(fs.readdirSync(path.join(root, "Pages")).filter((n) => n.endsWith(".tmp")), [], "no half-written file left");
     // A page written survives a power cut: the file on disk, then its
@@ -703,7 +703,7 @@ try {
       const seen = fs.readFileSync(path.join(bus, "monitor.txt"), "utf8");
       const call = seen.slice(seen.indexOf("member=Notify"));
       assert.ok(seen.indexOf("member=Notify") >= 0, seen);
-      for (const want of ['string "Uber Notebook"', 'string "-rf Call the dentist"', 'string "before Friday ✓"', 'string "urgency"', "byte 1",
+      for (const want of ['string "Grab Notebook"', 'string "-rf Call the dentist"', 'string "before Friday ✓"', 'string "urgency"', "byte 1",
         'string "omarchy-glyph"', 'string "omarchy-exec-argv"', 'string "["/usr/bin/omarchy-shell","uber-notebook","open","0b6f8f9e-1111-4222-8333-944455556666"]"', "int32 -1"]) {
         assert.ok(call.indexOf(want) >= 0, "the call has " + want + ":\n" + call.slice(0, 1500));
       }
