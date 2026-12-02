@@ -2,7 +2,7 @@ import QtQuick
 
 // The foot of Pages' sidebar, and the shelf's corner: when there's a newer
 // Grab Notebook, a line that says so (a click: what's new in it, and updating);
-// then who made Grab Notebook, on X (a click opens the profile in your browser).
+// then who made Grab Notebook, on GitHub (a click opens the profile in your browser).
 Column {
   id: sf
 
@@ -10,8 +10,8 @@ Column {
   property var service: null
   signal notesRequested()
 
-  readonly property string handle: "devsec_ai"
-  readonly property string profileUrl: "https://x.com/" + handle
+  readonly property string handle: "brooklynkray"
+  readonly property string profileUrl: "https://github.com/" + handle
   readonly property var updates: service && service.updates ? service.updates : null
   readonly property bool updateShown: updates !== null && updates.available
 
@@ -50,10 +50,10 @@ Column {
     TapHandler { onTapped: sf.notesRequested() }
   }
 
-  // On X: there to see, quietly (brighter under the pointer).
+  // On GitHub: there to see, quietly (brighter under the pointer).
   Rectangle {
     id: xLine
-    objectName: "footerX"
+    objectName: "footerGitHub"
     width: parent.width
     height: 24
     radius: 6
@@ -62,15 +62,18 @@ Column {
       x: 12
       anchors.verticalCenter: parent.verticalCenter
       spacing: 6
-      XLogo {
+      Text {
         anchors.verticalCenter: parent.verticalCenter
-        size: 10
+        textFormat: Text.PlainText
+        text: "\u{f02a4}"
+        font.family: sf.theme.iconFont
+        font.pixelSize: 12
         color: xHover.hovered ? sf.theme.text : sf.theme.faint
       }
       Text {
         anchors.verticalCenter: parent.verticalCenter
         textFormat: Text.PlainText
-        text: "Follow me on X"
+        text: "Follow me on GitHub"
         font.family: sf.theme.uiFont
         font.pixelSize: 11
         color: xHover.hovered ? sf.theme.muted : sf.theme.faint

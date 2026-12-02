@@ -258,8 +258,8 @@ Item {
       section("about")
       verify(named(win(), "updateCheck") !== null)
       // On X, from About.
-      click(named(win(), "aboutX"))
-      verify(files.opened.indexOf("https://x.com/devsec_ai") >= 0)
+      click(named(win(), "aboutGitHub"))
+      verify(files.opened.indexOf("https://github.com/brooklynkray") >= 0)
       closeAll()
       // Opened again: where it was.
       app.openSettings("")
@@ -273,8 +273,8 @@ Item {
       verify(foot !== null)
       compare(named(foot, "footerUpdate"), null, "no newer version: nothing said")
       files.opened = []
-      click(named(foot, "footerX"))
-      compare(files.opened[0], "https://x.com/devsec_ai")
+      click(named(foot, "footerGitHub"))
+      compare(files.opened[0], "https://github.com/brooklynkray")
       // And the shelf's corner.
       app.showSpace("notebooks")
       wait(100)

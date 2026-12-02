@@ -2352,8 +2352,8 @@ var SECTIONS = [
       "Only shown when a newer version exists."
      ],
      [
-      "'Follow me on X' at the sidebar's foot (or the shelf's corner)",
-      "Opens @devsec_ai on X in your browser",
+      "'Follow me on GitHub' at the sidebar's foot (or the shelf's corner)",
+      "Opens brooklynkray on GitHub in your browser",
       ""
      ]
     ]
@@ -3049,7 +3049,7 @@ var SECTIONS = [
      ],
      [
       "Settings → About → Contact",
-      "Follow me on X (@devsec_ai), Project page",
+      "Follow me on GitHub (brooklynkray), Based on Uber Notebook, Project page",
       ""
      ],
      [
@@ -3253,8 +3253,8 @@ var SECTIONS = [
       ""
      ],
      [
-      "Settings → About → Contact → @devsec_ai / Project page → Open",
-      "Opens the author's X profile, or the project's homepage, in your browser.",
+      "Settings → About → Contact → brooklynkray / Based on Uber Notebook / Project page → Open",
+      "Opens your GitHub profile, the original Uber Notebook, or the project's homepage, in your browser.",
       "Project page shows only when the manifest has a homepage."
      ],
      [

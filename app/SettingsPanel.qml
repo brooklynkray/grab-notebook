@@ -1575,14 +1575,25 @@ Popup {
           visible: panel.section === "about"
           title: "Contact"
           Line {
-            label: "Follow me on X"
-            note: "@devsec_ai: news, what's next, and a place to say hello."
+            label: "Follow me on GitHub"
+            note: "brooklynkray: what I'm building, and a place to say hello."
             TextButton {
-              objectName: "aboutX"
+              objectName: "aboutGitHub"
               theme: panel.theme
-              xMark: true
-              text: "@devsec_ai"
-              onClicked: if (panel.service && panel.service.store) panel.service.store.openUrl("https://x.com/devsec_ai")
+              icon: "\u{f02a4}"
+              text: "brooklynkray"
+              onClicked: if (panel.service && panel.service.store) panel.service.store.openUrl("https://github.com/brooklynkray")
+            }
+          }
+          Line {
+            label: "Based on Uber Notebook"
+            note: "Grab Notebook started from Uber Notebook by marcho78 (MIT licence)."
+            TextButton {
+              objectName: "aboutOriginal"
+              theme: panel.theme
+              icon: panel.theme.icons.openExternal
+              text: "Open"
+              onClicked: if (panel.service && panel.service.store) panel.service.store.openUrl("https://github.com/marcho78/ubernotebook")
             }
           }
           Line {
