@@ -816,11 +816,22 @@ Rectangle {
     // The calendar, the library and people.
     Row {
       id: navRow
-      readonly property int shown: (bar.shows("calendar") ? 1 : 0) + (bar.shows("library") ? 1 : 0) + (bar.shows("people") ? 1 : 0)
+      readonly property int shown: (bar.shows("home") ? 1 : 0) + (bar.shows("calendar") ? 1 : 0) + (bar.shows("library") ? 1 : 0) + (bar.shows("people") ? 1 : 0)
       readonly property real tileW: shown ? (width - spacing * (shown - 1)) / shown : 0
       visible: shown > 0
       width: parent.width
       spacing: 4
+      NavTile {
+        objectName: "homeTile"
+        visible: bar.shows("home")
+        width: navRow.tileW
+        itemId: "home"
+        icon: bar.theme.icons.home
+        text: "Home"
+        tip: "Your front page"
+        checked: bar.view.homeShown
+        onClicked: bar.view.openHome()
+      }
       NavTile {
         objectName: "calendarTile"
         visible: bar.shows("calendar")

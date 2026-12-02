@@ -80,6 +80,8 @@ FocusScope {
   property bool peopleShown: false
   // Templates (yours and Grab Notebook's), in place of a page.
   property bool templatesShown: false
+  // The front page (HomeView.qml): Grab, your topics, what you changed last.
+  property bool homeShown: false
   // An event just made from "More" with nothing in it yet (it goes if it's left empty).
   property string justMade: ""
 
@@ -118,10 +120,13 @@ FocusScope {
 
   // Pages shown: the page you were on last, else the first one.
   function activate() {
-    if (tagShown || libraryShown || peopleShown || templatesShown) return
+    if (tagShown || libraryShown || peopleShown || templatesShown || homeShown) return
     if (page) { focusPage(false); return }
     if (!workspace || !workspace.ready) { pendingActivate = true; return }
     workspace.ensureStarted()
+    // Grab Notebook opens on its front page.
+    openHome()
+    return
     var ix = workspace.index
     var last = settings.lastPage || ""
     if (last && ix.pages[last] && !Workspace.inTrash(ix, last)) { open(last); return }
@@ -156,6 +161,7 @@ FocusScope {
     if (String(id).indexOf("library") === 0) { openLibrary(String(id).slice(8), fromHistory); return }
     if (String(id).indexOf("people") === 0) { openPeople(String(id).slice(7), fromHistory); return }
     if (id === "templates") { openTemplates(fromHistory); return }
+    if (id === "home") { openHome(fromHistory); return }
     commit()
     workspace.readPage(id, function(p) {
       if (!p) { view.toast("That page isn't there any more"); return }
@@ -166,6 +172,7 @@ FocusScope {
       view.libraryShown = false
       view.peopleShown = false
       view.templatesShown = false
+      view.homeShown = false
       view.show(p)
       if (!fromHistory) {
         view.history = view.history.slice(0, view.historyAt + 1).concat([id]).slice(-100)
@@ -700,6 +707,7 @@ FocusScope {
     libraryShown = false
     peopleShown = false
     templatesShown = false
+    homeShown = false
     calendarShown = true
     var d = Dates.fromIso(day)
     // The view it was in last time (the first time it opens).
@@ -808,6 +816,7 @@ FocusScope {
     calendarShown = false
     libraryShown = false
     templatesShown = false
+    homeShown = false
     peopleShown = true
     peopleView.show(id || "")
     if (!fromHistory) {
@@ -863,6 +872,29 @@ FocusScope {
     return c ? Contacts.href(c.id) : ""
   }
 
+  // ---- the front page -------------------------------------------------------------------------
+
+  // Grab Notebook's front page, in place of a page.
+  function openHome(fromHistory) {
+    if (!workspace) return
+    commit()
+    page = null
+    editor.load([])
+    pageDirty = false
+    tagShown = ""
+    calendarShown = false
+    libraryShown = false
+    peopleShown = false
+    templatesShown = false
+    homeShown = true
+    homeView.reset()
+    if (!fromHistory) {
+      history = history.slice(0, historyAt + 1).concat(["home"]).slice(-100)
+      historyAt = history.length - 1
+    }
+    homeView.forceActiveFocus()
+  }
+
   // ---- the Library ----------------------------------------------------------------------------
 
   // Everything put on the pages (links, files, videos, pictures, audio
@@ -877,6 +909,7 @@ FocusScope {
     calendarShown = false
     peopleShown = false
     templatesShown = false
+    homeShown = false
     libraryShown = true
     libraryView.reset(kind)
     if (!fromHistory) {
@@ -900,6 +933,7 @@ FocusScope {
     libraryShown = false
     peopleShown = false
     templatesShown = false
+    homeShown = false
     tagShown = n
     if (!fromHistory) {
       history = history.slice(0, historyAt + 1).concat(["tag:" + n]).slice(-100)
@@ -1074,7 +1108,7 @@ FocusScope {
   function pageTitleText() { return titleEdit.text }
 
   // A page is what's shown (not the calendar, People, the Library...).
-  function pageShown() { return page !== null && !calendarShown && !libraryShown && !peopleShown && !templatesShown && tagShown === "" }
+  function pageShown() { return page !== null && !calendarShown && !libraryShown && !peopleShown && !templatesShown && !homeShown && tagShown === "" }
   // Back on a page from another view: the keyboard to it, if it was left in
   // the view put away (or somewhere you can't see). (That view may still be
   // fading out: it's asked whether it holds the keyboard, not whether it shows.)
@@ -1160,6 +1194,7 @@ FocusScope {
     libraryShown = false
     peopleShown = false
     templatesShown = false
+    homeShown = false
     startWith = null
     pendingActivate = true
   }
@@ -2869,6 +2904,7 @@ FocusScope {
     calendarShown = false
     libraryShown = false
     peopleShown = false
+    homeShown = false
     templatesShown = true
     templatesView.reset()
     templatesView.focusSearch()
@@ -2957,11 +2993,11 @@ FocusScope {
         Item { width: 6; height: 1 }
         // The calendar shown, the Library, or People.
         Text {
-          visible: view.calendarShown || view.libraryShown || view.peopleShown || view.templatesShown
+          visible: view.calendarShown || view.libraryShown || view.peopleShown || view.templatesShown || view.homeShown
           anchors.verticalCenter: parent.verticalCenter
           leftPadding: 6
           textFormat: Text.PlainText
-          text: view.templatesShown ? "Templates" : view.peopleShown ? "People" : view.libraryShown ? "Library" : "Calendar"
+          text: view.homeShown ? "Home" : view.templatesShown ? "Templates" : view.peopleShown ? "People" : view.libraryShown ? "Library" : "Calendar"
           font.family: view.theme.uiFont
           font.pixelSize: 13
           color: view.theme.text
@@ -3080,10 +3116,10 @@ FocusScope {
           tip: view.dictating ? "Done dictating  Ctrl+Shift+D" : view.recorder && view.recorder.checked && !view.recorder.canTranscribe ? "Dictation needs voxtype (Omarchy's dictation)" : "Dictate: say it, and it's written where you are  Ctrl+Shift+D"
           onClicked: view.dictate()
         }
-        IconButton { visible: view.tagShown === "" && !view.calendarShown && !view.libraryShown && !view.peopleShown && !view.templatesShown; theme: view.theme; icon: view.theme.icons.search; size: 30; iconSize: 16; tip: "Find on this page  Ctrl+F"; checked: findBar.shown; onClicked: findBar.toggle() }
+        IconButton { visible: view.tagShown === "" && !view.calendarShown && !view.libraryShown && !view.peopleShown && !view.templatesShown && !view.homeShown; theme: view.theme; icon: view.theme.icons.search; size: 30; iconSize: 16; tip: "Find on this page  Ctrl+F"; checked: findBar.shown; onClicked: findBar.toggle() }
         IconButton {
           id: moreButton
-          visible: !view.calendarShown && !view.libraryShown && !view.peopleShown && !view.templatesShown
+          visible: !view.calendarShown && !view.libraryShown && !view.peopleShown && !view.templatesShown && !view.homeShown
           theme: view.theme; icon: view.theme.icons.more; size: 30; iconSize: 16; tip: "Font, width, export, trash"
           active: view.page !== null
           onClicked: pageMenu.open()
@@ -3161,6 +3197,20 @@ FocusScope {
       anchors.bottom: parent.bottom
       width: parent.width
       visible: view.templatesShown
+      theme: view.theme
+      workspace: view.workspace
+      view: view
+    }
+
+    // The front page, in place of a page.
+    HomeView {
+      id: homeView
+      objectName: "homeView"
+      z: 2
+      anchors.top: topBar.bottom
+      anchors.bottom: parent.bottom
+      width: parent.width
+      visible: view.homeShown
       theme: view.theme
       workspace: view.workspace
       view: view
@@ -3790,7 +3840,7 @@ FocusScope {
 
     // No page open (none yet, or every one in the trash).
     Column {
-      visible: view.page === null && view.tagShown === "" && !view.calendarShown && !view.libraryShown && !view.peopleShown && !view.templatesShown && view.workspace !== null && view.workspace.ready
+      visible: view.page === null && view.tagShown === "" && !view.calendarShown && !view.libraryShown && !view.peopleShown && !view.templatesShown && !view.homeShown && view.workspace !== null && view.workspace.ready
       anchors.centerIn: parent
       spacing: 12
       Text {
