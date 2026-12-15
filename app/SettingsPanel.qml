@@ -1586,17 +1586,6 @@ Popup {
             }
           }
           Line {
-            label: "Based on Uber Notebook"
-            note: "Grab Notebook started from Uber Notebook by marcho78 (MIT licence)."
-            TextButton {
-              objectName: "aboutOriginal"
-              theme: panel.theme
-              icon: panel.theme.icons.openExternal
-              text: "Open"
-              onClicked: if (panel.service && panel.service.store) panel.service.store.openUrl("https://github.com/marcho78/ubernotebook")
-            }
-          }
-          Line {
             visible: panel.updates !== null && panel.updates.homepage !== ""
             label: "Project page"
             note: panel.updates ? panel.updates.homepage.replace(/^https:\/\//, "") : ""

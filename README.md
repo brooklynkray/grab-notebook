@@ -2,9 +2,8 @@
 
 ![Grab Notebook's Home: the GRAB banner, Brooklyn's Notebook, your topics and the pages you were on last](screenshots/01-home.webp)
 
-*Grab Notebook is [Brooklyn Kray](https://github.com/brooklynkray)'s own
-version of [Uber Notebook](https://github.com/marcho78/ubernotebook) by
-marcho78, with a Home dashboard, the Grab name and look, and the way I use it
+*Grab Notebook is [Brooklyn Kray](https://github.com/brooklynkray)'s
+notebook for Omarchy, built around a Home dashboard and the way I use it
 with AI. Grab, as in grabbing knowledge.*
 
 Your notes, in your Omarchy shell. Press **Super+N**, or click the notebook in
@@ -530,10 +529,7 @@ box.
 ## Where your notebooks are
 
 In `~/Documents/Grab Notebook` (or `~/Grab Notebook` without a Documents folder), unless
-you pick another folder in the settings (each profile keeps its own). Uber
-Notebook, the app Grab Notebook comes from, was called Omanote while it was being made: notes from then, in
-whichever folder they are, open as they always did, their `omanote://` links
-included.
+you pick another folder in the settings (each profile keeps its own).
 
 ```
 Grab Notebook/
@@ -1473,20 +1469,6 @@ Your notes are never touched. What stays:
   `voxtype config set meeting.enabled false` turns it off
 
 To remove everything for good, delete those folders after uninstalling.
-
-## Grab Notebook and Uber Notebook
-
-Grab Notebook started as a fork of
-[Uber Notebook](https://github.com/marcho78/ubernotebook) by marcho78, which
-built nearly all of it: Pages, the paper notebooks, the calendar, People, the
-agent panel and the rest. Thank you. What Grab Notebook adds: the Home
-dashboard, the Grab name and banner, and its own screenshots and guide.
-
-Coming from Uber Notebook? Your notes carry over: `uber-notebook://` links in
-them work and are written back as `grab-notebook://`, backups made by Uber
-Notebook can be restored, and the old `omarchy-shell uber-notebook …` commands
-still answer. Move `~/Documents/Uber Notebook` to `~/Documents/Grab Notebook`
-(or point your profile at the old folder in Settings).
 
 ## License
 

@@ -16,7 +16,7 @@ date).
   meeting, a sketch). `keyboard-shortcuts.pdf` is made from
   `dev/starter-shortcuts.html` with `dev/starter --pdf`.
 
-A page is Markdown as agents write it (see `skills/uber-notebook/SKILL.md`):
+A page is Markdown as agents write it (see `skills/grab-notebook/SKILL.md`):
 headings, lists, to-dos, tables, callouts, `<details>` toggles, code, and
 fenced `mindmap`, `board`, `contact`, `agenda` and `event` blocks. Front
 matter: `title`, `icon`, `parent`, `order`, `favorite`, `cover`, and
