@@ -2,6 +2,11 @@
 
 ![Grab Notebook's Home: the GRAB banner, Brooklyn's Notebook, your topics and the pages you were on last](screenshots/01-home.webp)
 
+*Grab Notebook is [Brooklyn Kray](https://github.com/brooklynkray)'s own
+version of [Uber Notebook](https://github.com/marcho78/ubernotebook) by
+marcho78, with a Home dashboard, the Grab name and look, and the way I use it
+with AI. Grab, as in grabbing knowledge.*
+
 Your notes, in your Omarchy shell. Press **Super+N**, or click the notebook in
 the top bar, and **Pages** opens: a workspace of pages made of blocks, the
 way Notion does it. Type `/` for any kind of block, drag blocks around by
@@ -70,6 +75,57 @@ shelf.
 * **Plain files.** Every notebook is a folder of JSON files in
   `~/Documents/Uber Notebook`, pictures beside them; export any notebook as Markdown.
 
+## Brain dump, then Ctrl+J
+
+The way I use Grab Notebook most: **write first, organise later.** In a
+lecture or a lab I type everything into one page, as fast as it comes, with
+no headings and no tidying. Then I press **Ctrl+J** and tell my AI agent what
+I want that mess to become.
+
+1. **Brain dump.** New page (**Ctrl+N**), type. Typos and half sentences are
+   fine.
+2. **Ctrl+J.** *Ask your agent* opens over the page. Say what you want in
+   plain words, and press Enter.
+3. **Watch it write.** The agent (Claude Code, Grok or Codex) works on the
+   page through Grab Notebook's own commands: headings, callouts, to-dos,
+   tables, **mind maps** and **diagrams** appear as it goes. Every change is
+   a step you can undo, and the page keeps its version from before in
+   *Page history*.
+4. **Keep going.** Reply in the same panel: "make the diagram simpler",
+   "add a table of the ports", "turn the to-dos into a checklist for
+   tomorrow". Each page keeps its own conversation.
+
+**My brain dump** from a day of a course, and **Ctrl+J** asking for it organised:
+
+![A brain dump page: a day of scanning notes typed as one long paragraph](screenshots/08-brain-dump.webp)
+
+![Ctrl+J's Ask your agent panel over the page, asking to turn the brain dump into organised notes with a mind map, a diagram and to-dos](screenshots/09-ctrl-j.webp)
+
+**What comes back**: a summary, a **mind map** of everything in it, and a
+**diagram** (a decision tree) to follow:
+
+![The organised page: a summary callout and a coloured mind map of the scanning topics](screenshots/10-mind-map.webp)
+
+![A decision-tree diagram: which Nmap scan to use, question by question](screenshots/11-diagram.webp)
+
+**Things to ask for**, in your own words:
+
+| Ask | What you get |
+|-----|--------------|
+| "Turn this into organised notes" | headings, short paragraphs and callouts |
+| "Make a mind map of this" | a mind map drawn on the page, colour by branch |
+| "Make a diagram of how this works" / "a decision tree" | a flowchart drawn on the page (open it large to zoom, or save it as a picture) |
+| "Pull out the to-dos" | a checklist, with reminders if you give times |
+| "Make a table comparing these" | a table |
+| "Make me quiz questions from this" | questions to test yourself, answers folded away |
+| "Summarise this page" | a short summary at the top |
+| "Link this to my other notes" | links to the pages it's related to |
+
+Pick words or blocks first to ask about just those, or choose **New page**
+in the panel to have the agent write a fresh page. The agent uses your own
+login (subscription or key). More on how it works, the models and efforts,
+and keeping it safe: *Ask your agent, from Grab Notebook* under [Settings](#settings), and [Security](#security).
+
 ## Screenshots
 
 **Home**, the front page: your topics as cards, today at a glance, and the
@@ -114,7 +170,7 @@ you haven't set it up), with the model you picked for it.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/marcho78/ubernotebook.git --enable
+omarchy plugin add https://github.com/brooklynkray/grab-notebook.git --enable
 ```
 
 That's all: no setup step, and your Hyprland config is not touched. Grab Notebook
@@ -276,8 +332,8 @@ page, as *Habit to track* and *Time slot* do those.
 ## Pages
 
 Pages is where Grab Notebook opens: not a notebook on a desk, but a workspace of
-pages, the way Notion does it. The first time it's Pages; after that, Uber
-Notebook opens where you were last, Pages or the notebooks.
+pages, the way Notion does it. Grab Notebook opens on **Home**: your topics as cards, today at a glance,
+and the pages you were on last.
 
 **A notebook moved to Pages.** Right-click a notebook on the shelf, *Move to
 Pages…*: it becomes a page called what it is (📓), with a page inside it for
@@ -336,7 +392,7 @@ takes them along.
 | An email in a line | An email typed (then a space) or pasted becomes a link by itself: to your mail app, or, when it's someone's in *People*, to them (their card on a click) |
 | A date in a line | **@** and a date: `@tomorrow`, `@fri 3pm`, `@in 2 hours`, `@oct 3`, `@2026-12-24` |
 | A reminder | **@** and a date, then *Remind me*: an Omarchy notification then, saying a reminder is due (with **Settings → Notifications → Show reminder details in notifications** on, the page's title and what the line says); click it to open the page |
-| A tag | **#** and a name, anywhere in a line: `#errand`, `#project/uber-notebook` (letters, digits, `-`, `_` and `/`; not only digits). The **#** menu offers the tags you have (and a new one with what's typed); a space or a stop after a name makes it a tag too. A tag is drawn in its color; click it (or it in the sidebar's *Tags*, or find it with **Ctrl+P** and `#`) for every block with it, page by page: tick to-dos there, click a block to go to it on its page. At the top of that view: the tag's color (Pages' colors, or **Custom…**, the color picker), renaming it on every page (renamed to a tag you have, the two are one), and taking it off every page (each page keeps the version before in its *Page history*) |
+| A tag | **#** and a name, anywhere in a line: `#errand`, `#project/grab-notebook` (letters, digits, `-`, `_` and `/`; not only digits). The **#** menu offers the tags you have (and a new one with what's typed); a space or a stop after a name makes it a tag too. A tag is drawn in its color; click it (or it in the sidebar's *Tags*, or find it with **Ctrl+P** and `#`) for every block with it, page by page: tick to-dos there, click a block to go to it on its page. At the top of that view: the tag's color (Pages' colors, or **Custom…**, the color picker), renaming it on every page (renamed to a tag you have, the two are one), and taking it off every page (each page keeps the version before in its *Page history*) |
 | Color-code tags | A tag's **⋯** in the sidebar (or a right-click on it): *Color*, *Rename…*, *Take it off every page*; or the palette at the top of its blocks. A tag inside another (`#work/acme`) takes the color of the one it's in (`#work`) until it has its own, and comes after it in the sidebar. *A–Z* at the top of the sidebar's *Tags* sorts them by color instead (Pages' colors in order, then yours, then gray). The **#** menu shows each tag in its color |
 | A link to a page, as a block | `/link`, then pick the page. Under the pointer, *Change* beside it picks another page (one step **Ctrl+Z** takes back); a link whose page is gone says so, and *Link to a page* fixes it |
 | A link to a page in a line | **[[** and part of its name (or a new name, for a new page); click the link to go there |
@@ -475,7 +531,7 @@ box.
 
 In `~/Documents/Uber Notebook` (or `~/Uber Notebook` without a Documents folder), unless
 you pick another folder in the settings (each profile keeps its own). Uber
-Notebook was called Omanote while it was being made: notes from then, in
+Notebook, the app Grab Notebook comes from, was called Omanote while it was being made: notes from then, in
 whichever folder they are, open as they always did, their `omanote://` links
 included.
 
@@ -748,7 +804,7 @@ omarchy-shell uber-notebook setLink <page id> <block id> https://example.org   #
 omarchy-shell uber-notebook preferences                 # every setting, its value and what it can be (set <key> <value> changes one)
 omarchy-shell uber-notebook backup ""                   # a backup of the open profile ("all": every one; or a profile's name)
 omarchy-shell uber-notebook backups                     # the backups in the backup folder, newest first, and how the last one went
-omarchy-shell uber-notebook restoreBackup ~/Documents/"Grab Notebook Backups"/<file>.tar.gz false   # put back as new profiles (true opens the first)
+omarchy-shell uber-notebook restoreBackup ~/Documents/"Uber Notebook Backups"/<file>.tar.gz false   # put back as new profiles (true opens the first)
 omarchy-shell uber-notebook appVersion                  # the version running, and whether there's a newer one (checkUpdate asks GitHub now)
 omarchy-shell uber-notebook releaseNotes                # what's new, as Markdown
 omarchy-shell uber-notebook editEvent <event id> when "fri 3pm"   # an event changed: title, when, start, end, allDay, place, notes, repeat, alert, color
@@ -834,7 +890,7 @@ installed here (Omarchy's list of them). That makes it Omarchy's default agent
 too, and opens nothing. The agent gets the page's id, the
 ids of the blocks you picked (or the empty line you're on, where its writing
 goes), the words you selected, and where the uber-notebook skill is; it reads the
-rest itself. In the panel it reads and changes your notes through Uber
+rest itself. In the panel it reads and changes your notes through Grab
 Notebook's commands, not Grab Notebook's settings, profiles or backups; in a terminal, Omarchy
 starts it the way it starts every agent from a menu, with its approval
 prompts off, so it can also do whatever else your agent can on your
@@ -846,16 +902,16 @@ profile that's open, so let it finish before you switch. A conversation in a
 profile put back from a backup goes on as a new session, told what was said,
 never the original profile's.
 
-**The skill.** Off until you turn it on: **Settings → AI → Enable Uber
+**The skill.** Off until you turn it on: **Settings → AI → Enable Grab
 Notebook skill** (the first time Grab Notebook opens, it asks, and a strip over
-Pages has *Turn on* while it's off, till you dismiss it). On, while Uber
+Pages has *Turn on* while it's off, till you dismiss it). On, while Grab
 Notebook runs, it links its skill (`skills/uber-notebook`) into the folders
 agents read skills from, the ones Omarchy links its own into:
 `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.hermes/skills`
 and `~/.pi/agent/skills`, where those folders exist and nothing called
 `uber-notebook` is there already, so Claude Code, Codex and other agents know
 its commands wherever you use them. It takes its links out again when it stops,
-or when you turn it off. The panel's agent, and agents started from Uber
+or when you turn it off. The panel's agent, and agents started from Grab
 Notebook, get the file's path in their prompt either way. For any
 other AI that can run commands on this computer, **Settings → AI → Use with
 any AI** copies the skill, saves a copy where you say, or shows its file;
@@ -1137,7 +1193,7 @@ document itself) in a folder of its own in `$XDG_RUNTIME_DIR` (only yours);
 the files helper puts its pictures in (from `Pages/assets`, through no link,
 plain pictures only: PNG, JPEG, GIF, WebP, BMP, or an SVG that names nothing
 outside itself; each use of one counted, 512 MB in all, and one past what's
-left never read) and checks every tag and attribute against what Uber
+left never read) and checks every tag and attribute against what Grab
 Notebook writes, refusing anything that would load something (a script, a
 frame, a picture or a style from anywhere, a link it doesn't write). Then
 Chromium or LibreOffice makes the file in a network of its own with nothing
@@ -1165,7 +1221,7 @@ file in a backup (one synced into a profile, say) is left out when it's put
 back, and said; a sparse file (its holes would be written out whole) refuses
 the backup.
 
-**Your agent.** In the panel, Claude Code, Grok and Codex work through Uber
+**Your agent.** In the panel, Claude Code, Grok and Codex work through Grab
 Notebook's commands: they read and change your notes, as you ask.
 
 - Claude Code: with your own setup, as in your terminal (your plugins and
@@ -1292,7 +1348,7 @@ the Omarchy shell to Grab Notebook's entry in `shell.json`.
 `Workspace.js`: types, sizes, counts, known values, UUIDs, a tree with no block
 or page inside itself). The text of every block is cut down to the formatting
 Grab Notebook writes itself (no pictures, stylesheets or scripts in text,
-every look a value it would write, links only to the web, email or Uber
+every look a value it would write, links only to the web, email or Grab
 Notebook itself), so a damaged, hand-edited or synced-in page can't make it
 load anything. What you paste (Ctrl+V, or a middle click for what's selected)
 is read with `wl-paste` and cut down before Qt reads it: its writing and how
@@ -1417,6 +1473,23 @@ Your notes are never touched. What stays:
   `voxtype config set meeting.enabled false` turns it off
 
 To remove everything for good, delete those folders after uninstalling.
+
+## Grab Notebook and Uber Notebook
+
+Grab Notebook started as a fork of
+[Uber Notebook](https://github.com/marcho78/ubernotebook) by marcho78, which
+built nearly all of it: Pages, the paper notebooks, the calendar, People, the
+agent panel and the rest. Thank you. What Grab Notebook adds: the Home
+dashboard, the Grab name and banner, and its own screenshots and guide.
+
+Some names stay as they were, so notes, links and shortcuts made with Uber
+Notebook keep working:
+
+* the plugin's id, `marcho78.uber-notebook`
+* the commands, `omarchy-shell uber-notebook …`, and the skill, `uber-notebook`
+* links inside notes, `uber-notebook://…`
+* the folders: `~/Documents/Uber Notebook` for notes and
+  `~/Documents/Uber Notebook Backups` for backups
 
 ## License
 
