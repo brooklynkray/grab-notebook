@@ -200,7 +200,7 @@ FocusScope {
     if (doc && out.indexOf(Equations.PREFIX) >= 0) out = mathImages(out, em || Docs.typeStyle("p", smallText).size)
     if (doc && out.indexOf(Notes.PREFIX) >= 0) out = Notes.toImages(out, noteNumber, em || Docs.typeStyle("p", smallText).size, String(accent))
     // Links to pages say what the pages are called now.
-    if (doc && /(?:uber-notebook|omanote):\/\/page\//.test(out)) out = Html.refreshPageLinks(out, function(id) {
+    if (doc && /(?:grab-notebook|uber-notebook|omanote):\/\/page\//.test(out)) out = Html.refreshPageLinks(out, function(id) {
       var info = root.pageInfo(id)
       return info ? root.pageLinkText(info) : ""
     })
@@ -2469,12 +2469,12 @@ FocusScope {
       // A person: "@Sam Rivera", a link to them (a new one's made first).
       var pid = entry.kind === "personnew" ? (typeof makePerson === "function" ? makePerson(entry.name) : "") : entry.id
       if (!pid) return
-      href = "uber-notebook://contact/" + pid
+      href = "grab-notebook://contact/" + pid
       text = "@" + (entry.kind === "personnew" ? entry.name : entry.label)
     } else {
       var id = entry.kind === "create" ? makePage(entry.title) : entry.id
       if (!id) return
-      href = "uber-notebook://page/" + id
+      href = "grab-notebook://page/" + id
       text = pageLinkText(pageInfo(id) || { title: entry.title || entry.label, icon: entry.icon || "" })
     }
     closeBurst()

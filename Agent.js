@@ -2,7 +2,7 @@
 // coding agent: whichever harness `omarchy default agent` set (Claude Code,
 // Codex, OpenCode, Gemini...), launched by Omarchy with a prompt that says
 // where you are in your notes and what you'd like. It does the work through
-// the uber-notebook skill's commands, so its changes show up in the page as it
+// the grab-notebook skill's commands, so its changes show up in the page as it
 // goes, each one a step you can undo.
 //
 // Shared by the Pages view (app/DocView.qml, app/AgentPop.qml) and
@@ -58,7 +58,7 @@ function clip(text, max) {
 // The prompt the agent starts with. `o`: { request, page: { id, title },
 // scope, blocks (ids picked), words (selected), line (the empty line's
 // block id), into (for a new page: the page it's in, { id, title }, or none
-// for the top of Pages), skill (the uber-notebook skill's SKILL.md),
+// for the top of Pages), skill (the grab-notebook skill's SKILL.md),
 // earlier (a conversation it can't pick up where it was: [{ request,
 // answer }], what was said, for it to go on from), here (in the panel), dir
 // (its folder there), agent (who it's for) }. It carries ids, not the
@@ -103,8 +103,8 @@ function prompt(o) {
   if (o.here) {
     out.push("You're working inside Grab Notebook, with no terminal: what you write shows in a small panel on the page, "
       + "so keep it short, and end by saying what you changed in a sentence or two.")
-    out.push("Here Grab Notebook's commands go under their panel name: run each as omarchy-shell uber-notebook-agent <command> ... "
-      + "(the skill's omarchy-shell uber-notebook <command> ..., the same commands and arguments), and only so: if one's refused, "
+    out.push("Here Grab Notebook's commands go under their panel name: run each as omarchy-shell grab-notebook-agent <command> ... "
+      + "(the skill's omarchy-shell grab-notebook <command> ..., the same commands and arguments), and only so: if one's refused, "
       + "say why rather than trying it another way.")
     // (What it writes for a command: a file of its own, not one made in a
     // shell; reading, the skill included, isn't held back.)
@@ -113,14 +113,14 @@ function prompt(o) {
     // (Codex's sandbox has no network here, which keeps its commands from
     // the shell's socket too: they go outside it, each reviewed by Codex.)
     if (o.agent === "codex") out.push("Your sandbox has no network here, and that keeps Grab Notebook's commands from reaching it "
-      + "(they'd say omarchy-shell is not running): run each omarchy-shell uber-notebook-agent command with escalated "
+      + "(they'd say omarchy-shell is not running): run each omarchy-shell grab-notebook-agent command with escalated "
       + "permissions, outside the sandbox.")
     out.push("")
   }
   // (One way to it that works in any sandbox and needs no file tool: the
   // skill command, one of Grab Notebook's own; else the file.)
-  var name = o.here ? "omarchy-shell uber-notebook-agent" : "omarchy-shell uber-notebook"
-  out.push("Use the uber-notebook skill: it explains the omarchy-shell uber-notebook commands that read and change my notes "
+  var name = o.here ? "omarchy-shell grab-notebook-agent" : "omarchy-shell grab-notebook"
+  out.push("Use the grab-notebook skill: it explains the omarchy-shell grab-notebook commands that read and change my notes "
     + "(blocks, read, replace, insertAfter, append, add, find). Get it with `" + name + " skill`, which prints it (and `"
     + name + " help` lists every command), or with your skill mechanism, or read the file directly:")
   out.push("")
@@ -237,8 +237,8 @@ function command(agent, prompt, choice, session, where) {
   // its way here, the input of a tool it asks to use included.)
   var helper = /^\/[^\u0000-\u001f]{1,4000}$/.test(String(w.helper || "")) ? String(w.helper) : ""
   function filtered(input) {
-    return helper ? ["/usr/bin/bash", "-c", "h=$1; n=$2; t=$3; shift 3; set -o pipefail; \"$@\"" + input + " | /usr/bin/python3 -I -S \"$h\" ascii-lines \"$n\" \"$t\"", "uber-notebook-agent", helper, String(LINE_MAX), String(OUTPUT_MAX)]
-      : ["/usr/bin/bash", "-c", "exec \"$@\"" + input, "uber-notebook-agent"]
+    return helper ? ["/usr/bin/bash", "-c", "h=$1; n=$2; t=$3; shift 3; set -o pipefail; \"$@\"" + input + " | /usr/bin/python3 -I -S \"$h\" ascii-lines \"$n\" \"$t\"", "grab-notebook-agent", helper, String(LINE_MAX), String(OUTPUT_MAX)]
+      : ["/usr/bin/bash", "-c", "exec \"$@\"" + input, "grab-notebook-agent"]
   }
   var c = choice || {}
   var model = cleanChoice(c.model)
@@ -251,7 +251,7 @@ function command(agent, prompt, choice, session, where) {
   if (agent === "claude") return filtered("").concat([exe, "-p", "--input-format", "stream-json",
     "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--setting-sources", "user", "--tools", CLAUDE_TOOLS]
     .concat(skill ? ["--add-dir", skill] : [], ["--permission-mode", "manual", "--permission-prompt-tool", "stdio",
-      "--allowedTools", "Bash(omarchy-shell uber-notebook-agent *)", "Edit(/" + dir + "/**)", "Write(/" + dir + "/**)"])
+      "--allowedTools", "Bash(omarchy-shell grab-notebook-agent *)", "Edit(/" + dir + "/**)", "Write(/" + dir + "/**)"])
     .concat(s ? [s.resume ? "--resume" : "--session-id", s.id] : [], model ? ["--model", model] : [], effort ? ["--effort", effort] : []))
   // (Grok works over ACP, its agent protocol, on its input and output:
   // acpInit, acpSession, acpPrompt, fromAcp, reply. Its sandbox: env().)
@@ -469,14 +469,14 @@ function grokPictures(grokHome, dir) {
 }
 
 // One of Grab Notebook's own commands, alone: `omarchy-shell
-// uber-notebook-agent <command> ...` with nothing chained or put in it (no
+// grab-notebook-agent <command> ...` with nothing chained or put in it (no
 // ; & | $ ` < > \ or a line break): run without asking you, as Claude
 // Code's are (its --allowedTools); what it may do is Grab Notebook's to say
 // (Scope.js). Anything else an agent runs is asked about.
 function ownCommand(command) {
   var c = String(command || "").trim()
   if (c.length > 20000 || /[;&|$`<>\\\n\r\u0000]/.test(c)) return false
-  return /^omarchy-shell\s+uber-notebook-agent\s+[A-Za-z]+(\s|$)/.test(c)
+  return /^omarchy-shell\s+grab-notebook-agent\s+[A-Za-z]+(\s|$)/.test(c)
 }
 
 // A file tool's use wholly inside the agent's own conversation folder
@@ -503,9 +503,9 @@ function ownFile(tool, toolInput, dir) {
 // .grok/sandbox.toml: strict (it reads its folder and the system's, writes
 // there and in temp), and it may read where the shell's socket is
 // (`runtime`: $XDG_RUNTIME_DIR), so Grab Notebook's commands reach it, and
-// the uber-notebook skill's folder (`skill`), so it can read the skill the
+// the grab-notebook skill's folder (`skill`), so it can read the skill the
 // prompt names (as Claude Code's --add-dir); nothing else of yours.
-var GROK_PROFILE = "uber-notebook"
+var GROK_PROFILE = "grab-notebook"
 function grokSandbox(runtime, skill) {
   var safe = /^\/[A-Za-z0-9._\/-]{1,400}$/
   var r = String(runtime || "")
@@ -514,7 +514,7 @@ function grokSandbox(runtime, skill) {
   var k = String(skill || "")
   if (safe.test(k) && !/(^|\/)\.\.?(\/|$)/.test(k)) reads.push(k)
   return "# Grab Notebook's panel: Grok reads only its own folder, the system's and\n"
-    + "# Grab Notebook's skill, writes only there and in temp, and reaches Uber\n"
+    + "# Grab Notebook's skill, writes only there and in temp, and reaches Grab\n"
     + "# Notebook's commands.\n"
     + "[profiles." + GROK_PROFILE + "]\n"
     + "extends = \"strict\"\n"
@@ -530,7 +530,7 @@ function grokSandbox(runtime, skill) {
 // path as found on the PATH, not where its links lead (a version manager's
 // shim, mise's or asdf's, is a link to the manager itself, which tells
 // which program to run by the name it's run by). Run with
-// bash -c AGENTS_SCRIPT uber-notebook-agents <path> <names...>.
+// bash -c AGENTS_SCRIPT grab-notebook-agents <path> <names...>.
 var AGENTS_SCRIPT = "uid=$(/usr/bin/id -u); IFS=: read -r -a dirs <<< \"$1\"; shift; "
   + "mine() { local o m; read -r o m < <(/usr/bin/stat -c '%u %a' -- \"$1\") || return 1; { [ \"$o\" = \"$uid\" ] || [ \"$o\" = 0 ]; } && (( (8#$m & 022) == 0 )); }; "
   + "for a in \"$@\"; do for d in \"${dirs[@]}\"; do case \"$d\" in /*) ;; *) continue ;; esac; "
@@ -701,7 +701,7 @@ function choiceLabel(list, model, effort) {
 
 // What a step is, said simply.
 var STEP_WORDS = {
-  help: "Reading Grab Notebook's commands", skill: "Reading the uber-notebook skill", read: "Reading the page", blocks: "Reading the page",
+  help: "Reading Grab Notebook's commands", skill: "Reading the grab-notebook skill", read: "Reading the page", blocks: "Reading the page",
   find: "Searching your notes", list: "Looking through your pages", library: "Looking through the Library",
   tags: "Looking at your tags", tagged: "Looking at a tag", contacts: "Looking in People", contact: "Looking in People",
   events: "Looking at your calendar", templates: "Looking at your templates", projects: "Looking at your projects",
@@ -723,7 +723,7 @@ function baseName(path) { var p = String(path || "").split("/"); return p[p.leng
 function commandSteps(cmd) {
   var c = String(cmd || "")
   var out = []
-  var re = /omarchy-shell\s+uber-notebook(?:-agent)?\s+([A-Za-z]+)/g
+  var re = /omarchy-shell\s+grab-notebook(?:-agent)?\s+([A-Za-z]+)/g
   var m
   while ((m = re.exec(c)) !== null) {
     var t = STEP_WORDS[m[1]] || "Running " + m[1]
@@ -731,7 +731,7 @@ function commandSteps(cmd) {
   }
   if (out.length) return out
   // (Codex reads the skill with a command.)
-  if (/uber-notebook\/SKILL\.md/.test(c)) return ["Reading the uber-notebook skill"]
+  if (/grab-notebook\/SKILL\.md/.test(c)) return ["Reading the grab-notebook skill"]
   return ["Running a command"]
 }
 function commandStep(cmd) { return commandSteps(cmd)[0] }
@@ -741,8 +741,8 @@ function stepText(name, input) {
   var i = input && typeof input === "object" ? input : {}
   var file = i.file_path || i.target_file || i.path || ""
   if (name === "Bash" || name === "run_terminal_command") return commandSteps(i.command || i.cmd).join("\n")
-  if (name === "Skill") return "Reading the uber-notebook skill"
-  if (name === "Read" || name === "read_file") return /SKILL\.md$/.test(String(file)) ? "Reading the uber-notebook skill" : "Reading " + baseName(file)
+  if (name === "Skill") return "Reading the grab-notebook skill"
+  if (name === "Read" || name === "read_file") return /SKILL\.md$/.test(String(file)) ? "Reading the grab-notebook skill" : "Reading " + baseName(file)
   if (name === "Write" || name === "Edit" || name === "search_replace" || name === "write_file" || name === "write" || name === "edit") return "Writing " + baseName(file)
   if (name === "image_gen" || name === "generate_image") return "Making a picture"
   if (name === "Glob" || name === "Grep" || name === "grep" || name === "list_dir") return "Searching files"

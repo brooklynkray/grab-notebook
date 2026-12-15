@@ -11,10 +11,10 @@ import "Settings.js" as Settings
 // space.
 BarWidget {
   id: root
-  moduleName: "marcho78.uber-notebook"
+  moduleName: "brooklynkray.grab-notebook"
 
   readonly property var service: bar && bar.shell && typeof bar.shell.serviceFor === "function"
-    ? bar.shell.serviceFor("marcho78.uber-notebook") : null
+    ? bar.shell.serviceFor("brooklynkray.grab-notebook") : null
   readonly property bool wanted: !service || !service.settings || service.settings.barIcon !== false
   readonly property string shortcut: service && service.settings ? Settings.shortcutLabel(service.settings.shortcut) : ""
 

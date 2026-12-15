@@ -16,7 +16,7 @@ import "Starter.js" as Starter
 import "Agent.js" as Agent
 
 // Pages on disk: the workspace in the Pages folder of your notebooks folder
-// (~/Documents/Uber Notebook/Pages), a JSON file per page, named by its UUID, and
+// (~/Documents/Grab Notebook/Pages), a JSON file per page, named by its UUID, and
 // index.json with the tree of pages (Workspace.js says what they may hold).
 //
 // It reads and writes through the notebooks' store (`files`): every file is
@@ -150,7 +150,7 @@ Item {
       if (gen !== ws.generation) return
       ws.keepUnreadable(ws.indexPath(), failed)
       var ix = ws.cleaned(ws.indexPath(), got[ws.indexPath()] || "", Workspace.cleanIndex)
-      files.exec(["/usr/bin/bash", "-c", ws.listScript, "uber-notebook-list", ws.folder], function(listed, output) {
+      files.exec(["/usr/bin/bash", "-c", ws.listScript, "grab-notebook-list", ws.folder], function(listed, output) {
         if (gen !== ws.generation) return
         var onDisk = String(output || "").split("\n").map(function(n) { return n.replace(/\.json$/, "") }).filter(Workspace.isUuid)
         var present = {}
@@ -552,7 +552,7 @@ Item {
   property var versionNames: ({})
   function listVersions(id, done) {
     if (!Workspace.isUuid(id)) { done([]); return }
-    files.exec(["/usr/bin/bash", "-c", listScript, "uber-notebook-list", Workspace.historyDir(files.rootPath, id)], function(ok, output) {
+    files.exec(["/usr/bin/bash", "-c", listScript, "grab-notebook-list", Workspace.historyDir(files.rootPath, id)], function(ok, output) {
       var list = ok ? Workspace.versionList(String(output || "").split("\n")) : []
       ws.versionNames[id] = list.map(function(v) { return v.name })
       done(list)
@@ -744,7 +744,7 @@ Item {
     if (!calendarLoaded || files.switching === true) { if (done) done(""); return }
     function to(base) {
       if (gen !== ws.generation || files.switching === true) { if (done) done(""); return }
-      var path = base + "/Uber Notebook calendar " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HHmm") + ".ics"
+      var path = base + "/Grab Notebook calendar " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HHmm") + ".ics"
       files.mkdirs([base], function() {
         if (gen !== ws.generation || files.switching === true) { if (done) done(""); return }
         files.writeFile(path, text, function(ok) {
@@ -888,7 +888,7 @@ Item {
     if (!contactsLoaded || files.switching === true) { if (done) done(""); return }
     function to(base) {
       if (gen !== ws.generation || files.switching === true) { if (done) done(""); return }
-      var path = base + "/Uber Notebook contacts " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HHmm") + ".vcf"
+      var path = base + "/Grab Notebook contacts " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HHmm") + ".vcf"
       files.mkdirs([base], function() {
         if (gen !== ws.generation || files.switching === true) { if (done) done(""); return }
         files.writeFile(path, text, function(ok) {
@@ -1091,7 +1091,7 @@ Item {
       }, { timeoutMs: 120000, maxBytes: 4096 })
       return
     }
-    files.exec(["/usr/bin/bash", "-c", ws.importFileScript, "uber-notebook-import-file", path, dir + "/" + asset, String(max)], function(ok, out) {
+    files.exec(["/usr/bin/bash", "-c", ws.importFileScript, "grab-notebook-import-file", path, dir + "/" + asset, String(max)], function(ok, out) {
       done(ok, ok ? Number(String(out).trim()) || 0 : 0)
     }, { timeoutMs: 120000, maxBytes: 4096 })
   }
@@ -1111,7 +1111,7 @@ Item {
         if (f.kind !== "video") { done(f); return }
         // A video's still: a frame from a second in (or its first).
         var still = asset.replace(/\.[A-Za-z0-9]+$/, "") + "-still.jpg"
-        files.exec(["/usr/bin/bash", "-c", ws.stillScript, "uber-notebook-still", dest, dir + "/" + still], function(ok2) {
+        files.exec(["/usr/bin/bash", "-c", ws.stillScript, "grab-notebook-still", dest, dir + "/" + still], function(ok2) {
           if (ok2) f.poster = "assets/" + still
           done(f)
         }, { timeoutMs: 30000, maxBytes: 4096 })
@@ -1188,7 +1188,7 @@ Item {
       var tmp = dir + "/.unpack-" + Math.random().toString(36).slice(2, 10) + ".b64"
       files.writeFile(tmp, data, function(ok) {
         if (!ok) { done(""); return }
-        files.exec(["/usr/bin/bash", "-c", ws.unpackScript, "uber-notebook-unpack", tmp, dir + "/" + out], function(ok2) {
+        files.exec(["/usr/bin/bash", "-c", ws.unpackScript, "grab-notebook-unpack", tmp, dir + "/" + out], function(ok2) {
           done(ok2 ? "assets/" + out : "")
         }, { timeoutMs: 60000, maxBytes: 4096 })
       })
@@ -1312,7 +1312,7 @@ Item {
       if (!ips.length || !ips.every(Bookmark.isPublicIp)) { done(""); return }
       var ip = ips.filter(function(a) { return a.indexOf(":") < 0 })[0] || ips[0]
       var at = target.host + ":" + target.port + ":" + (ip.indexOf(":") >= 0 ? "[" + ip + "]" : ip)
-      var tmp = files.runtimeDir + "/uber-notebook-picture-" + Workspace.uuid4()
+      var tmp = files.runtimeDir + "/grab-notebook-picture-" + Workspace.uuid4()
       files.exec(["/usr/bin/mkdir", "-m", "700", "--", tmp], function(madeTmp) {
         if (!madeTmp) { done(""); return }
         function finish(src) { files.exec(["/usr/bin/rm", "-rf", "--", tmp], null); done(src) }
@@ -1670,7 +1670,7 @@ Item {
     }
     files.exec(["/usr/bin/bash", "-c", "/usr/bin/mkdir -p -m 700 -- \"$1\" || exit 1; "
       + "/usr/bin/find \"$1\" -mindepth 1 -maxdepth 1 -type d -name 'import-*' -mmin +1440 -exec /usr/bin/rm -rf -- {} + 2>/dev/null; "
-      + "/usr/bin/mkdir -m 700 -- \"$2\"", "uber-notebook-import-dir", base, tmp], function(ok) {
+      + "/usr/bin/mkdir -m 700 -- \"$2\"", "grab-notebook-import-dir", base, tmp], function(ok) {
       if (!ok) { ws.importing = false; if (done) done({ pages: 0, first: "", skipped: list }); return }
       if (ws.importMoved()) { ws.importStopped([], finish); return }
       ws.unzipAll(list, tmp, function(roots) {
@@ -1681,7 +1681,7 @@ Item {
   }
 
   // Zips (a Notion export) unpacked into tmp, and the zips in them (Notion
-  // zips its export in parts), by the archive helper (bin/uber-notebook-files):
+  // zips its export in parts), by the archive helper (bin/grab-notebook-files):
   // nothing in one can land outside its folder, be a link, or take more than
   // UNZIP_MAX_BYTES (UNZIP_MAX_FILES files). Their folders take their place
   // in the list.
@@ -1710,7 +1710,7 @@ Item {
   }
 
   function scanImport(roots, tmp, parent, done) {
-    files.execText(["/usr/bin/bash", "-c", scanScript, "uber-notebook-scan"].concat(roots), function(ok, output) {
+    files.execText(["/usr/bin/bash", "-c", scanScript, "grab-notebook-scan"].concat(roots), function(ok, output) {
       if (ws.importMoved()) { ws.importStopped([], done); return }
       var groups = []
       String(output || "").split("\u0000").forEach(function(item) {
@@ -1809,7 +1809,7 @@ Item {
     if (list.length === 0) { done(); return }
     // (Which there are, and whether LibreOffice can be given a network of
     // its own with nothing in it: unshare, as for exports.)
-    files.exec(["/usr/bin/bash", "-c", "for t in /usr/bin/pandoc /usr/bin/soffice; do [ -x \"$t\" ] && echo \"$t\"; done; /usr/bin/unshare --user --map-current-user --net -- /usr/bin/true 2>/dev/null && echo unshare; true", "uber-notebook-which"], function(ok, out) {
+    files.exec(["/usr/bin/bash", "-c", "for t in /usr/bin/pandoc /usr/bin/soffice; do [ -x \"$t\" ] && echo \"$t\"; done; /usr/bin/unshare --user --map-current-user --net -- /usr/bin/true 2>/dev/null && echo unshare; true", "grab-notebook-which"], function(ok, out) {
       var have = String(out || "")
       var pandoc = have.indexOf("/usr/bin/pandoc") >= 0
       var office = have.indexOf("/usr/bin/soffice") >= 0
@@ -1883,7 +1883,7 @@ Item {
           if (/^(https?:|mailto:)/i.test(href)) return href
           var abs = Import.resolvePath(from, href, root)
           var target = byFile[abs] || byFile[abs + ".md"] || byFile[abs.replace(/\.html?$/i, ".md")]
-          return target ? "uber-notebook://page/" + target.id : ""
+          return target ? "grab-notebook://page/" + target.id : ""
         },
         image: function(src) {
           var abs = Import.resolvePath(from, src, root)
@@ -1921,7 +1921,7 @@ Item {
       var placed = {}
       e.blocks = (e.blocks || []).map(function(b) {
         if (b.type !== "p" || !b.html) return b
-        var only = /^<a href="(?:uber-notebook|omanote):\/\/page\/([0-9a-f-]{36})">[^<]*(?:<[^a][^>]*>[^<]*<\/[^a][^>]*>[^<]*)*<\/a>$/.exec(b.html.trim())
+        var only = /^<a href="(?:grab-notebook|uber-notebook|omanote):\/\/page\/([0-9a-f-]{36})">[^<]*(?:<[^a][^>]*>[^<]*<\/[^a][^>]*>[^<]*)*<\/a>$/.exec(b.html.trim())
         if (only && kids.indexOf(only[1]) >= 0 && !placed[only[1]]) { placed[only[1]] = true; return { type: "page", uid: only[1], indent: b.indent } }
         return b
       })

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Calendar.js" as Calendar
 
@@ -16,7 +16,7 @@ Item {
   FakeFiles { id: files }
   FakeService { id: service; user: ({ sounds: false }) }
   Theme { id: th }
-  UberNotebook.Workspace { id: ws; files: files }
+  GrabNotebook.Workspace { id: ws; files: files }
   DocView { id: view; anchors.fill: parent; theme: th; workspace: ws; service: service }
 
   // Somewhere the keyboard can be left, then put away (as People is).

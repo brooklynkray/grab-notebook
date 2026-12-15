@@ -40,7 +40,7 @@ Item {
   property string failure: ""
   // What it wasn't allowed to do (tools' names).
   property var denied: []
-  // What its work needs your yes for (DocView.askAgentPermission): Uber
+  // What its work needs your yes for (DocView.askAgentPermission): Grab
   // Notebook contacting a site for it, or one of its tools beyond its rules.
   // Allow once; Always (kept in Settings → AI, for that agent and what it
   // says), when there's an always to it; No.

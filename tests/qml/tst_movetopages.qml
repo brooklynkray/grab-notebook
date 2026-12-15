@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Workspace.js" as Workspace
 
@@ -20,7 +20,7 @@ Item {
   FakeService { id: service; store: store; user: ({ sounds: false, space: "notebooks" }) }
   FakeService { id: firstService; store: store; user: ({ sounds: false }) }
   FakeFiles { id: files }
-  UberNotebook.Workspace { id: ws; files: files }
+  GrabNotebook.Workspace { id: ws; files: files }
 
   App {
     id: app

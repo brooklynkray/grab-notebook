@@ -131,7 +131,7 @@ Item {
   function copyInto(dir, gen, from, stale) {
     loadManifest(dir, function() {
       if (stale()) return finish(gen)
-      store.exec(["/usr/bin/bash", "-c", listScript, "uber-notebook-mirror-list", dir], function(ok, output) {
+      store.exec(["/usr/bin/bash", "-c", listScript, "grab-notebook-mirror-list", dir], function(ok, output) {
         if (stale()) return finish(gen)
         var existing = {}
         String(output || "").split("\n").forEach(function(p) { if (p) existing[p] = true })
@@ -158,9 +158,10 @@ Item {
     if (manifestFor === dir && manifest) { done(); return }
     var path = dir + "/" + Mirror.MANIFEST
     var legacy = dir + "/" + Mirror.LEGACY_MANIFEST
-    store.readFiles([path, legacy], function(got) {
+    var uber = dir + "/" + Mirror.UBER_MANIFEST
+    store.readFiles([path, uber, legacy], function(got) {
       var raw = null
-      var text = got[path] !== undefined ? got[path] : got[legacy]
+      var text = got[path] !== undefined ? got[path] : got[uber] !== undefined ? got[uber] : got[legacy]
       try { raw = text ? JSON.parse(text) : null } catch (e) { raw = null }
       mirror.manifest = Mirror.cleanManifest(raw)
       mirror.manifestFor = dir
@@ -179,7 +180,7 @@ Item {
   property bool notPrivate: false
   function makeOwnPrivate(dir, done) {
     if (!store || typeof store.helper !== "function") { done(false, false); return }
-    var names = ["Pages", "Notebooks", "sketches", "assets", Mirror.MANIFEST, Mirror.LEGACY_MANIFEST]
+    var names = ["Pages", "Notebooks", "sketches", "assets", Mirror.MANIFEST, Mirror.UBER_MANIFEST, Mirror.LEGACY_MANIFEST]
     function said(good, refused) { if (dir === mirror.folder) mirror.notPrivate = refused === true; done(good, refused === true) }
     function parsed(out) { try { return JSON.parse(String(out || "").trim().split("\n").pop()) } catch (e) { return null } }
     function notYours(out) { return /not a folder of yours/.test(String(out || "")) }
@@ -362,7 +363,7 @@ Item {
       })
     }
     if (!ops.length) { after([]); return }
-    var plan = store.runtimeDir + "/uber-notebook-mirror-plan-" + Workspace.uuid4().slice(0, 8) + ".json"
+    var plan = store.runtimeDir + "/grab-notebook-mirror-plan-" + Workspace.uuid4().slice(0, 8) + ".json"
     store.mkdirs([dir], function(made) {
       if (!made) { mirror.status = "Couldn't make " + dir; return finish(gen) }
       store.writeFile(plan, JSON.stringify({ ops: ops }), function(wrote) {
@@ -394,7 +395,7 @@ Item {
       // (Never over a file that's there: a picture's name is new each time.
       // Neither folder a link: one put there would copy a folder of yours
       // into the copy, or the pictures somewhere else.)
-      store.exec(["/usr/bin/bash", "-c", "[ -d \"$1\" ] && [ ! -L \"$1\" ] && [ ! -L \"$2\" ] || exit 0; /usr/bin/mkdir -p -- \"$2\" && /usr/bin/cp -r --update=none -- \"$1\"/. \"$2\"/", "uber-notebook-mirror-copy", c[0], c[1]], function() { next() }, { timeoutMs: 60000, okCodes: [0, 1] })
+      store.exec(["/usr/bin/bash", "-c", "[ -d \"$1\" ] && [ ! -L \"$1\" ] && [ ! -L \"$2\" ] || exit 0; /usr/bin/mkdir -p -- \"$2\" && /usr/bin/cp -r --update=none -- \"$1\"/. \"$2\"/", "grab-notebook-mirror-copy", c[0], c[1]], function() { next() }, { timeoutMs: 60000, okCodes: [0, 1] })
     }
     next()
   }

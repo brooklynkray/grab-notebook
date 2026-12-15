@@ -17,9 +17,9 @@ const B = load("Backups.js");
 let passed = 0;
 function check(name, fn) { fn(); passed++; }
 
-// The archive helper (bin/uber-notebook-files).
+// The archive helper (bin/grab-notebook-files).
 function helper(args) {
-  const r = spawnSync("/usr/bin/python3", ["-I", "-S", path.join(__dirname, "..", "bin", "uber-notebook-files")].concat(args), { encoding: "utf8" });
+  const r = spawnSync("/usr/bin/python3", ["-I", "-S", path.join(__dirname, "..", "bin", "grab-notebook-files")].concat(args), { encoding: "utf8" });
   return { code: r.status, out: r.stdout, err: r.stderr };
 }
 const sha256 = (file) => require("node:crypto").createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -27,7 +27,7 @@ const MAXB = String(1024 * 1024 * 1024);
 const MAXF = "100000";
 
 function run(script, args, input) {
-  const r = spawnSync("/usr/bin/bash", ["-c", script, "uber-notebook-test"].concat(args), { encoding: "utf8", input: input === undefined ? "" : input });
+  const r = spawnSync("/usr/bin/bash", ["-c", script, "grab-notebook-test"].concat(args), { encoding: "utf8", input: input === undefined ? "" : input });
   return { code: r.status, out: r.stdout, err: r.stderr };
 }
 
@@ -38,7 +38,7 @@ check("names: made by you, or automatic", () => {
   assert.deepEqual(plain(B.fileName("", d, false)).stem, "Grab Notebook backup 2026-10-03 0130");
   assert.deepEqual(plain(B.fileName("x", d, true)), { stem: "Grab Notebook 2026-10-03 0130", suffix: " (automatic).tar.gz" });
   assert.ok(B.isAutomatic("Grab Notebook 2026-10-03 0130 (automatic).tar.gz"));
-  assert.ok(B.isAutomatic("Uber Notebook 2026-10-03 0130 (automatic).tar.gz"), "one made before the rename");
+  assert.ok(B.isAutomatic("Grab Notebook 2026-10-03 0130 (automatic).tar.gz"), "one made before the rename");
   assert.ok(B.isAutomatic("Grab Notebook 2026-10-03 0130 2 (automatic).tar.gz"), "two in a minute");
   assert.ok(!B.isAutomatic("Grab Notebook automatic 2026-10-03 0130.tar.gz"), "a profile called automatic: yours");
   assert.ok(!B.isAutomatic("Grab Notebook Personal 2026-10-03 0130.tar.gz"));
@@ -47,7 +47,7 @@ check("names: made by you, or automatic", () => {
 
 check("what a backup says it holds", () => {
   const m = plain(B.manifest([{ name: "Personal", saved: { inbox: "abc-1", lastPage: "NOT OK", mirror: true } }, { name: "Demo", demo: true }], "1.0.0", new Date("2026-10-03T01:30:00Z")));
-  assert.deepEqual(m, { app: "uber-notebook", format: 1, version: "1.0.0", created: "2026-10-03T01:30:00.000Z", profiles: [
+  assert.deepEqual(m, { app: "grab-notebook", format: 1, version: "1.0.0", created: "2026-10-03T01:30:00.000Z", profiles: [
     { dir: "p1", name: "Personal", demo: false, saved: { inbox: "abc-1" } },
     { dir: "p2", name: "Demo", demo: true, saved: {} }
   ] });
@@ -98,7 +98,7 @@ check("names and folders for what's put back", () => {
 
 // ---- the scripts, with the real tar ----
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "uber-notebook-backups-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "grab-notebook-backups-"));
 try {
   const write = (p, text) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); };
   const personal = path.join(tmp, "Notes Personal");
@@ -128,16 +128,16 @@ try {
     file = at;
     assert.equal(fs.statSync(backups).mode & 0o777, 0o700, "the backups' folder, yours alone");
     assert.equal(fs.statSync(file).mode & 0o777, 0o600, "the backup, yours alone");
-    assert.equal(execFileSync("/usr/bin/tar", ["-xOzf", file, "uber-notebook-backup.json"], { encoding: "utf8" }), m, "its list, from its input");
+    assert.equal(execFileSync("/usr/bin/tar", ["-xOzf", file, "grab-notebook-backup.json"], { encoding: "utf8" }), m, "its list, from its input");
     assert.equal(path.basename(file), "Grab Notebook All profiles 2026-10-03 0130.tar.gz");
     assert.equal(Number(size), fs.statSync(file).size);
     const names = execFileSync("/usr/bin/tar", ["-tzf", file], { encoding: "utf8" }).split("\n").filter(Boolean).sort();
-    assert.ok(names.includes("uber-notebook-backup.json"));
+    assert.ok(names.includes("grab-notebook-backup.json"));
     assert.ok(names.includes("p1/Pages/assets/a b.png"), names.join("\n"));
     assert.ok(names.includes("p1/.trash/old/notebook.json"), "the trash too");
     assert.ok(names.includes("p2/Pages/index.json"));
     assert.ok(!names.some((x) => x.includes("older.tar.gz")), "the backup folder, left out");
-    assert.ok(names.every((x) => x === "uber-notebook-backup.json" || /^p[12](\/|$)/.test(x)), names.join("\n"));
+    assert.ok(names.every((x) => x === "grab-notebook-backup.json" || /^p[12](\/|$)/.test(x)), names.join("\n"));
     // Twice in a minute: a second file, not the first written over.
     const again = run(B.BACKUP_SCRIPT, [backups, n.stem, n.suffix, work, "p1", ""], m);
     assert.equal(path.basename(again.out.trim().split("\n")[1]), "Grab Notebook All profiles 2026-10-03 0130 2.tar.gz");
@@ -239,7 +239,7 @@ try {
     assert.equal(fs.readFileSync(path.join(into, "Pages", "assets", "a b.png"), "utf8"), "PNG");
     assert.equal(fs.readFileSync(path.join(into, "library.json"), "utf8"), "{\"notebooks\":[]}");
     assert.ok(fs.existsSync(path.join(into, ".trash", "old", "notebook.json")));
-    assert.ok(!fs.existsSync(path.join(into, "uber-notebook-backup.json")), "only the profile's own files");
+    assert.ok(!fs.existsSync(path.join(into, "grab-notebook-backup.json")), "only the profile's own files");
     const w = helper(["restore-backup", file, "p2", path.join(tmp, "Restored Work"), c.hash, MAXB, MAXF]);
     assert.equal(fs.readFileSync(path.join(w.out.trim().split("\n").pop(), "Pages", "index.json"), "utf8"), "{\"work\":true}");
     // Not in it: nothing made.
@@ -262,11 +262,11 @@ try {
     // What it unpacks to, all of it (the other profiles too), bounded: a
     // backup whose other profile unpacks to megabytes, refused for a small one.
     const big = path.join(tmp, "big");
-    write(path.join(big, "uber-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "a" }, { name: "b" }], "1", new Date())));
+    write(path.join(big, "grab-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "a" }, { name: "b" }], "1", new Date())));
     write(path.join(big, "p1", "a.json"), "{}");
     write(path.join(big, "p2", "huge.bin"), "x".repeat(3 * 1024 * 1024));
     const bf = path.join(tmp, "big.tar.gz");
-    execFileSync("/usr/bin/tar", ["-czf", bf, "-C", big, "uber-notebook-backup.json", "p2", "p1"]);
+    execFileSync("/usr/bin/tar", ["-czf", bf, "-C", big, "grab-notebook-backup.json", "p2", "p1"]);
     const bc = plain(B.checked(helper(["inspect-backup", bf]).out));
     const unpacked = helper(["restore-backup", bf, "p1", path.join(tmp, "Unpacked"), bc.hash, "100", "10"]);
     assert.notEqual(unpacked.code, 0);
@@ -274,10 +274,10 @@ try {
     assert.ok(!fs.existsSync(path.join(tmp, "Unpacked")));
     // Folders count: a file six folders down is seven of its room.
     const deep = path.join(tmp, "deep");
-    write(path.join(deep, "uber-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "a" }], "1", new Date())));
+    write(path.join(deep, "grab-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "a" }], "1", new Date())));
     write(path.join(deep, "p1", "a", "b", "c", "d", "e", "f", "x.json"), "{}");
     const df = path.join(tmp, "deep.tar.gz");
-    execFileSync("/usr/bin/tar", ["-czf", df, "-C", deep, "uber-notebook-backup.json", "p1"]);
+    execFileSync("/usr/bin/tar", ["-czf", df, "-C", deep, "grab-notebook-backup.json", "p1"]);
     const dc = plain(B.checked(helper(["inspect-backup", df]).out));
     const deepR = helper(["restore-backup", df, "p1", path.join(tmp, "Deep"), dc.hash, MAXB, "5"]);
     assert.notEqual(deepR.code, 0);
@@ -308,7 +308,7 @@ try {
     write(path.join(tmp, "plain.txt"), "not an archive");
     assert.equal(plain(B.checked(helper(["inspect-backup", path.join(tmp, "plain.txt")]).out)).ok, false);
     assert.equal(plain(B.checked(helper(["inspect-backup", path.join(tmp, "missing.tar.gz")]).out)).ok, false);
-    // Another archive: no uber-notebook-backup.json.
+    // Another archive: no grab-notebook-backup.json.
     const other = path.join(tmp, "other.tar.gz");
     execFileSync("/usr/bin/tar", ["-czf", other, "-C", work, "."]);
     const o = plain(B.checked(helper(["inspect-backup", other]).out));
@@ -316,12 +316,12 @@ try {
     assert.ok(/more than/.test(o.problem), o.problem);
     // One with a link in it.
     const linky = path.join(tmp, "linky");
-    write(path.join(linky, "uber-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "x" }], "1", new Date())));
+    write(path.join(linky, "grab-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "x" }], "1", new Date())));
     fs.mkdirSync(path.join(linky, "p1"));
     fs.symlinkSync("/etc/passwd", path.join(linky, "p1", "passwd"));
     write(path.join(linky, "p1", "kept.json"), "{}");
     const lf = path.join(tmp, "linky.tar.gz");
-    execFileSync("/usr/bin/tar", ["-czf", lf, "-C", linky, "uber-notebook-backup.json", "p1"]);
+    execFileSync("/usr/bin/tar", ["-czf", lf, "-C", linky, "grab-notebook-backup.json", "p1"]);
     const l = plain(B.checked(helper(["inspect-backup", lf]).out));
     assert.equal(l.ok, true, "put back, without the link: " + l.problem);
     assert.equal(l.leftOut, true);
@@ -331,11 +331,11 @@ try {
     assert.deepEqual(fs.readdirSync(path.join(tmp, "Linky")), ["kept.json"], "the link left out, the rest put back");
     // One with a sparse file (its holes would be written out whole): refused.
     const sparse = path.join(tmp, "sparse");
-    write(path.join(sparse, "uber-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "x" }], "1", new Date())));
+    write(path.join(sparse, "grab-notebook-backup.json"), JSON.stringify(B.manifest([{ name: "x" }], "1", new Date())));
     fs.mkdirSync(path.join(sparse, "p1"));
     execFileSync("/usr/bin/truncate", ["-s", "64M", path.join(sparse, "p1", "holes.bin")]);
     const sf = path.join(tmp, "sparse.tar.gz");
-    execFileSync("/usr/bin/tar", ["-S", "-czf", sf, "-C", sparse, "uber-notebook-backup.json", "p1"]);
+    execFileSync("/usr/bin/tar", ["-S", "-czf", sf, "-C", sparse, "grab-notebook-backup.json", "p1"]);
     assert.ok(fs.statSync(sf).size < 100000, "a small file");
     const sc = plain(B.checked(helper(["inspect-backup", sf]).out));
     assert.equal(sc.ok, false);
@@ -346,7 +346,7 @@ try {
     assert.ok(!fs.existsSync(path.join(tmp, "Sparse")), "what it made, taken away");
     // One with a name that reaches up (made with Python's tarfile, which writes what it's told).
     const up = path.join(tmp, "up.tar.gz");
-    execFileSync("/usr/bin/python3", ["-c", "import tarfile,sys,io\nwith tarfile.open(sys.argv[1], 'w:gz') as t:\n  t.add(sys.argv[2], 'uber-notebook-backup.json')\n  d=b'escaped'\n  i=tarfile.TarInfo('p1/../../escape.txt'); i.size=len(d); t.addfile(i, io.BytesIO(d))", up, path.join(linky, "uber-notebook-backup.json")]);
+    execFileSync("/usr/bin/python3", ["-c", "import tarfile,sys,io\nwith tarfile.open(sys.argv[1], 'w:gz') as t:\n  t.add(sys.argv[2], 'grab-notebook-backup.json')\n  d=b'escaped'\n  i=tarfile.TarInfo('p1/../../escape.txt'); i.size=len(d); t.addfile(i, io.BytesIO(d))", up, path.join(linky, "grab-notebook-backup.json")]);
     assert.ok(execFileSync("/usr/bin/tar", ["-tzf", up], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).includes("../escape.txt"));
     const u = plain(B.checked(helper(["inspect-backup", up]).out));
     assert.equal(u.ok, false, "reaching up: refused");
@@ -354,7 +354,7 @@ try {
     assert.ok(!fs.existsSync(path.join(tmp, "escape.txt")) && !fs.existsSync(path.join(path.dirname(tmp), "escape.txt")), "never out of its folder");
     // A good one with something extra beside the profiles.
     const extra = path.join(tmp, "extra.tar.gz");
-    execFileSync("/usr/bin/tar", ["-czf", extra, "-C", linky, "uber-notebook-backup.json", "-C", tmp, "plain.txt"]);
+    execFileSync("/usr/bin/tar", ["-czf", extra, "-C", linky, "grab-notebook-backup.json", "-C", tmp, "plain.txt"]);
     assert.equal(plain(B.checked(helper(["inspect-backup", extra]).out)).ok, false, "something else in it: refused");
   });
 } finally {

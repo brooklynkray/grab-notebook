@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Workspace.js" as Workspace
 import "../../Calendar.js" as Calendar
@@ -20,7 +20,7 @@ Item {
   FakeFiles { id: files }
   FakeService { id: service; user: ({ sounds: false }) }
   Theme { id: th; clockSetting: service.settings.clock || "12" }
-  UberNotebook.Workspace { id: ws; files: files }
+  GrabNotebook.Workspace { id: ws; files: files }
   property string lastToast: ""
   property var lastUndo: null
 
@@ -38,7 +38,7 @@ Item {
     id: ui
     function saveNow() { view.commit() }
   }
-  UberNotebook.Api {
+  GrabNotebook.Api {
     id: api
     workspace: ws
     files: files

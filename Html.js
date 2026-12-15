@@ -70,7 +70,7 @@ function styleText(style) {
 }
 
 // Tags, text and line breaks, in order. Each "<" is looked at only as far
-// as the next one (a tag's quoted values can't hold one; the text Uber
+// as the next one (a tag's quoted values can't hold one; the text Grab
 // Notebook writes escapes it), so it takes time in step with the text,
 // whatever's in it: an unclosed tag or comment is read once, not again at
 // every "<" after it. A comment that isn't closed ends what's read.
@@ -520,16 +520,16 @@ function normalizeLinks(inner) {
 }
 
 // Links inside Grab Notebook (Pages): to a page, a date, a reminder, a tag.
-//   uber-notebook://page/<uuid>
-//   uber-notebook://date/2026-10-05, uber-notebook://date/2026-10-05T09:30
-//   uber-notebook://remind/2026-10-05T09:30
-//   uber-notebook://tag/idea (its name, encoded: Tags.js)
-//   uber-notebook://math/<LaTeX> (an equation in a line, encoded: Equations.js)
-//   uber-notebook://note/<words> (a footnote, encoded: Notes.js)
+//   grab-notebook://page/<uuid>
+//   grab-notebook://date/2026-10-05, grab-notebook://date/2026-10-05T09:30
+//   grab-notebook://remind/2026-10-05T09:30
+//   grab-notebook://tag/idea (its name, encoded: Tags.js)
+//   grab-notebook://math/<LaTeX> (an equation in a line, encoded: Equations.js)
+//   grab-notebook://note/<words> (a footnote, encoded: Notes.js)
 // (Notes written before Grab Notebook was renamed say omanote://: they work the same.)
-var INTERNAL = /^(?:uber-notebook|omanote):\/\/(page\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(date|remind)\/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?|tag\/[A-Za-z0-9%_-]{1,400}|contact\/[A-Za-z0-9_-]{1,40}|math\/[A-Za-z0-9%_.!~*'()-]{1,12000}|note\/[A-Za-z0-9%_.!~*'()-]{1,6000})$/
+var INTERNAL = /^(?:grab-notebook|uber-notebook|omanote):\/\/(page\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|(date|remind)\/\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?|tag\/[A-Za-z0-9%_-]{1,400}|contact\/[A-Za-z0-9_-]{1,40}|math\/[A-Za-z0-9%_.!~*'()-]{1,12000}|note\/[A-Za-z0-9%_.!~*'()-]{1,6000})$/
 
-function isTag(url) { return /^(?:uber-notebook|omanote):\/\/tag\//.test(String(url || "")) }
+function isTag(url) { return /^(?:grab-notebook|uber-notebook|omanote):\/\/tag\//.test(String(url || "")) }
 
 function isInternal(url) {
   return INTERNAL.test(String(url || ""))
@@ -537,13 +537,13 @@ function isInternal(url) {
 
 // The person a link names (Contacts.js), or "".
 function contactOf(url) {
-  var m = /^(?:uber-notebook|omanote):\/\/contact\/([A-Za-z0-9_-]{1,40})$/.exec(String(url || ""))
+  var m = /^(?:grab-notebook|uber-notebook|omanote):\/\/contact\/([A-Za-z0-9_-]{1,40})$/.exec(String(url || ""))
   return m ? m[1] : ""
 }
 
 // The page a link goes to, or "".
 function pageOf(url) {
-  var m = /^(?:uber-notebook|omanote):\/\/page\/([0-9a-f-]{36})$/.exec(String(url || ""))
+  var m = /^(?:grab-notebook|uber-notebook|omanote):\/\/page\/([0-9a-f-]{36})$/.exec(String(url || ""))
   return m && isInternal(url) ? m[1] : ""
 }
 
@@ -561,7 +561,7 @@ function decorateLinks(inner, color, tagStyle) {
         if (t && normalColor(t.color)) run.style.color = normalColor(t.color)
         if (t && normalColor(t.background)) run.style["background-color"] = normalColor(t.background)
         run.style["text-decoration"] = "none"
-      } else if (/^(?:uber-notebook|omanote):\/\/(date|remind|contact)\//.test(run.href)) run.style["text-decoration"] = "none"
+      } else if (/^(?:grab-notebook|uber-notebook|omanote):\/\/(date|remind|contact)\//.test(run.href)) run.style["text-decoration"] = "none"
       else setDecoration(run.style, "underline", true)
     }
     return run
@@ -610,7 +610,7 @@ function links(inner) {
 // Links to pages written with the pages' names now: lookup(id) -> the text
 // a link to it shows ("" to leave it as it is).
 function refreshPageLinks(inner, lookup) {
-  if (!/(?:uber-notebook|omanote):\/\/page\//.test(inner)) return inner
+  if (!/(?:grab-notebook|uber-notebook|omanote):\/\/page\//.test(inner)) return inner
   var runs = parse(inner)
   var out = []
   for (var i = 0; i < runs.length; i++) {

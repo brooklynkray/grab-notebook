@@ -31,7 +31,7 @@ omarchy reminder 15 "Tea"       # a nudge in 15 minutes
 ## Back up your notes
 
 ```bash
-tar czf ~/uber-notebook-$(date +%F).tar.gz -C ~/Documents Grab Notebook
+tar czf ~/grab-notebook-$(date +%F).tar.gz -C ~/Documents Grab Notebook
 ```
 
 > [!NOTE] Your notes are plain files, so any backup tool works: copy the folder, sync it, or put it in git.
@@ -41,13 +41,13 @@ tar czf ~/uber-notebook-$(date +%F).tar.gz -C ~/Documents Grab Notebook
 ```bash
 f=$(mktemp --suffix=.md)
 printf -- '- [ ] Call the plumber\n- [ ] Buy milk\n' > "$f"
-omarchy-shell uber-notebook add "Errands" "$f"
+omarchy-shell grab-notebook add "Errands" "$f"
 rm -f "$f"
 ```
 
 ```json
 {
-  "id": "marcho78.uber-notebook",
+  "id": "brooklynkray.grab-notebook",
   "shortcut": "SUPER + N",
   "floating": true
 }

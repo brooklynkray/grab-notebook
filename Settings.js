@@ -1,6 +1,6 @@
 // Settings.js - Grab Notebook's settings: the defaults from Defaults.js with the
 // user's overrides on top, validated against its SCHEMA, plus the shortcut and
-// window-rule registration handed to hypr/uber-notebook.lua.
+// window-rule registration handed to hypr/grab-notebook.lua.
 //
 // Shared by Service.qml, the settings panel and tests/settings.test.cjs, so
 // keep it plain JavaScript with no QML or Node APIs.
@@ -11,9 +11,9 @@ var MODIFIERS = ["SUPER", "CTRL", "ALT", "SHIFT"]
 var MODMASK = { SHIFT: 1, CTRL: 4, ALT: 8, SUPER: 64 }
 var MODIFIER_ALIASES = { CONTROL: "CTRL", META: "SUPER", WIN: "SUPER", LOGO: "SUPER", MOD4: "SUPER", MOD1: "ALT", OPTION: "ALT", CMD: "SUPER", COMMAND: "SUPER" }
 
-// Every message hypr/uber-notebook.lua may send back. The Lua side checks the same list.
+// Every message hypr/grab-notebook.lua may send back. The Lua side checks the same list.
 var EVENTS = ["toggle", "quick"]
-var EVENT_PREFIX = "marcho78.uber-notebook|"
+var EVENT_PREFIX = "brooklynkray.grab-notebook|"
 
 // The window titles Hyprland's rules match (Notebook.qml sets them).
 var WINDOW_TITLE = "Grab Notebook"
@@ -130,7 +130,7 @@ function cleanProfiles(value, schema) {
 // The folder as a real path: "~/x" under home, "" as the default place.
 function resolveFolder(folder, home, hasDocuments) {
   var clean = cleanFolder(folder)
-  if (clean === null || clean === "") return (hasDocuments ? home + "/Documents" : home) + "/Uber Notebook"
+  if (clean === null || clean === "") return (hasDocuments ? home + "/Documents" : home) + "/Grab Notebook"
   if (clean.indexOf("~/") === 0) return home + clean.slice(1)
   return clean
 }
@@ -314,7 +314,7 @@ function checkBinds(wanted, hyprBinds) {
   return { free: free, taken: taken }
 }
 
-// Options for hypr/uber-notebook.lua. Everything in here is a validated number,
+// Options for hypr/grab-notebook.lua. Everything in here is a validated number,
 // boolean, or string from a fixed set, so it can be written out as Lua.
 function hyprOptions(freeBinds, settings) {
   var s = settings || {}
@@ -375,13 +375,13 @@ function luaLiteral(value) {
   return "nil"
 }
 
-// The code `hyprctl eval` runs: load hypr/uber-notebook.lua from the plugin and
+// The code `hyprctl eval` runs: load hypr/grab-notebook.lua from the plugin and
 // register with the given options. Returns the module's status string.
 function hyprRegistration(moduleFile, options) {
   return "return dofile(" + luaString(moduleFile) + ")(" + luaLiteral(options) + ")"
 }
 
-// "marcho78.uber-notebook|toggle" → { type: "command", command: "toggle" };
+// "brooklynkray.grab-notebook|toggle" → { type: "command", command: "toggle" };
 // null for anything else.
 function parseEvent(data) {
   var text = String(data || "")
@@ -403,7 +403,7 @@ function desktopEntry(pluginDir) {
     + "Name=Grab Notebook\n"
     + "GenericName=Notebook\n"
     + "Comment=Notebooks that look and feel like paper\n"
-    + "Exec=/usr/bin/omarchy-shell uber-notebook show\n"
+    + "Exec=/usr/bin/omarchy-shell grab-notebook show\n"
     + "Icon=" + dir.replace(/\\/g, "\\\\") + "/icon.svg\n"
     + "Terminal=false\n"
     + "Categories=Office;\n"

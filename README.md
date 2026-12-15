@@ -73,7 +73,7 @@ shelf.
   you write becomes a page in your Pages Inbox, written in Markdown (or, if
   you'd rather, a page in your Quick notes notebook).
 * **Plain files.** Every notebook is a folder of JSON files in
-  `~/Documents/Uber Notebook`, pictures beside them; export any notebook as Markdown.
+  `~/Documents/Grab Notebook`, pictures beside them; export any notebook as Markdown.
 
 ## Brain dump, then Ctrl+J
 
@@ -177,7 +177,7 @@ That's all: no setup step, and your Hyprland config is not touched. Grab Noteboo
 registers its shortcuts and window rules with Hyprland while it runs and takes
 them back out when you disable it. It's in your app launcher too, as
 *Grab Notebook*, with its notebook icon. Enabling puts the notebook icon on the
-right of the bar; move it with `omarchy bar move marcho78.uber-notebook --section
+right of the bar; move it with `omarchy bar move brooklynkray.grab-notebook --section
 left`. Omarchy keeps a plugin with a bar icon on for as long as the icon is in
 the bar, so to keep Grab Notebook without the icon, turn off **Show Grab Notebook in the
 top bar** in its settings: the icon then takes no space.
@@ -192,14 +192,14 @@ in: picked, or suggested from its name), or opens **Manage profiles**
 take it off the list; its notes stay where they are). Each keeps its own
 Inbox for agents, the page and notebook you were on, and its Markdown copy;
 the rest of Settings is for all of them. Agents' commands work on the open
-one; `omarchy-shell uber-notebook profiles` lists them, `profile Work` opens one,
+one; `omarchy-shell grab-notebook profiles` lists them, `profile Work` opens one,
 and `addProfile`, `renameProfile`, `profileFolder`, `removeProfile`, `demo`
 and `restartDemo` do the rest (a new install's first profile too).
 
 The first time it opens, Grab Notebook asks for your first profile: its name and
-the folder its notes go in (`~/Documents/Uber Notebook` to start with). Nothing is
+the folder its notes go in (`~/Documents/Grab Notebook` to start with). Nothing is
 made anywhere until then. Or **Explore the demo** first: the demo is a
-profile of its own, in Grab Notebook's data folder (`~/.local/share/uber-notebook`),
+profile of its own, in Grab Notebook's data folder (`~/.local/share/grab-notebook`),
 with a notebook of things to try and Pages full of examples of what it can
 do (see [Pages](#pages)); *Start over* in Settings makes it new again (the
 old one goes to the trash). While the demo is open, a strip at the top says
@@ -529,8 +529,8 @@ box.
 
 ## Where your notebooks are
 
-In `~/Documents/Uber Notebook` (or `~/Uber Notebook` without a Documents folder), unless
-you pick another folder in the settings (each profile keeps its own). Uber
+In `~/Documents/Grab Notebook` (or `~/Grab Notebook` without a Documents folder), unless
+you pick another folder in the settings (each profile keeps its own). Uber
 Notebook, the app Grab Notebook comes from, was called Omanote while it was being made: notes from then, in
 whichever folder they are, open as they always did, their `omanote://` links
 included.
@@ -592,10 +592,10 @@ Settings → **Backups** keeps your notes safe, or takes them to another
 computer. **Back up** puts the open profile (its notebooks, Pages, calendar,
 People, templates, history and trash: everything in its folder) in one
 `.tar.gz`; **Back up all** puts every profile in one (the demo can start
-over, so it's left out). They go in `~/Documents/Uber Notebook Backups` (or a
+over, so it's left out). They go in `~/Documents/Grab Notebook Backups` (or a
 folder you choose), named for the profile and the time:
 `Grab Notebook Personal 2026-10-03 0130.tar.gz`. Any archive tool opens one: it
-holds `uber-notebook-backup.json` (which profiles, when, which Grab Notebook made it) and
+holds `grab-notebook-backup.json` (which profiles, when, which Grab Notebook made it) and
 each profile's folder under `p1/`, `p2/`.... A backup is written beside where
 it goes and only named when it's whole, and a backup folder inside a
 profile's folder is left out of it.
@@ -606,7 +606,7 @@ automatic ones go to the trash. The backups you make are never cleared out.
 
 **Restore** puts a backup back, from the list or from a file anywhere: it
 says what's in it first, then each profile in it comes back as a new
-profile, in a new folder (`~/Documents/Uber Notebook Personal (restored)`), with
+profile, in a new folder (`~/Documents/Grab Notebook Personal (restored)`), with
 the page, notebook and Inbox it had. Nothing you have is changed or written
 over; a name that's taken gets *(restored)*. A file that isn't one of
 Grab Notebook's backups, or that holds links or anything reaching outside its
@@ -623,7 +623,7 @@ a newer version, the foot of Pages' sidebar and the shelf's corner say so
 (*Version 1.1.0 is available*), with a dot by About in Settings; a click
 shows its release notes, here in Grab Notebook (no pictures or HTML from them,
 nothing fetched), with the command that installs it, to copy:
-`omarchy plugin update marcho78.uber-notebook && omarchy restart shell`. Run it
+`omarchy plugin update brooklynkray.grab-notebook && omarchy restart shell`. Run it
 in a terminal: it shows what changes and asks before it applies them; then the
 Omarchy shell, which Grab Notebook runs in, restarts (whether or not you
 updated), so all of a new version runs. Grab Notebook never installs
@@ -666,7 +666,7 @@ contact).
 | `audioBoost` | `true` | even out your voice once it's recorded (and before it's written out), so a quiet microphone comes out loud and clear without turning up the hiss |
 | `quickTo` | `pages` | where a quick note goes: `pages` (a page in the Pages Inbox, its text read as Markdown) or `notebook` (the Quick notes notebook). The note's foot says which, and a click there changes it |
 | `barIcon` | `true` | show the notebook in the top bar |
-| `folder` | `""` | where the notebooks live (`""` is `~/Documents/Uber Notebook`); `/path` or `~/path` |
+| `folder` | `""` | where the notebooks live (`""` is `~/Documents/Grab Notebook`); `/path` or `~/path` |
 | `floating` | `true` | float in the middle of the screen (`false`: tile) |
 | `width`, `height` | `1320`, `900` | the floating window's size |
 | `strikeDone` | `true` | cross off checked items |
@@ -680,8 +680,8 @@ contact).
 | `space` | `pages` | which Grab Notebook opens in: `pages` or `notebooks` (the one you were in last) |
 | `recentColors` | `""` | the colors of your own you picked last in a mind map, newest first (up to 8) |
 | `exportTo` | `ask` | where exports go: `ask` (a folder picker each time) or `folder` (`Exports/` in your notebooks folder) |
-| `inbox` | `""` | the page agents' and scripts' new pages go into: made (as *Inbox*) the first time; `omarchy-shell uber-notebook set inbox <page id>` makes it another page |
-| `backupFolder` | `""` | where backups go (`""` is `~/Documents/Uber Notebook Backups`); `/path` or `~/path` |
+| `inbox` | `""` | the page agents' and scripts' new pages go into: made (as *Inbox*) the first time; `omarchy-shell grab-notebook set inbox <page id>` makes it another page |
+| `backupFolder` | `""` | where backups go (`""` is `~/Documents/Grab Notebook Backups`); `/path` or `~/path` |
 | `backupEvery` | `off` | automatic backups of every profile: `off`, `daily` or `weekly` |
 | `backupKeep` | `10` | how many automatic backups are kept: `3`, `5`, `10`, `20` or `50` (older ones go to the trash; yours are never cleared out) |
 | `checkUpdates` | `true` | ask GitHub once a day whether there's a newer Grab Notebook |
@@ -693,20 +693,20 @@ which. A shortcut needs a modifier, unless it's a function or media key.
 ### From a terminal
 
 ```bash
-omarchy-shell uber-notebook toggle              # or show, hide
-omarchy-shell uber-notebook quick               # the quick-note card
-omarchy-shell uber-notebook quick "Buy milk"    # straight into Quick notes (or the Pages Inbox); answers whether it's kept
-omarchy-shell uber-notebook search "tram 28"
-omarchy-shell uber-notebook shelf
-omarchy-shell uber-notebook pages               # straight to Pages
-omarchy-shell uber-notebook calendar ""         # the calendar (or on a day: 2026-10-12)
-omarchy-shell uber-notebook open <page id>      # a page in Pages (what a reminder's notification does)
-omarchy-shell uber-notebook importNotes ~/notes # files or a folder (a Notion or Obsidian export) into Pages
-omarchy-shell uber-notebook settings
-omarchy-shell uber-notebook set paper grid      # any setting above
-omarchy-shell uber-notebook reset               # every setting back to its default
-omarchy-shell uber-notebook mirror              # the Markdown copy, up to date now
-omarchy-shell uber-notebook status
+omarchy-shell grab-notebook toggle              # or show, hide
+omarchy-shell grab-notebook quick               # the quick-note card
+omarchy-shell grab-notebook quick "Buy milk"    # straight into Quick notes (or the Pages Inbox); answers whether it's kept
+omarchy-shell grab-notebook search "tram 28"
+omarchy-shell grab-notebook shelf
+omarchy-shell grab-notebook pages               # straight to Pages
+omarchy-shell grab-notebook calendar ""         # the calendar (or on a day: 2026-10-12)
+omarchy-shell grab-notebook open <page id>      # a page in Pages (what a reminder's notification does)
+omarchy-shell grab-notebook importNotes ~/notes # files or a folder (a Notion or Obsidian export) into Pages
+omarchy-shell grab-notebook settings
+omarchy-shell grab-notebook set paper grid      # any setting above
+omarchy-shell grab-notebook reset               # every setting back to its default
+omarchy-shell grab-notebook mirror              # the Markdown copy, up to date now
+omarchy-shell grab-notebook status
 ```
 
 A quick note's first line is its title; lines starting with `- ` become a
@@ -721,7 +721,7 @@ never lost.
 
 Settings → **Markdown copy** keeps a plain Markdown file of every page in a
 folder, a few seconds after anything changes, so Obsidian, git, grep or any
-editor can read your notes (`omarchy-shell uber-notebook set mirror true` does the
+editor can read your notes (`omarchy-shell grab-notebook set mirror true` does the
 same). It's `Markdown/` in your notes folder unless you pick another
 (`mirrorFolder`, or *Copy to* in Settings), for example an Obsidian vault:
 
@@ -735,82 +735,82 @@ Markdown/
     Recipes/assets/             its pictures
   assets/                       Pages' pictures
   sketches/<id>.svg             sketches, as SVG
-  .uber-notebook-mirror.json          what the copy wrote
+  .grab-notebook-mirror.json          what the copy wrote
 ```
 
 Links between pages are links between the files, so they work in any
 Markdown app. The copy goes one way: Grab Notebook writes it and never reads it, so
 change your notes in Grab Notebook. It writes a file only when what's in it changed
 (git sees real changes), and takes away only files it wrote itself (as
-`.uber-notebook-mirror.json` lists them): anything else in the folder is never
+`.grab-notebook-mirror.json` lists them): anything else in the folder is never
 touched, and a file of yours with a name it wants keeps it (the page's takes
 `Name (2).md`). It won't use your home folder, the notes folder itself or one
-of Grab Notebook's own folders in it. `omarchy-shell uber-notebook mirror` brings it up to
+of Grab Notebook's own folders in it. `omarchy-shell grab-notebook mirror` brings it up to
 date now and says how it is.
 
 ### For AI agents and scripts
 
 An AI agent, a script, a keybinding or a cron job can read and write your
-pages with the same `omarchy-shell uber-notebook` calls, with no MCP server or anything
+pages with the same `omarchy-shell grab-notebook` calls, with no MCP server or anything
 else running: the commands go to Grab Notebook over the Omarchy shell's IPC, and the
 app does the writing, so a page shows up in the window as it's added, and its
 links and reminders work. Each command answers at once, in JSON (`read` gives
 Markdown).
 
 ```bash
-omarchy-shell uber-notebook help                        # the commands, as JSON
-omarchy-shell uber-notebook list                        # every page: id, title, icon, path
-omarchy-shell uber-notebook find "lisbon tram"          # pages with those words, with a snippet
-omarchy-shell uber-notebook read <page id>              # a page as Markdown
-omarchy-shell uber-notebook add "Title" ~/note.md       # a new page in the Inbox, from a Markdown file
-omarchy-shell uber-notebook addTo <page id> "" note.md  # a new page inside a page ("": its # heading is the title)
-omarchy-shell uber-notebook append <page id> more.md    # added at the end of a page
-omarchy-shell uber-notebook blocks <page id>            # its blocks: id, type, depth, text (Markdown)
-omarchy-shell uber-notebook replace <page id> <block id> new.md      # in place of a block (and what's inside it)
-omarchy-shell uber-notebook insertAfter <page id> <block id> more.md # after a block, as deep as it is
-omarchy-shell uber-notebook trash <page id>             # to the trash, where it can be put back
-omarchy-shell uber-notebook tags                        # every tag: how many pages and blocks have it
-omarchy-shell uber-notebook tagged "#errand"            # every block with the tag: page, block id, text (Markdown), ticked
-omarchy-shell uber-notebook tagColor "#work" blue       # a tag's color (Pages' colors, a hex, or "" for none)
-omarchy-shell uber-notebook library files "spec"        # what's on the pages (the Library): links, files, videos, pictures... ("" "" for all)
-omarchy-shell uber-notebook contacts "acme"             # your people: name, company, numbers, emails ("" for everyone)
-omarchy-shell uber-notebook contact "Sam"               # one person, everything kept about them, and the pages they're named on
-omarchy-shell uber-notebook addContact "Kim Park" "+82 2 555 0100" ""   # someone new (or filled in, by email or number)
-omarchy-shell uber-notebook importContacts ~/contacts.vcf   # a .vcf or .csv into People
-omarchy-shell uber-notebook projects                    # every project: status, due date, progress, late or not
-omarchy-shell uber-notebook project <page id> active 2026-10-12   # a page made a project, or changed ("" keeps, "-" keeps the date, none: a page again)
-omarchy-shell uber-notebook archive <page id>           # put away in the archive (unarchive <page id> brings it back)
-omarchy-shell uber-notebook templates                   # your templates: id, title, icon, what it's for, how many pages
-omarchy-shell uber-notebook addTemplate "" retro.md "A sprint's look back"   # a template from Markdown ({{date}} and the like filled in when used)
-omarchy-shell uber-notebook describeTemplate "Retro" "Looking back on a sprint"   # what a template's for, on its card
-omarchy-shell uber-notebook events "" ""                # the calendar's events this week (from, to: 2026-10-05), and your notes' dates
-omarchy-shell uber-notebook addEvent "Dentist oct 12 3pm" ""   # an event on the calendar (repeat: daily, weekdays, weekly, monthly, yearly)
-omarchy-shell uber-notebook removeEvent <event id>      # off the calendar
-omarchy-shell uber-notebook fromTemplate "Standup" "" ""   # a new page from a template (name or id), its title ("" the template's), in the Inbox ("top", or a page id)
-omarchy-shell uber-notebook rename <page id> "New title"   # its title (move, icon, cover, lock, favorite: its place and looks)
-omarchy-shell uber-notebook move <page id> top 0        # inside another page ("top": the top of Pages), at a place ("" the end)
-omarchy-shell uber-notebook trashed                     # what's in the trash (restore <page id> puts one back)
-omarchy-shell uber-notebook duplicate <page id>         # a copy, right after it (makeTemplate <page id>: one of your templates)
-omarchy-shell uber-notebook history <page id>           # its kept versions (version <page id> <name> reads one, restoreVersion puts it back)
-omarchy-shell uber-notebook check <page id> <block id> true   # a to-do ticked (color <page id> <block id> blue: a block's color)
-omarchy-shell uber-notebook removeBlock <page id> <block id>  # a block off the page
-omarchy-shell uber-notebook board <page id> <block id> add "Ship it" "Doing"   # a board's cards and columns (move, edit, remove, addColumn, renameColumn, removeColumn, height, columnWidth, cardColor, columnColor)
-omarchy-shell uber-notebook attach <page id> ~/ticket.pdf   # a file on a page: a picture, a video, an .eml, a PDF, anything
-omarchy-shell uber-notebook picture <page id> <block id> 50 right   # a picture's width (a percent of the page's) and side ("" keeps either)
-omarchy-shell uber-notebook addGallery <page id> ~/Pictures/Lisbon 3   # a gallery of a folder's pictures (or paths, | between them), 2-4 to a row
-omarchy-shell uber-notebook gallery <page id> <block id> caption 2 "Tram 28"   # a gallery changed: add, remove, move, caption, columns, height
-omarchy-shell uber-notebook bookmark <page id> https://example.com   # a link as a card
-omarchy-shell uber-notebook setLink <page id> <block id> https://example.org   # a bookmark's link (or a link's page: its id or title)
-omarchy-shell uber-notebook preferences                 # every setting, its value and what it can be (set <key> <value> changes one)
-omarchy-shell uber-notebook backup ""                   # a backup of the open profile ("all": every one; or a profile's name)
-omarchy-shell uber-notebook backups                     # the backups in the backup folder, newest first, and how the last one went
-omarchy-shell uber-notebook restoreBackup ~/Documents/"Uber Notebook Backups"/<file>.tar.gz false   # put back as new profiles (true opens the first)
-omarchy-shell uber-notebook appVersion                  # the version running, and whether there's a newer one (checkUpdate asks GitHub now)
-omarchy-shell uber-notebook releaseNotes                # what's new, as Markdown
-omarchy-shell uber-notebook editEvent <event id> when "fri 3pm"   # an event changed: title, when, start, end, allDay, place, notes, repeat, alert, color
-omarchy-shell uber-notebook editContact "Sam" phone "mobile: +1 555 0100"   # someone changed (removeContact <id>: taken out)
-omarchy-shell uber-notebook renameTag "#idea" "#ideas"  # on every page (removeTag "#idea": off every page)
-omarchy-shell uber-notebook notebooks                   # the shelf's notebooks (notebook <id>, readNotebook <id> <page id>, addToNotebook <id> note.md)
+omarchy-shell grab-notebook help                        # the commands, as JSON
+omarchy-shell grab-notebook list                        # every page: id, title, icon, path
+omarchy-shell grab-notebook find "lisbon tram"          # pages with those words, with a snippet
+omarchy-shell grab-notebook read <page id>              # a page as Markdown
+omarchy-shell grab-notebook add "Title" ~/note.md       # a new page in the Inbox, from a Markdown file
+omarchy-shell grab-notebook addTo <page id> "" note.md  # a new page inside a page ("": its # heading is the title)
+omarchy-shell grab-notebook append <page id> more.md    # added at the end of a page
+omarchy-shell grab-notebook blocks <page id>            # its blocks: id, type, depth, text (Markdown)
+omarchy-shell grab-notebook replace <page id> <block id> new.md      # in place of a block (and what's inside it)
+omarchy-shell grab-notebook insertAfter <page id> <block id> more.md # after a block, as deep as it is
+omarchy-shell grab-notebook trash <page id>             # to the trash, where it can be put back
+omarchy-shell grab-notebook tags                        # every tag: how many pages and blocks have it
+omarchy-shell grab-notebook tagged "#errand"            # every block with the tag: page, block id, text (Markdown), ticked
+omarchy-shell grab-notebook tagColor "#work" blue       # a tag's color (Pages' colors, a hex, or "" for none)
+omarchy-shell grab-notebook library files "spec"        # what's on the pages (the Library): links, files, videos, pictures... ("" "" for all)
+omarchy-shell grab-notebook contacts "acme"             # your people: name, company, numbers, emails ("" for everyone)
+omarchy-shell grab-notebook contact "Sam"               # one person, everything kept about them, and the pages they're named on
+omarchy-shell grab-notebook addContact "Kim Park" "+82 2 555 0100" ""   # someone new (or filled in, by email or number)
+omarchy-shell grab-notebook importContacts ~/contacts.vcf   # a .vcf or .csv into People
+omarchy-shell grab-notebook projects                    # every project: status, due date, progress, late or not
+omarchy-shell grab-notebook project <page id> active 2026-10-12   # a page made a project, or changed ("" keeps, "-" keeps the date, none: a page again)
+omarchy-shell grab-notebook archive <page id>           # put away in the archive (unarchive <page id> brings it back)
+omarchy-shell grab-notebook templates                   # your templates: id, title, icon, what it's for, how many pages
+omarchy-shell grab-notebook addTemplate "" retro.md "A sprint's look back"   # a template from Markdown ({{date}} and the like filled in when used)
+omarchy-shell grab-notebook describeTemplate "Retro" "Looking back on a sprint"   # what a template's for, on its card
+omarchy-shell grab-notebook events "" ""                # the calendar's events this week (from, to: 2026-10-05), and your notes' dates
+omarchy-shell grab-notebook addEvent "Dentist oct 12 3pm" ""   # an event on the calendar (repeat: daily, weekdays, weekly, monthly, yearly)
+omarchy-shell grab-notebook removeEvent <event id>      # off the calendar
+omarchy-shell grab-notebook fromTemplate "Standup" "" ""   # a new page from a template (name or id), its title ("" the template's), in the Inbox ("top", or a page id)
+omarchy-shell grab-notebook rename <page id> "New title"   # its title (move, icon, cover, lock, favorite: its place and looks)
+omarchy-shell grab-notebook move <page id> top 0        # inside another page ("top": the top of Pages), at a place ("" the end)
+omarchy-shell grab-notebook trashed                     # what's in the trash (restore <page id> puts one back)
+omarchy-shell grab-notebook duplicate <page id>         # a copy, right after it (makeTemplate <page id>: one of your templates)
+omarchy-shell grab-notebook history <page id>           # its kept versions (version <page id> <name> reads one, restoreVersion puts it back)
+omarchy-shell grab-notebook check <page id> <block id> true   # a to-do ticked (color <page id> <block id> blue: a block's color)
+omarchy-shell grab-notebook removeBlock <page id> <block id>  # a block off the page
+omarchy-shell grab-notebook board <page id> <block id> add "Ship it" "Doing"   # a board's cards and columns (move, edit, remove, addColumn, renameColumn, removeColumn, height, columnWidth, cardColor, columnColor)
+omarchy-shell grab-notebook attach <page id> ~/ticket.pdf   # a file on a page: a picture, a video, an .eml, a PDF, anything
+omarchy-shell grab-notebook picture <page id> <block id> 50 right   # a picture's width (a percent of the page's) and side ("" keeps either)
+omarchy-shell grab-notebook addGallery <page id> ~/Pictures/Lisbon 3   # a gallery of a folder's pictures (or paths, | between them), 2-4 to a row
+omarchy-shell grab-notebook gallery <page id> <block id> caption 2 "Tram 28"   # a gallery changed: add, remove, move, caption, columns, height
+omarchy-shell grab-notebook bookmark <page id> https://example.com   # a link as a card
+omarchy-shell grab-notebook setLink <page id> <block id> https://example.org   # a bookmark's link (or a link's page: its id or title)
+omarchy-shell grab-notebook preferences                 # every setting, its value and what it can be (set <key> <value> changes one)
+omarchy-shell grab-notebook backup ""                   # a backup of the open profile ("all": every one; or a profile's name)
+omarchy-shell grab-notebook backups                     # the backups in the backup folder, newest first, and how the last one went
+omarchy-shell grab-notebook restoreBackup ~/Documents/"Grab Notebook Backups"/<file>.tar.gz false   # put back as new profiles (true opens the first)
+omarchy-shell grab-notebook appVersion                  # the version running, and whether there's a newer one (checkUpdate asks GitHub now)
+omarchy-shell grab-notebook releaseNotes                # what's new, as Markdown
+omarchy-shell grab-notebook editEvent <event id> when "fri 3pm"   # an event changed: title, when, start, end, allDay, place, notes, repeat, alert, color
+omarchy-shell grab-notebook editContact "Sam" phone "mobile: +1 555 0100"   # someone changed (removeContact <id>: taken out)
+omarchy-shell grab-notebook renameTag "#idea" "#ideas"  # on every page (removeTag "#idea": off every page)
+omarchy-shell grab-notebook notebooks                   # the shelf's notebooks (notebook <id>, readNotebook <id> <page id>, addToNotebook <id> note.md)
 ```
 
 Pages come in as Markdown files, since an argument can't carry a page. They
@@ -821,8 +821,8 @@ a mind map, so "make me a mind map of…" puts one on a page. An idea's colors
 go in braces after it: `Marketing {red}`, `Marketing {blue background}`,
 `Marketing {red, yellow background}`, or any hex color, `Marketing {#ff8800}`. A Markdown table (`| a | b |` lines, the second `|---|---|`) is a
 table, its first row the header. Front matter's `status:` (planning, active, paused, done) and `due:` (2026-10-12) make the page a project, and a project's page is read and exported with them. `[[Page title]]` links to the page called that, and `#tag` is a tag. A date is
-`[@Fri 2 Oct](uber-notebook://date/2026-10-02)`, and a reminder is
-`[⏰ Fri 2 Oct 9:30](uber-notebook://remind/2026-10-02T09:30)`: a notification at
+`[@Fri 2 Oct](grab-notebook://date/2026-10-02)`, and a reminder is
+`[⏰ Fri 2 Oct 9:30](grab-notebook://remind/2026-10-02T09:30)`: a notification at
 that time. Boards, bookmarks, links to pages, galleries, people, a day's
 agenda and events are fenced code, read and written the same way:
 ```` ```board ```` (`## Column` lines, `- card` lines under them),
@@ -889,7 +889,7 @@ half minutes, Grok 4.7 Fast at low effort twenty seconds. The box says which age
 installed here (Omarchy's list of them). That makes it Omarchy's default agent
 too, and opens nothing. The agent gets the page's id, the
 ids of the blocks you picked (or the empty line you're on, where its writing
-goes), the words you selected, and where the uber-notebook skill is; it reads the
+goes), the words you selected, and where the grab-notebook skill is; it reads the
 rest itself. In the panel it reads and changes your notes through Grab
 Notebook's commands, not Grab Notebook's settings, profiles or backups; in a terminal, Omarchy
 starts it the way it starts every agent from a menu, with its approval
@@ -905,17 +905,17 @@ never the original profile's.
 **The skill.** Off until you turn it on: **Settings → AI → Enable Grab
 Notebook skill** (the first time Grab Notebook opens, it asks, and a strip over
 Pages has *Turn on* while it's off, till you dismiss it). On, while Grab
-Notebook runs, it links its skill (`skills/uber-notebook`) into the folders
+Notebook runs, it links its skill (`skills/grab-notebook`) into the folders
 agents read skills from, the ones Omarchy links its own into:
 `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.hermes/skills`
 and `~/.pi/agent/skills`, where those folders exist and nothing called
-`uber-notebook` is there already, so Claude Code, Codex and other agents know
+`grab-notebook` is there already, so Claude Code, Codex and other agents know
 its commands wherever you use them. It takes its links out again when it stops,
 or when you turn it off. The panel's agent, and agents started from Grab
 Notebook, get the file's path in their prompt either way. For any
 other AI that can run commands on this computer, **Settings → AI → Use with
 any AI** copies the skill, saves a copy where you say, or shows its file;
-`omarchy-shell uber-notebook skill` prints it.
+`omarchy-shell grab-notebook skill` prints it.
 
 **Claude Code** asks before each command unless you allow them in
 `~/.claude/settings.json` (leave `trash` out, so that one still asks):
@@ -923,11 +923,11 @@ any AI** copies the skill, saves a copy where you say, or shows its file;
 ```json
 "permissions": {
   "allow": [
-    "Bash(omarchy-shell uber-notebook find:*)", "Bash(omarchy-shell uber-notebook list:*)",
-    "Bash(omarchy-shell uber-notebook read:*)", "Bash(omarchy-shell uber-notebook add:*)",
-    "Bash(omarchy-shell uber-notebook addTo:*)", "Bash(omarchy-shell uber-notebook append:*)",
-    "Bash(omarchy-shell uber-notebook blocks:*)", "Bash(omarchy-shell uber-notebook replace:*)",
-    "Bash(omarchy-shell uber-notebook insertAfter:*)"
+    "Bash(omarchy-shell grab-notebook find:*)", "Bash(omarchy-shell grab-notebook list:*)",
+    "Bash(omarchy-shell grab-notebook read:*)", "Bash(omarchy-shell grab-notebook add:*)",
+    "Bash(omarchy-shell grab-notebook addTo:*)", "Bash(omarchy-shell grab-notebook append:*)",
+    "Bash(omarchy-shell grab-notebook blocks:*)", "Bash(omarchy-shell grab-notebook replace:*)",
+    "Bash(omarchy-shell grab-notebook insertAfter:*)"
   ]
 }
 ```
@@ -1012,7 +1012,7 @@ quick-note card (`Notebook.qml`, `app/`), and the icon in the bar.
   Outlook's CSV, matches an import to who's there, writes vCard, and finds
   people), `app/PeopleView.qml` (the list and the card), `app/ContactPop.qml`
   (a person named on a page, clicked), `app/ContactBlock.qml` (/contact) and
-  `app/Avatar.qml`; a person on a page is a link to `uber-notebook://contact/<id>`,
+  `app/Avatar.qml`; a person on a page is a link to `grab-notebook://contact/<id>`,
   and `Html.linkEmails` makes emails links. An email block is `Email.js`
   (it reads an .eml: headers in any charset, plain and HTML bodies in
   base64 or quoted-printable, attachments; makes its HTML safe; and says
@@ -1028,7 +1028,7 @@ quick-note card (`Notebook.qml`, `app/`), and the icon in the bar.
   `Templates.js`; **papers, pens and inks** are in `Papers.js`, **covers** in
   `Covers.js`, and **what the files may hold** in `Library.js`, which checks
   everything read from disk before anything uses it.
-* `hypr/uber-notebook.lua` registers the shortcuts as messages to the service over
+* `hypr/grab-notebook.lua` registers the shortcuts as messages to the service over
   Hyprland's event socket (`hl.dsp.event`), and window rules that float the
   notebook in the middle of the screen at your size, keep it fully opaque
   (paper isn't see-through), float the picture picker, and take the border
@@ -1048,7 +1048,7 @@ anything.
 **No root, nothing installed or built, nothing that updates itself.** It never
 asks for root, and runs no package manager and no updater. When there's a newer version it
 says so, with the command that installs it (`omarchy plugin update
-marcho78.uber-notebook && omarchy restart shell`), for you to run in a terminal, where it shows what
+brooklynkray.grab-notebook && omarchy restart shell`), for you to run in a terminal, where it shows what
 changes and asks first.
 
 **The network, for three things.** A web bookmark you add: its page (http or
@@ -1090,7 +1090,7 @@ cut between two pieces would come out wrong.
 | `/usr/bin/bash` | fixed scripts: read files (each after a mark made new for each read, so what's in a file can't pass for another), list a folder, scan an import (names ended by NUL, each inside what was asked for), paste a picture, copy a file in, make a backup, a video's still, a recording made louder or written out |
 | `/usr/bin/cat`, `/usr/bin/head`, `/usr/bin/stat`, `/usr/bin/test`, `/usr/bin/find`, `/usr/bin/grep` | read files; copy a file in (only a plain file, at most 8 GB; an email 64 MB) and paste a picture (at most 50 MB), each into a new file, never over one that's there; see what a file is before showing a PDF (at most 200 MB); find what you searched for (`grep -F -f -`: plain text, never a pattern, the word on its input) |
 | `/usr/bin/mkdir`, `/usr/bin/cp`, `/usr/bin/mv`, `/usr/bin/rm` | make folders (its temporary ones new, never one that's there); pictures into an export or the Markdown copy (new files only); move things to `.trash`; take away only files Grab Notebook made (a copy that went wrong, a recording once it's written out, its temporary folders) |
-| `/usr/bin/python3 -I -S bin/uber-notebook-files` | the files helper: read and write your notes (below, kept running while Grab Notebook runs); copy a picture in (only a plain file that's a picture Qt can show, at most 50 MB and 16384 px a side, as a new file; an agent's only from its own folder, through no link); copy in any other file an agent gives (the same way: only from its folder, through no link, at most 8 GB, as a new file); put a page's pictures in a document made of it and check it (below); make the Markdown copy's changes (below); unpack a zip you import, look into a backup and put one back, make and take out its launcher entry and its skill's links, read a file an agent names (below); look up a link's host (its name on its input) and send a notification (a reminder, an event's alert: over the session bus itself, its words on its input); make the Markdown copy's own files and folders from before yours alone; save a file you chose, or copy one there (an export, a picture: a new file yours alone, put in its place, checked) |
+| `/usr/bin/python3 -I -S bin/grab-notebook-files` | the files helper: read and write your notes (below, kept running while Grab Notebook runs); copy a picture in (only a plain file that's a picture Qt can show, at most 50 MB and 16384 px a side, as a new file; an agent's only from its own folder, through no link); copy in any other file an agent gives (the same way: only from its folder, through no link, at most 8 GB, as a new file); put a page's pictures in a document made of it and check it (below); make the Markdown copy's changes (below); unpack a zip you import, look into a backup and put one back, make and take out its launcher entry and its skill's links, read a file an agent names (below); look up a link's host (its name on its input) and send a notification (a reminder, an event's alert: over the session bus itself, its words on its input); make the Markdown copy's own files and folders from before yours alone; save a file you chose, or copy one there (an export, a picture: a new file yours alone, put in its place, checked) |
 | `/usr/lib/chromium/chromium` (or Chrome's or Brave's own program), `/usr/lib/libreoffice/program/soffice`, `/usr/bin/unshare` | a page made a PDF (Chromium, headless) or a Word file (LibreOffice, headless), each only a plain program owned by root that no one else can change (never the `chromium` launcher, which reads your flags and extensions), with a profile of its own, and no network at all (below) |
 | `/usr/bin/ln`, `/usr/bin/readlink`, `/usr/bin/flock` | once you turn the skill on, link it into agents' skill folders (`ln -sT`, only where nothing has that name), and take its own links out again (`rm -f`, only a link to its skill) when you turn it off, under a lock (`flock`, in `$XDG_RUNTIME_DIR`) the files helper waits for as it takes them out when Grab Notebook stops, marking that run stopped beside it (marks over a week old are cleared) so a link it asked for before then is never made, and leaving alone the links of a later run that's still going; after you turn meeting mode on, until voxtype has restarted, when voxtype's daemon started (your own processes in `/proc`, read only, with `/usr/bin/stat`) |
 | `/usr/bin/wl-copy`, `/usr/bin/wl-paste` | copy (the text on its input, never as an argument); paste: the clipboard's text and HTML (at most 4 MB each), what's selected for a middle click, a picture |
@@ -1159,7 +1159,7 @@ one is due (and where to turn its details on), a click opening it, until you
 turn on **Settings → Notifications → Show reminder details in notifications**. A command line still shows where things are:
 a file's path (one you open, save or export is named there, its name from
 its page's title too, as in any app), page ids, fixed words. The commands
-agents run (`omarchy-shell uber-notebook-agent ...`) go through the Omarchy
+agents run (`omarchy-shell grab-notebook-agent ...`) go through the Omarchy
 shell's IPC, which takes only arguments: what an agent passes there is on
 its own command line, as with any command you type.
 
@@ -1212,7 +1212,7 @@ GB and 2,000,000), counted before they're made: every folder, every entry
 (four for each file it may make, a zip's directory, zip64's too, checked
 before it's read), and all a backup unpacks to, its other profiles too; the
 helper itself may take at most 4 GB of memory. A zip you import is unpacked
-on disk, in `~/.cache/uber-notebook` (the runtime folder is memory the whole
+on disk, in `~/.cache/grab-notebook` (the runtime folder is memory the whole
 session shares); one left by an import that never finished is taken away a
 day later. A backup is put back only if it's still the file that was looked
 into (its SHA-256), into a new folder, and if anything goes wrong, only that
@@ -1255,7 +1255,7 @@ Notebook's commands: they read and change your notes, as you ask.
   Grok settings say: anything beyond what it allows by itself (its read-only
   commands, in the sandbox) it asks for, and you're asked in the panel, as
   for Claude Code; Grab Notebook's own commands, each alone
-  (`omarchy-shell uber-notebook-agent …` with nothing chained to it), and
+  (`omarchy-shell grab-notebook-agent …` with nothing chained to it), and
   its own files in its conversation's folder aren't asked about, as Claude
   Code's aren't. The commands it runs have the network (its sandbox
   profile leaves it on). Allow rules saved in your own Grok settings still
@@ -1266,7 +1266,7 @@ Notebook's commands: they read and change your notes, as you ask.
   sandbox's no network keeps Grab Notebook's commands from the shell too, so
   it's told to run those outside it, each reviewed so.
 - The panel's agent calls Grab Notebook's commands under a name of their
-  own, `omarchy-shell uber-notebook-agent`, and those read and change your
+  own, `omarchy-shell grab-notebook-agent`, and those read and change your
   notes (pages, People, the calendar, templates), not Grab Notebook's
   settings (the permissions you give agents among them), profiles or
   backups; a file one takes comes only from the agent's folder: Markdown
@@ -1292,7 +1292,7 @@ Notebook's commands: they read and change your notes, as you ask.
   question belongs to the conversation that asked: *Allow for this
   conversation* is kept there, and when it ends (a new one, another page's,
   another profile), what it asked and you haven't answered is answered No.
-  Yours, a script's and a terminal's agent's (`omarchy-shell uber-notebook`)
+  Yours, a script's and a terminal's agent's (`omarchy-shell grab-notebook`)
   go on as always meanwhile. Claude Code is held to the panel's name by its
   permission rules until you allow it the shell; with a shell (Grok's and
   Codex's own, or Claude Code's once allowed), an agent can call the other,
@@ -1313,7 +1313,7 @@ Notebook's commands: they read and change your notes, as you ask.
   started, links resolved: a plain executable file owned by you or root that no
   one else can change, in a folder no one else can change) and run by that
   full path, in a folder of its own for each conversation under
-  `$XDG_RUNTIME_DIR/uber-notebook-agent` (taken away once unused for two
+  `$XDG_RUNTIME_DIR/grab-notebook-agent` (taken away once unused for two
   days), with
   your environment but what changes how a program starts.
 - What it prints is read in pieces (made ASCII by the files helper first, so
@@ -1326,10 +1326,10 @@ The other agents open in a terminal (`/usr/bin/omarchy-agent-prompt`, as Omarchy
 runs them, with their approval prompts off).
 
 **Files.** Grab Notebook writes inside its notes folder, and, outside it, only:
-its launcher entry, `~/.local/share/applications/marcho78-uber-notebook.desktop`
+its launcher entry, `~/.local/share/applications/brooklynkray-grab-notebook.desktop`
 (made only where there's nothing of that name; taken out as it stops, only if
 it's exactly what was made); once you turn the skill on, a link named
-`uber-notebook` to its skill in each of `~/.agents/skills`, `~/.claude/skills`,
+`grab-notebook` to its skill in each of `~/.agents/skills`, `~/.claude/skills`,
 `~/.codex/skills`, `~/.hermes/skills` and `~/.pi/agent/skills` that exists
 (never over anything already called that; taken out only if it still links to
 its skill, when it stops or you turn it off); `~/.config/omarchy/defaults/agent`
@@ -1373,7 +1373,7 @@ to one is followed); the demo's old folder, moved to the Trash by its name
 (only "demo" folders in Grab Notebook's own data folder); and your notes
 themselves when the files helper can't run. Anything that can write in the
 Markdown copy's folder can also change its list of what it wrote
-(`.uber-notebook-mirror.json`). Codex in the panel can read any file you
+(`.grab-notebook-mirror.json`). Codex in the panel can read any file you
 can (its sandbox reads everywhere). A file you open or save names itself
 on the command line of the program that does it (`cp`, `xdg-open`, the
 app it opens in), as in any app, an export's name (its page's title) too.
@@ -1453,7 +1453,7 @@ at all).
 ## Uninstall
 
 ```bash
-omarchy plugin remove marcho78.uber-notebook
+omarchy plugin remove brooklynkray.grab-notebook
 ```
 
 Omarchy turns Grab Notebook off first: it writes anything waiting, takes its
@@ -1463,12 +1463,12 @@ is deleted.
 
 Your notes are never touched. What stays:
 
-* each profile's notes, in the folder you gave it (`~/Documents/Uber Notebook`
-  to start with). Run `omarchy-shell uber-notebook profiles` before
+* each profile's notes, in the folder you gave it (`~/Documents/Grab Notebook`
+  to start with). Run `omarchy-shell grab-notebook profiles` before
   uninstalling to see where they all are
-* backups, in `~/Documents/Uber Notebook Backups` (or the folder set in
+* backups, in `~/Documents/Grab Notebook Backups` (or the folder set in
   Settings → Backups)
-* the demo, in `~/.local/share/uber-notebook`
+* the demo, in `~/.local/share/grab-notebook`
 * voxtype's meeting mode, if you turned it on:
   `voxtype config set meeting.enabled false` turns it off
 
@@ -1482,14 +1482,11 @@ built nearly all of it: Pages, the paper notebooks, the calendar, People, the
 agent panel and the rest. Thank you. What Grab Notebook adds: the Home
 dashboard, the Grab name and banner, and its own screenshots and guide.
 
-Some names stay as they were, so notes, links and shortcuts made with Uber
-Notebook keep working:
-
-* the plugin's id, `marcho78.uber-notebook`
-* the commands, `omarchy-shell uber-notebook …`, and the skill, `uber-notebook`
-* links inside notes, `uber-notebook://…`
-* the folders: `~/Documents/Uber Notebook` for notes and
-  `~/Documents/Uber Notebook Backups` for backups
+Coming from Uber Notebook? Your notes carry over: `uber-notebook://` links in
+them work and are written back as `grab-notebook://`, backups made by Uber
+Notebook can be restored, and the old `omarchy-shell uber-notebook …` commands
+still answer. Move `~/Documents/Uber Notebook` to `~/Documents/Grab Notebook`
+(or point your profile at the old folder in Settings).
 
 ## License
 

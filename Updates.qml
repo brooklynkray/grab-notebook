@@ -44,7 +44,7 @@ Item {
     if (!repo || !files) { status = "failed"; problem = "There's no GitHub page to ask (the manifest's homepage)."; if (done) done(); return }
     status = "checking"
     problem = ""
-    files.exec(["/usr/bin/bash", "-c", curlScript, "uber-notebook-update", Updates.releasesUrl(repo)], function(ok, out) {
+    files.exec(["/usr/bin/bash", "-c", curlScript, "grab-notebook-update", Updates.releasesUrl(repo)], function(ok, out) {
       up.checkedAt = new Date()
       if (!ok) {
         up.status = "failed"

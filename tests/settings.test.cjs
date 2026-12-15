@@ -1,5 +1,5 @@
 // Checks settings validation, the shortcuts and their conflicts, the folder,
-// and the path to hypr/uber-notebook.lua and back.
+// and the path to hypr/grab-notebook.lua and back.
 // Usage (from the plugin directory): node tests/settings.test.cjs
 
 const assert = require("node:assert/strict");
@@ -77,11 +77,11 @@ check("folders", () => {
   for (const bad of ["Notes", "../etc", "/home/u/../etc", "/a\nb", "~user/x", "~/", "~//", 42, null]) {
     assert.equal(Settings.cleanFolder(bad), null, JSON.stringify(bad));
   }
-  assert.equal(Settings.resolveFolder("", "/home/u", true), "/home/u/Documents/Uber Notebook");
-  assert.equal(Settings.resolveFolder("", "/home/u", false), "/home/u/Uber Notebook");
+  assert.equal(Settings.resolveFolder("", "/home/u", true), "/home/u/Documents/Grab Notebook");
+  assert.equal(Settings.resolveFolder("", "/home/u", false), "/home/u/Grab Notebook");
   assert.equal(Settings.resolveFolder("~/Notes", "/home/u", true), "/home/u/Notes");
   assert.equal(Settings.resolveFolder("/srv/notes", "/home/u", true), "/srv/notes");
-  assert.equal(Settings.resolveFolder("relative", "/home/u", true), "/home/u/Documents/Uber Notebook", "bad folders fall back");
+  assert.equal(Settings.resolveFolder("relative", "/home/u", true), "/home/u/Documents/Grab Notebook", "bad folders fall back");
   assert.equal(plain(Settings.merge(defaults, { lastNotebook: "../x" }, schema)).lastNotebook, "", "ids are plain");
 });
 
@@ -140,7 +140,7 @@ check("lua literals", () => {
 check("the registration runs in lua", () => {
   // The same text the service hands `hyprctl eval`, against the fake hl.
   const options = Settings.hyprOptions(Settings.wantedBinds(defaults), defaults);
-  const code = Settings.hyprRegistration(path.join(root, "hypr/uber-notebook.lua"), options);
+  const code = Settings.hyprRegistration(path.join(root, "hypr/grab-notebook.lua"), options);
   const script = 'package.path = "' + path.join(root, "tests") + '/?.lua;" .. package.path\n'
     + 'local fake = require("fake_hl")\n'
     + 'local result = (function() ' + code + ' end)()\n'
@@ -149,7 +149,7 @@ check("the registration runs in lua", () => {
   assert.equal(out, "ok 2 4");
   // Taken out as it stops, from the module's text (its folder may be gone by
   // then): nothing of it left.
-  const off = Settings.hyprRegistrationText(require("node:fs").readFileSync(path.join(root, "hypr/uber-notebook.lua"), "utf8"), { remove: true });
+  const off = Settings.hyprRegistrationText(require("node:fs").readFileSync(path.join(root, "hypr/grab-notebook.lua"), "utf8"), { remove: true });
   assert.ok(off.indexOf("return load(") === 0, "run from its text, not its file");
   const both = 'package.path = "' + path.join(root, "tests") + '/?.lua;" .. package.path\n'
     + 'local fake = require("fake_hl");\n'
@@ -160,27 +160,27 @@ check("the registration runs in lua", () => {
 });
 
 check("events", () => {
-  assert.deepEqual(plain(Settings.parseEvent("marcho78.uber-notebook|toggle")), { type: "command", command: "toggle" });
-  assert.deepEqual(plain(Settings.parseEvent("marcho78.uber-notebook|quick")), { type: "command", command: "quick" });
-  assert.equal(Settings.parseEvent("marcho78.uber-notebook|exec"), null);
+  assert.deepEqual(plain(Settings.parseEvent("brooklynkray.grab-notebook|toggle")), { type: "command", command: "toggle" });
+  assert.deepEqual(plain(Settings.parseEvent("brooklynkray.grab-notebook|quick")), { type: "command", command: "quick" });
+  assert.equal(Settings.parseEvent("brooklynkray.grab-notebook|exec"), null);
   assert.equal(Settings.parseEvent("someone-else|toggle"), null);
-  assert.equal(Settings.parseEvent("marcho78.uber-notebook|toggle" + "x".repeat(80)), null);
+  assert.equal(Settings.parseEvent("brooklynkray.grab-notebook|toggle" + "x".repeat(80)), null);
 });
 
 check("the entry in the bar", () => {
-  const bar = { layout: { left: [], right: [{ id: "omarchy.clock" }, { id: "marcho78.uber-notebook", paper: "grid" }] } };
-  assert.deepEqual(plain(Settings.entryInBar(bar, "marcho78.uber-notebook")), { paper: "grid" });
-  assert.deepEqual(plain(Settings.entryInBar(null, "marcho78.uber-notebook")), {});
+  const bar = { layout: { left: [], right: [{ id: "omarchy.clock" }, { id: "brooklynkray.grab-notebook", paper: "grid" }] } };
+  assert.deepEqual(plain(Settings.entryInBar(bar, "brooklynkray.grab-notebook")), { paper: "grid" });
+  assert.deepEqual(plain(Settings.entryInBar(null, "brooklynkray.grab-notebook")), {});
 });
 
 check("the app launcher entry, with its icon", () => {
   const fs = require("node:fs");
   const os = require("node:os");
-  const entry = Settings.desktopEntry("/home/u/.config/omarchy/plugins/marcho78.uber-notebook");
+  const entry = Settings.desktopEntry("/home/u/.config/omarchy/plugins/brooklynkray.grab-notebook");
   assert.match(entry, /^\[Desktop Entry\]\n/);
   assert.match(entry, /\nName=Grab Notebook\n/);
-  assert.match(entry, /\nExec=\/usr\/bin\/omarchy-shell uber-notebook show\n/);
-  assert.match(entry, /\nIcon=\/home\/u\/\.config\/omarchy\/plugins\/marcho78\.uber-notebook\/icon\.svg\n/);
+  assert.match(entry, /\nExec=\/usr\/bin\/omarchy-shell grab-notebook show\n/);
+  assert.match(entry, /\nIcon=\/home\/u\/\.config\/omarchy\/plugins\/brooklynkray\.grab-notebook\/icon\.svg\n/);
   assert.equal(Settings.desktopEntry("relative/dir"), "", "only an absolute folder");
   assert.equal(Settings.desktopEntry("/a\nExec=evil"), "", "no line breaks sneaking in keys");
   assert.match(Settings.desktopEntry("/odd\\dir"), /Icon=\/odd\\\\dir\/icon\.svg/, "backslashes escaped");
@@ -189,7 +189,7 @@ check("the app launcher entry, with its icon", () => {
   assert.match(svg, /^<svg [^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
   // And the desktop's own checker is happy with it, where it's installed.
   if (fs.existsSync("/usr/bin/desktop-file-validate")) {
-    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "uber-notebook-")), "marcho78-uber-notebook.desktop");
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "grab-notebook-")), "brooklynkray-grab-notebook.desktop");
     fs.writeFileSync(file, Settings.desktopEntry(root));
     const out = execFileSync("/usr/bin/desktop-file-validate", [file], { encoding: "utf8" });
     assert.equal(out.trim(), "", "desktop-file-validate: " + out);

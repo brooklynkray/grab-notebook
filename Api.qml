@@ -18,7 +18,7 @@ import "Scope.js" as Scope
 import "Profiles.js" as Profiles
 import "Defaults.js" as Defaults
 
-// Grab Notebook's commands for AI agents and scripts: `omarchy-shell uber-notebook
+// Grab Notebook's commands for AI agents and scripts: `omarchy-shell grab-notebook
 // <command>` (Service.qml hands them on). They work on the same pages as the
 // window, through the same store, so what they add shows up as you watch,
 // links and reminders work, and nothing but the app writes its files.
@@ -57,7 +57,7 @@ QtObject {
   // While an agent works in the panel (Service.qml: Scope.js), what it may do.
   property var agentScope: null
   // That scope while the command going now is the panel's agent's (its
-  // uber-notebook-agent commands, Service.qml); null for yours, a script's
+  // grab-notebook-agent commands, Service.qml); null for yours, a script's
   // or a terminal's agent's.
   property var caller: null
   // Files a command is given, read for it ("max:path" -> { text, error, at,
@@ -395,11 +395,11 @@ QtObject {
     return answer({
       ok: true,
       app: "Grab Notebook (Omarchy's notes app): its Pages, a tree of pages made of blocks",
-      run: "omarchy-shell uber-notebook <command> [arguments]",
+      run: "omarchy-shell grab-notebook <command> [arguments]",
       commands: [
         { use: "list", does: "every page: id, title, icon, path (the pages it's inside)" },
         { use: "find <words>", does: "pages with all the words in their title or text, best first, with a snippet" },
-        { use: "read <id>", does: "the page as Markdown (pages it links to as uber-notebook://page/<id>)" },
+        { use: "read <id>", does: "the page as Markdown (pages it links to as grab-notebook://page/<id>)" },
         { use: "add <title> <file.md>", does: "a new page in the Inbox from a Markdown file; an empty title takes the file's first # heading" },
         { use: "addTo <page id> <title> <file.md>", does: "a new page inside that page (\"\" for the top of Pages)" },
         { use: "append <id> <file.md>", does: "the Markdown added at the end of a page" },
@@ -462,7 +462,7 @@ QtObject {
         { use: "open <id>", does: "shows the page in Grab Notebook's window" },
         { use: "profiles", does: "the user's profiles (notes kept apart: personal, work, the demo...): id, name, folder, open, demo; every other command works on the open one" },
         { use: "profile <name or id>", does: "opens another profile (only when the user asks)" },
-        { use: "addProfile <name> <folder> <open>", does: "a new profile, its notes in folder (\"\" for ~/Documents/Uber Notebook <name>; an empty folder starts fresh, one with Grab Notebook's notes opens them), opened if open is true; it starts empty, with the templates" },
+        { use: "addProfile <name> <folder> <open>", does: "a new profile, its notes in folder (\"\" for ~/Documents/Grab Notebook <name>; an empty folder starts fresh, one with Grab Notebook's notes opens them), opened if open is true; it starts empty, with the templates" },
         { use: "renameProfile <name or id> <new name>", does: "a profile's name" },
         { use: "profileFolder <name or id> <folder>", does: "a profile's notes looked for in another folder (nothing is moved)" },
         { use: "removeProfile <name or id>", does: "takes a profile off the list (not the open one); its notes stay in their folder" },
@@ -483,8 +483,8 @@ QtObject {
         + "::next, the next one's, ::end; two to six, at the page's own level (add, append, or insertAfter or replace a block "
         + "that isn't inside another). read gives them so",
       markdown: "Headings, lists, - [ ] to-dos, code blocks with their language, > [!NOTE] callouts, "
-        + "[[Page title]] (a link to that page), #tag (a tag), [@Fri 2 Oct](uber-notebook://date/2026-10-02) (a date) and "
-        + "[\u23f0 Fri 2 Oct 9:30](uber-notebook://remind/2026-10-02T09:30) (a reminder: a notification then)"
+        + "[[Page title]] (a link to that page), #tag (a tag), [@Fri 2 Oct](grab-notebook://date/2026-10-02) (a date) and "
+        + "[\u23f0 Fri 2 Oct 9:30](grab-notebook://remind/2026-10-02T09:30) (a reminder: a notification then)"
     })
   }
 
@@ -711,7 +711,7 @@ QtObject {
     var synced = []
     var md = Markdown.fromDocPage(page, function(pid) {
       var e = api.workspace.index.pages[pid]
-      return e && !Workspace.inTrash(api.workspace.index, pid) ? { title: e.title || "Untitled", icon: e.icon, file: "uber-notebook://page/" + pid } : null
+      return e && !Workspace.inTrash(api.workspace.index, pid) ? { title: e.title || "Untitled", icon: e.icon, file: "grab-notebook://page/" + pid } : null
     }, { fences: true, contactOf: function(cid) { return api.workspace.contactById(cid) },
       syncedPage: function(sid) { synced.push(sid); return live(sid) ? api.workspace.readPageNow(sid) : null } })
     if (stillReading(synced)) return fail("reading a page it syncs first: run the same command again in a moment")
@@ -1419,7 +1419,7 @@ QtObject {
     var list = pathList(text)
     if (list.length === 1 && !files.isImagePath(list[0])) {
       var dir = list[0].replace(/\/+$/, "")
-      files.execText(["/usr/bin/bash", "-c", Library.LIST_SCRIPT, "uber-notebook-pictures", dir], function(ok, out) {
+      files.execText(["/usr/bin/bash", "-c", Library.LIST_SCRIPT, "grab-notebook-pictures", dir], function(ok, out) {
         var names = String(out || "").split("\n").map(function(l) { var m = /^f\t[0-9.]+\t(.+)$/.exec(l); return m ? dir + "/" + m[1] : "" })
           .filter(function(p) { return p && files.isImagePath(p) }).sort()
         done(names.slice(0, 200))
@@ -1936,7 +1936,7 @@ QtObject {
 
   function profileOut(p) {
     var open = profiles.current !== null && profiles.current.id === p.id
-    return { id: p.id, name: p.name, folder: p.folder || "~/Documents/Uber Notebook", open: open, demo: p.demo }
+    return { id: p.id, name: p.name, folder: p.folder || "~/Documents/Grab Notebook", open: open, demo: p.demo }
   }
   function profileOf(which) {
     var w = String(which || "").trim()

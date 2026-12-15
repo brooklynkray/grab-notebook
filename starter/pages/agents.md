@@ -19,14 +19,14 @@ Grab Notebook works with Omarchy's default coding agent (Claude Code, Codex, Ope
 
 ## From the terminal
 
-Agents and scripts reach your notes with `omarchy-shell uber-notebook`. The app does every write, so a page shows up in the window as it's added:
+Agents and scripts reach your notes with `omarchy-shell grab-notebook`. The app does every write, so a page shows up in the window as it's added:
 
 ```bash
-omarchy-shell uber-notebook help                  # every command, as JSON
-omarchy-shell uber-notebook find "launch"         # pages with those words
-omarchy-shell uber-notebook add "Ideas" ideas.md  # a new page in the Inbox, from Markdown
-omarchy-shell uber-notebook events "" ""          # what's on the calendar this week
-omarchy-shell uber-notebook contacts "northwind"  # people at Northwind
+omarchy-shell grab-notebook help                  # every command, as JSON
+omarchy-shell grab-notebook find "launch"         # pages with those words
+omarchy-shell grab-notebook add "Ideas" ideas.md  # a new page in the Inbox, from Markdown
+omarchy-shell grab-notebook events "" ""          # what's on the calendar this week
+omarchy-shell grab-notebook contacts "northwind"  # people at Northwind
 ```
 
 <details>

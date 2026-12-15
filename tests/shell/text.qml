@@ -60,7 +60,7 @@ ShellRoot {
                 })
               })
             })
-            stream.start(["/usr/bin/bash", "-c", "h=$1; shift; set -o pipefail; \"$@\" | /usr/bin/python3 -I -S \"$h\" ascii-lines", "uber-notebook-agent", store.filesHelper, "/usr/bin/cat", "--", d + "/lines.jsonl"])
+            stream.start(["/usr/bin/bash", "-c", "h=$1; shift; set -o pipefail; \"$@\" | /usr/bin/python3 -I -S \"$h\" ascii-lines", "grab-notebook-agent", store.filesHelper, "/usr/bin/cat", "--", d + "/lines.jsonl"])
           }, { maxBytes: 4 * 1024 * 1024 })
         })
       })

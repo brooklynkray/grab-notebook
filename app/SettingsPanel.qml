@@ -471,7 +471,7 @@ Popup {
         elide: Text.ElideMiddle
         textFormat: Text.PlainText
         leftPadding: 2
-        text: prow.modelData.folder || "~/Documents/Uber Notebook"
+        text: prow.modelData.folder || "~/Documents/Grab Notebook"
         font.family: panel.theme.uiFont
         font.pixelSize: 12
         color: panel.theme.muted
@@ -1110,7 +1110,7 @@ Popup {
           id: skillGroup
           visible: panel.section === "ai"
           title: "Use with any AI"
-          note: "Grab Notebook's skill tells an AI how to find, read and change your notes with omarchy-shell uber-notebook commands. With Enable Grab Notebook skill on (at the top), Claude Code, Codex, pi and Hermes find it by themselves; give it to any other AI that can run commands on this computer (omarchy-shell uber-notebook skill prints it too)."
+          note: "Grab Notebook's skill tells an AI how to find, read and change your notes with omarchy-shell grab-notebook commands. With Enable Grab Notebook skill on (at the top), Claude Code, Codex, pi and Hermes find it by themselves; give it to any other AI that can run commands on this computer (omarchy-shell grab-notebook skill prints it too)."
           property string said: ""
           Line {
             objectName: "aiSkill"

@@ -16,7 +16,7 @@ let passed = 0;
 function check(name, fn) { fn(); passed++; }
 
 const now = new Date(2026, 9, 2, 9, 0);
-const made = plain(S.build(now, { folder: "~/Documents/Uber Notebook" }));
+const made = plain(S.build(now, { folder: "~/Documents/Grab Notebook" }));
 const byTitle = (t) => made.pages.find((m) => m.page.title === t);
 
 check("StarterContent.js is made from starter/", () => {
@@ -51,8 +51,8 @@ check("links, people, events and pages inside pages are all there", () => {
   for (const m of made.pages) {
     for (const b of W.flatten(m.page)) {
       const h = b.html || "";
-      for (const x of h.matchAll(/uber-notebook:\/\/page\/([0-9a-f-]{36})/g)) assert.ok(ids.has(x[1]), "a link in " + m.page.title);
-      for (const x of h.matchAll(/uber-notebook:\/\/contact\/([A-Za-z0-9_-]+)/g)) assert.ok(people.has(x[1]), "a person in " + m.page.title);
+      for (const x of h.matchAll(/grab-notebook:\/\/page\/([0-9a-f-]{36})/g)) assert.ok(ids.has(x[1]), "a link in " + m.page.title);
+      for (const x of h.matchAll(/grab-notebook:\/\/contact\/([A-Za-z0-9_-]+)/g)) assert.ok(people.has(x[1]), "a person in " + m.page.title);
       if (b.type === "page") assert.ok(ids.has(b.uid));
       if (b.type === "contact") assert.ok(people.has(b.data.contact), "a card in " + m.page.title);
       if (b.type === "event") assert.ok(events.has(b.calendar.id));

@@ -10,7 +10,7 @@ var DEFAULTS = {
   // Opens and closes the notebook, and jots a quick note from anywhere.
   shortcut: "SUPER + N",
   quickShortcut: "SUPER + ALT + N",
-  // Where the notebooks live: "" is ~/Documents/Uber Notebook (or ~/Uber Notebook when
+  // Where the notebooks live: "" is ~/Documents/Grab Notebook (or ~/Grab Notebook when
   // there is no Documents folder). The open profile's folder.
   folder: "",
   // Profiles: notes kept apart (personal, business, the demo...), each a
@@ -75,7 +75,7 @@ var DEFAULTS = {
   // keep each one's words for a moment on a command line, where every
   // account on the computer can read them.
   reminderWords: false,
-  // The Grab Notebook skill (skills/uber-notebook) linked into the folders
+  // The Grab Notebook skill (skills/grab-notebook) linked into the folders
   // agents read skills from (~/.claude/skills, ~/.codex/skills...) while
   // Grab Notebook runs, so Claude Code, Codex and other agents anywhere know
   // its commands: off till you turn it on. (The agent panel, and agents
@@ -104,7 +104,7 @@ var DEFAULTS = {
   audioInput: "",
   // A voice evened out and made loud enough (a quiet laptop microphone).
   audioBoost: true,
-  // Backups (Backups.js): the folder they go in ("" is ~/Documents/Uber Notebook
+  // Backups (Backups.js): the folder they go in ("" is ~/Documents/Grab Notebook
   // Backups); automatic ones of every profile ("off", "daily", "weekly"),
   // and how many of those are kept (the oldest go to the trash).
   backupFolder: "",

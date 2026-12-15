@@ -71,10 +71,10 @@ function folderProblem(list, folder, exceptId, home) {
 }
 
 // Where a new profile's notes go, unless said: the usual place for the
-// first, else beside it, named for it ("~/Documents/Uber Notebook Work").
+// first, else beside it, named for it ("~/Documents/Grab Notebook Work").
 function suggestFolder(list, name) {
   var n = String(name || "").trim().replace(/[\/\\:*?"<>|]+/g, " ").replace(/\s+/g, " ").slice(0, 40)
-  return !list || !list.length ? "~/Documents/Uber Notebook" : "~/Documents/Uber Notebook" + (n ? " " + n : "")
+  return !list || !list.length ? "~/Documents/Grab Notebook" : "~/Documents/Grab Notebook" + (n ? " " + n : "")
 }
 
 // A new profile: { id, name, folder, demo: false, saved: {}, fresh: true }.

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Settings.js" as Settings
 
@@ -17,8 +17,8 @@ Item {
   FakeStore { id: store }
   FakeService { id: service; store: files; user: ({ sounds: false }); profiles: profiles; asked: ({}) }
   FakeFiles { id: files; rootPath: profiles.current !== null ? Settings.resolveFolder(service.settings.folder, "/tmp", true) : "" }
-  UberNotebook.Profiles { id: profiles; service: service; files: files; dataFolder: "/tmp/uber-notebook-data" }
-  UberNotebook.Workspace {
+  GrabNotebook.Profiles { id: profiles; service: service; files: files; dataFolder: "/tmp/grab-notebook-data" }
+  GrabNotebook.Workspace {
     id: ws
     files: files
     starter: "templates"
@@ -88,7 +88,7 @@ Item {
       wait(900)
       verify(!app.setupPopup.opened, "not over the first run")
       verify(!strip().visible)
-      verify(profiles.add("Home", "~/Documents/Uber Notebook", true) === "")
+      verify(profiles.add("Home", "~/Documents/Grab Notebook", true) === "")
       tryVerify(function() { return !profiles.firstRun }, 1000)
       tryVerify(function() { return app.setupPopup.opened }, 2000, "the first profile made: the panel")
       app.setupPopup.close()

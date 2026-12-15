@@ -137,7 +137,7 @@ FocusScope {
 
   Connections {
     target: view.workspace
-    // Another notes folder (Settings, or `omarchy-shell uber-notebook set folder`).
+    // Another notes folder (Settings, or `omarchy-shell grab-notebook set folder`).
     function onFolderChanged() { view.leaveFolder() }
     function onRevisionChanged() {
       if (view.pendingActivate && view.workspace.ready && view.visible) {
@@ -800,7 +800,7 @@ FocusScope {
 
   function exportCalendar() {
     if (!workspace) return
-    workspace.exportCalendar(function(path) { if (path) view.toast("The calendar is in " + path.replace(/^.*\/Uber Notebook\//, "Grab Notebook/")) })
+    workspace.exportCalendar(function(path) { if (path) view.toast("The calendar is in " + path.replace(/^.*\/Grab Notebook\//, "Grab Notebook/")) })
   }
 
   // ---- people -------------------------------------------------------------------------------
@@ -849,7 +849,7 @@ FocusScope {
     })
   }
   function exportContacts() {
-    workspace.exportContacts(function(path) { view.toast(path ? "Everyone's in " + path.replace(/^.*\/Uber Notebook\//, "Grab Notebook/") : "They couldn't be exported") })
+    workspace.exportContacts(function(path) { view.toast(path ? "Everyone's in " + path.replace(/^.*\/Grab Notebook\//, "Grab Notebook/") : "They couldn't be exported") })
   }
 
   // People for the "@" menu: [{ id, name, sub, initials, tint }].
@@ -1717,7 +1717,7 @@ FocusScope {
     return agentFolder
   }
   function agentBase() {
-    return workspace && workspace.files && workspace.files.runtimeDir ? workspace.files.runtimeDir + "/uber-notebook-agent" : ""
+    return workspace && workspace.files && workspace.files.runtimeDir ? workspace.files.runtimeDir + "/grab-notebook-agent" : ""
   }
   function agentDir() {
     var base = agentBase()
@@ -1726,7 +1726,7 @@ FocusScope {
     return base + "/" + agentFolder
   }
 
-  // What an agent's work needs your yes for, asked in the panel: Uber
+  // What an agent's work needs your yes for, asked in the panel: Grab
   // Notebook contacting a site for it (Api.agentLink), or one of its own
   // tools beyond its rules (Claude Code's: agentAsked). [{ key, agent,
   // action, target, text, always, runs, nos, owner }]: `text` what it wants

@@ -25,7 +25,7 @@ ShellRoot {
   property string older: ""
   property string text: ""
   // Where each of claude, agents, codex, hermes links ("none" for no link).
-  readonly property string links: "for d in claude agents codex hermes; do /usr/bin/readlink -- \"$1/.$d/skills/uber-notebook\" || echo none; done"
+  readonly property string links: "for d in claude agents codex hermes; do /usr/bin/readlink -- \"$1/.$d/skills/grab-notebook\" || echo none; done"
   function read(done) { store.exec(["/usr/bin/bash", "-c", links, "x", h], function(ok, out) { done(String(out).trim().split("\n")) }) }
 
   // One step after another, each handed the next.
@@ -36,16 +36,16 @@ ShellRoot {
 
   Component.onCompleted: {
     store.exec(["/usr/bin/bash", "-c", "h=$(/usr/bin/mktemp -d) || exit 1; "
-      + "/usr/bin/mkdir -p \"$h/.claude/skills\" \"$h/.agents/skills\" \"$h/.codex/skills\" \"$h/.hermes/skills\" \"$h/plugins/marcho78.uber-notebook/skills/uber-notebook\" \"$h/older/marcho78.uber-notebook/skills/uber-notebook\"; "
-      + "/usr/bin/ln -s \"$h/older/marcho78.uber-notebook/skills/uber-notebook\" \"$h/.hermes/skills/uber-notebook\"; "
-      + "/usr/bin/ln -s \"$h/old/marcho78.uber-notebook/skills/uber-notebook\" \"$h/.agents/skills/uber-notebook\"; "
-      + "/usr/bin/ln -s \"$h/someone-else\" \"$h/.codex/skills/uber-notebook\"; printf '%s' \"$h\""], function(ok, out) {
+      + "/usr/bin/mkdir -p \"$h/.claude/skills\" \"$h/.agents/skills\" \"$h/.codex/skills\" \"$h/.hermes/skills\" \"$h/plugins/brooklynkray.grab-notebook/skills/grab-notebook\" \"$h/older/brooklynkray.grab-notebook/skills/grab-notebook\"; "
+      + "/usr/bin/ln -s \"$h/older/brooklynkray.grab-notebook/skills/grab-notebook\" \"$h/.hermes/skills/grab-notebook\"; "
+      + "/usr/bin/ln -s \"$h/old/brooklynkray.grab-notebook/skills/grab-notebook\" \"$h/.agents/skills/grab-notebook\"; "
+      + "/usr/bin/ln -s \"$h/someone-else\" \"$h/.codex/skills/grab-notebook\"; printf '%s' \"$h\""], function(ok, out) {
       root.h = String(out).trim()
       if (!ok || !root.h) { console.log("FAIL setup"); Qt.quit(); return }
       store.home = root.h
       store.skillLock = root.h + "/skills.lock"
-      root.target = root.h + "/plugins/marcho78.uber-notebook/skills/uber-notebook"
-      root.older = root.h + "/older/marcho78.uber-notebook/skills/uber-notebook"
+      root.target = root.h + "/plugins/brooklynkray.grab-notebook/skills/grab-notebook"
+      root.older = root.h + "/older/brooklynkray.grab-notebook/skills/grab-notebook"
       root.text = store.readNow(store.filesHelper, 512 * 1024) || ""
       root.run(root.steps())
     })
@@ -61,7 +61,7 @@ ShellRoot {
     // A run stopping: the helper's cleanup, as that run.
     function stopAs(run) {
       store.skillDirs().forEach(function(dir) {
-        store.exec(["/usr/bin/python3", "-I", "-S", "-c", root.text, "unlink-link", dir + "/uber-notebook", target, store.skillLock, run], null)
+        store.exec(["/usr/bin/python3", "-I", "-S", "-c", root.text, "unlink-link", dir + "/grab-notebook", target, store.skillLock, run], null)
       })
     }
     return [
@@ -126,7 +126,7 @@ ShellRoot {
       // at the end): taken out after it's made, not before.
       function(next) {
         store.exec(["/usr/bin/bash", "-c", "(/usr/bin/flock \"$1\" /usr/bin/bash -c '/usr/bin/sleep 1; /usr/bin/ln -sT -- \"$1\" \"$2\"' x \"$2\" \"$3\") >/dev/null 2>&1 & /usr/bin/sleep 0.2",
-          "x", store.skillLock, target, h + "/.claude/skills/uber-notebook"], function() {
+          "x", store.skillLock, target, h + "/.claude/skills/grab-notebook"], function() {
           store.unlinkSkill(target, ["/usr/bin/python3", "-I", "-S", "-c", root.text])
           after(2500, function() { read(function(m) {
             say("a link made as it stops: taken out after", m[0] === "none", m.join(" | "))

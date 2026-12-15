@@ -1,8 +1,8 @@
--- Runs hypr/uber-notebook.lua against a fake Hyprland API.
+-- Runs hypr/grab-notebook.lua against a fake Hyprland API.
 -- Usage (from the plugin directory): lua tests/hypr.test.lua
 package.path = "./tests/?.lua;" .. package.path
 local fake = require("fake_hl")
-local register = dofile("hypr/uber-notebook.lua")
+local register = dofile("hypr/grab-notebook.lua")
 
 local passed = 0
 local function check(condition, message)
@@ -49,7 +49,7 @@ check(#fake.enabled_rules() == 4, "all still on")
 fake.events = {}
 for _, bind in ipairs(fake.active_binds()) do hl.dispatch(bind.dispatcher) end
 table.sort(fake.events)
-check(fake.events[1] == "marcho78.uber-notebook|quick" and fake.events[2] == "marcho78.uber-notebook|toggle", "each shortcut sends its event")
+check(fake.events[1] == "brooklynkray.grab-notebook|quick" and fake.events[2] == "brooklynkray.grab-notebook|toggle", "each shortcut sends its event")
 
 -- A new size makes a new set of rules and switches the old set off.
 check(register({ binds = options.binds, window = { floating = true, width = 1000, height = 700 } }) == "ok", "resizes")

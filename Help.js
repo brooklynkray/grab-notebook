@@ -977,12 +977,12 @@ var SECTIONS = [
      [
       "#",
       "Opens the tag menu. With nothing typed it shows your 8 most-used tags, otherwise the matching ones, plus 'New tag #name'. A tag in the line opens, on a click, every block that has it.",
-      "Pages only, not in code blocks. It opens at the start of a block or after a space or ( [ { \" ' “ ‘, so 'C#' doesn't open it. '# ' at the start of a line makes a heading instead. With no tags yet it says 'Type a tag: #idea, #project/uber-notebook'."
+      "Pages only, not in code blocks. It opens at the start of a block or after a space or ( [ { \" ' “ ‘, so 'C#' doesn't open it. '# ' at the start of a line makes a heading instead. With no tags yet it says 'Type a tag: #idea, #project/grab-notebook'."
      ],
      [
       "#name then a space or . , ; : ! ? ) ] } or a quote",
       "Makes it a tag without picking from the menu. The character you typed after the name stays. #Idea and #idea are the same tag.",
-      "A tag name uses letters, digits, _ - and /, as in #project/uber-notebook. It can't be only digits (#1 isn't a tag) and can't start with / or -. Typed, a name of up to 39 characters becomes a tag this way (up to 40 picking 'New tag' in the menu); past 40 the menu closes and the text stays plain. In pasted or imported text a tag can be up to 60 characters. Esc closes the menu and leaves plain text."
+      "A tag name uses letters, digits, _ - and /, as in #project/grab-notebook. It can't be only digits (#1 isn't a tag) and can't start with / or -. Typed, a name of up to 39 characters becomes a tag this way (up to 40 picking 'New tag' in the menu); past 40 the menu closes and the text stays plain. In pasted or imported text a tag can be up to 60 characters. Esc closes the menu and leaves plain text."
      ],
      [
       ": then 2 or more letters of an emoji name (e.g. :roc)",
@@ -2573,7 +2573,7 @@ var SECTIONS = [
       "'Always' permissions are listed in Settings → AI → What agents may do without asking, where they can be removed."
      ],
      [
-      "omarchy-shell uber-notebook-agent <command> ...",
+      "omarchy-shell grab-notebook-agent <command> ...",
       "The same commands under a second name, used only by the agent working in Grab Notebook's panel (Claude Code, Grok or Codex). It can read and change your notes but not Grab Notebook's settings, profiles or backups. When no agent is working in the panel, the commands that are checked refuse.",
       "toggle, show, hide, search, shelf, pages, calendar, open, settings and status skip the scope check, so they work under this name at any time. While the agent is being stopped, it can't change anything."
      ],
@@ -2599,8 +2599,8 @@ var SECTIONS = [
      ],
      [
       "Settings → AI → Enable Grab Notebook skill",
-      "On, while Grab Notebook runs, its skill is linked as uber-notebook into ~/.agents/skills, ~/.claude/skills, ~/.codex/skills, ~/.hermes/skills and ~/.pi/agent/skills, so Claude Code, Codex and other agents know the commands, wherever you use them. Off (the default), its own links are removed. They're removed when it stops, too.",
-      "A link is only made where the folder exists and nothing called uber-notebook is already there. Only its own links are removed. The panel agent, and agents started from Grab Notebook, are given the skill either way."
+      "On, while Grab Notebook runs, its skill is linked as grab-notebook into ~/.agents/skills, ~/.claude/skills, ~/.codex/skills, ~/.hermes/skills and ~/.pi/agent/skills, so Claude Code, Codex and other agents know the commands, wherever you use them. Off (the default), its own links are removed. They're removed when it stops, too.",
+      "A link is only made where the folder exists and nothing called grab-notebook is already there. Only its own links are removed. The panel agent, and agents started from Grab Notebook, are given the skill either way."
      ]
     ]
    }
@@ -2886,7 +2886,7 @@ var SECTIONS = [
      ],
      [
       "Settings → Backups → Folder: Change… / Default / open",
-      "Sets where backups go (default ~/Documents/Uber Notebook Backups)",
+      "Sets where backups go (default ~/Documents/Grab Notebook Backups)",
       ""
      ],
      [
@@ -3019,7 +3019,7 @@ var SECTIONS = [
      ],
      [
       "Settings → AI → Use with any AI",
-      "The uber-notebook skill: Copy, Save a copy..., or Show (opens its folder).",
+      "The grab-notebook skill: Copy, Save a copy..., or Show (opens its folder).",
       ""
      ],
      [
@@ -3049,11 +3049,11 @@ var SECTIONS = [
      ],
      [
       "Settings → About → Contact",
-      "Follow me on GitHub (brooklynkray), Based on Uber Notebook, Project page",
+      "Follow me on GitHub (brooklynkray), Based on Grab Notebook, Project page",
       ""
      ],
      [
-      "Ctrl+, or the cog on the shelf / in the sidebar, or omarchy-shell uber-notebook settings",
+      "Ctrl+, or the cog on the shelf / in the sidebar, or omarchy-shell grab-notebook settings",
       "Opens Settings. Sections: General, Appearance, Writing, AI, Audio, Profiles, Backups, Notifications, About. Changes apply right away.",
       ""
      ],
@@ -3135,7 +3135,7 @@ var SECTIONS = [
      [
       "Settings → Writing → Markdown copy → Keep a Markdown copy (or: set mirror true|false)",
       "mirror (default false): keeps a Markdown file of every page (Pages and notebooks) up to date in a folder, for Obsidian, git or any editor.",
-      "Each profile has its own setting. `omarchy-shell uber-notebook mirror` brings the copy up to date now."
+      "Each profile has its own setting. `omarchy-shell grab-notebook mirror` brings the copy up to date now."
      ],
      [
       "Settings → Writing → Markdown copy → Copy to (or: set mirrorFolder ~/Vault)",
@@ -3169,7 +3169,7 @@ var SECTIONS = [
      ],
      [
       "Settings → AI → Use with any AI → Copy / Save a copy… / Show",
-      "Copies the skill (SKILL.md) to the clipboard, saves a copy where you choose, or shows its folder. `omarchy-shell uber-notebook skill` prints it.",
+      "Copies the skill (SKILL.md) to the clipboard, saves a copy where you choose, or shows its folder. `omarchy-shell grab-notebook skill` prints it.",
       ""
      ],
      [
@@ -3204,7 +3204,7 @@ var SECTIONS = [
      ],
      [
       "set folder <path> / set profile <name or id> / profiles (internal)",
-      "folder (default \"\" = ~/Documents/Uber Notebook) is the open profile's notes folder. profile is the open profile's id. profiles is the list of profiles.",
+      "folder (default \"\" = ~/Documents/Grab Notebook) is the open profile's notes folder. profile is the open profile's id. profiles is the list of profiles.",
       "These internal keys are hidden from preferences. Use Settings → Profiles or the profile commands instead. `set profiles` is refused."
      ],
      [
@@ -3224,7 +3224,7 @@ var SECTIONS = [
      ],
      [
       "Settings → Backups → Automatic backups → Folder → Change… / Default (or: set backupFolder ~/Backups)",
-      "backupFolder (default \"\" = ~/Documents/Uber Notebook Backups): where backups go. The folder icon opens it.",
+      "backupFolder (default \"\" = ~/Documents/Grab Notebook Backups): where backups go. The folder icon opens it.",
       ""
      ],
      [
@@ -3253,8 +3253,8 @@ var SECTIONS = [
       ""
      ],
      [
-      "Settings → About → Contact → brooklynkray / Based on Uber Notebook / Project page → Open",
-      "Opens your GitHub profile, the original Uber Notebook, or the project's homepage, in your browser.",
+      "Settings → About → Contact → brooklynkray / Based on Grab Notebook / Project page → Open",
+      "Opens your GitHub profile, the original Grab Notebook, or the project's homepage, in your browser.",
       "Project page shows only when the manifest has a homepage."
      ],
      [
@@ -3320,488 +3320,488 @@ var SECTIONS = [
   "id": "terminal",
   "label": "From a terminal",
   "icon": "terminal",
-  "note": "Commands for you, scripts and agents: omarchy-shell uber-notebook …",
+  "note": "Commands for you, scripts and agents: omarchy-shell grab-notebook …",
   "groups": [
    {
     "title": "From a terminal",
     "rows": [
      [
-      "omarchy-shell uber-notebook <command> [arguments]",
+      "omarchy-shell grab-notebook <command> [arguments]",
       "Runs one of Grab Notebook's commands in the running app, over the Omarchy shell's IPC. Arguments go by position; use \"\" to leave one empty. Most commands answer in JSON ({ ok: false, error } when they can't). read, version, readNotebook, releaseNotes and skill answer in Markdown.",
       "Content goes in as a Markdown file, by its full path (/... or ~/...): a relative path (note.md, ./new.md) is refused. It must be a plain file, not a link, of at most 2 MB (importContacts up to 32 MB, importCalendar up to 16 MB). The first time a file is named, the answer can be \"run the same command again in a moment\". toggle, show, hide, search, shelf, pages, calendar, open, settings and reset answer nothing; set answers in plain text when it refuses. Until a profile exists, most commands answer \"Grab Notebook has no profile yet: make one with addProfile\"."
      ],
      [
-      "omarchy-shell uber-notebook help",
+      "omarchy-shell grab-notebook help",
       "Lists every scripting command with its usage and what it does, plus the fenced-block, columns and Markdown formats, as JSON.",
       "These commands aren't in the list: toggle, show, hide, quick, search, shelf, pages, calendar, importNotes, settings, set, reset, mirror, status and help itself. unarchive appears inside archive's entry, and restartDemo inside demo's."
      ],
      [
-      "omarchy-shell uber-notebook toggle",
+      "omarchy-shell grab-notebook toggle",
       "Opens or closes the Grab Notebook window.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook show",
+      "omarchy-shell grab-notebook show",
       "Opens the window where you left off. Does nothing if it's already open.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook hide",
+      "omarchy-shell grab-notebook hide",
       "Closes the window.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook quick",
+      "omarchy-shell grab-notebook quick",
       "Opens the quick-note card when no text is given.",
       "With no profile yet, it opens the main window instead. The panel agent can't use it (\"quick notes are yours\")."
      ],
      [
-      "omarchy-shell uber-notebook quick \"Buy milk\"",
+      "omarchy-shell grab-notebook quick \"Buy milk\"",
       "Saves a quick note right away. By default it becomes a page in the Pages Inbox (the first line is the title, the rest is Markdown). With quickTo set to notebook, it goes to the Quick notes notebook instead. Answers { ok, note }, with waiting: true if the profile's notes are still opening.",
       "If the Pages page can't be made, the note goes to Quick notes instead. Text is capped at 20000 characters. With no profile yet, the note isn't saved and the window opens. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook search \"tram 28\"",
+      "omarchy-shell grab-notebook search \"tram 28\"",
       "Opens the window on the Notebooks shelf with the text in its search box.",
       "This searches the notebooks shelf, not Pages. Text is capped at 200 characters. Empty text just opens the window where you left off."
      ],
      [
-      "omarchy-shell uber-notebook shelf",
+      "omarchy-shell grab-notebook shelf",
       "Opens the window on the Notebooks shelf, closing any open notebook.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook pages",
+      "omarchy-shell grab-notebook pages",
       "Opens the window straight into Pages.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook calendar \"\" (or calendar 2026-10-12)",
+      "omarchy-shell grab-notebook calendar \"\" (or calendar 2026-10-12)",
       "Opens the calendar in Pages, on today or on the date given (YYYY-MM-DD).",
       "Anything other than a YYYY-MM-DD date opens on today."
      ],
      [
-      "omarchy-shell uber-notebook importNotes ~/notes",
+      "omarchy-shell grab-notebook importNotes ~/notes",
       "Imports files or a folder (for example a Notion or Obsidian export) into Pages. The OSD says how it went.",
       "~/ is expanded. It's refused while the profile's notes are still opening, if the profile's notes folder can't be used, or if another profile opens during the import. The panel agent can't use it (\"importing is yours\")."
      ],
      [
-      "omarchy-shell uber-notebook open <page id>",
+      "omarchy-shell grab-notebook open <page id>",
       "Opens that page in Pages.",
       "Does nothing unless the id is 36 characters of hex digits and dashes (a page id)."
      ],
      [
-      "omarchy-shell uber-notebook settings",
+      "omarchy-shell grab-notebook settings",
       "Opens the window with Settings open.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook set <key> <value>",
+      "omarchy-shell grab-notebook set <key> <value>",
       "Changes one setting and answers with its new value as JSON. The value is read as that setting takes it: true or false for an on/off one, a number for a number, words for the rest (set clock 24, set paper grid). folder and profile go through Profiles, as Settings does them; profiles can't be set whole.",
-      "Not for the panel's agent. A value the setting doesn't take isn't refused: the setting goes back to its default, and the answer shows it (set sounds no turns sounds on: use true or false). omarchy-shell uber-notebook reset puts every setting back, but your profiles and what's each one's own."
+      "Not for the panel's agent. A value the setting doesn't take isn't refused: the setting goes back to its default, and the answer shows it (set sounds no turns sounds on: use true or false). omarchy-shell grab-notebook reset puts every setting back, but your profiles and what's each one's own."
      ],
      [
-      "omarchy-shell uber-notebook reset",
+      "omarchy-shell grab-notebook reset",
       "Puts settings back to their defaults. It keeps the profiles, the open profile, its folder, and each profile's own inbox, lastPage, lastNotebook, mirror and mirrorFolder.",
       "Reset also clears agentPermissions (everything you allowed agents with Always) and puts both shortcuts back to their defaults. When the panel agent calls it, nothing happens and nothing is said."
      ],
      [
-      "omarchy-shell uber-notebook mirror",
+      "omarchy-shell grab-notebook mirror",
       "Starts bringing the Markdown copy up to date now and answers { ok, folder, status, files }.",
       "Answers an error if the Markdown copy is off (`set mirror true` turns it on). The status can still say Copying… because the copy runs in the background. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook status",
+      "omarchy-shell grab-notebook status",
       "Reports the app's state as JSON: whether the window is open, Hyprland registration, shortcuts already taken by other bindings, notes folder, open profile's name, version, whether an update is available, notebook and page counts, ready, and connected.",
-      "Not listed by help. It skips the panel agent's scope check, so it also works under uber-notebook-agent."
+      "Not listed by help. It skips the panel agent's scope check, so it also works under grab-notebook-agent."
      ],
      [
-      "omarchy-shell uber-notebook list",
+      "omarchy-shell grab-notebook list",
       "Lists every page: id, title, icon and path (the pages it sits inside).",
       ""
      ],
      [
-      "omarchy-shell uber-notebook find <words>",
+      "omarchy-shell grab-notebook find <words>",
       "Finds pages with all of the words in their title or text, best match first, with a snippet. Pages in the trash and templates are skipped. At most 50 results.",
       "Empty words are refused (\"find needs words to look for\")."
      ],
      [
-      "omarchy-shell uber-notebook read <id>",
-      "Returns the page as Markdown. Links to other pages come out as uber-notebook://page/<id>, and boards, contacts, events and similar blocks come out as fenced blocks.",
+      "omarchy-shell grab-notebook read <id>",
+      "Returns the page as Markdown. Links to other pages come out as grab-notebook://page/<id>, and boards, contacts, events and similar blocks come out as fenced blocks.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook add <title> <file.md>",
+      "omarchy-shell grab-notebook add <title> <file.md>",
       "Creates a new page in the Inbox from a Markdown file. An empty title takes the file's first # heading. The Inbox page is created the first time it's needed, and again if it's gone or in the trash.",
       "The panel agent can use it, but only with a file from its own folder or one you approve."
      ],
      [
-      "omarchy-shell uber-notebook addTo <page id> <title> <file.md>",
+      "omarchy-shell grab-notebook addTo <page id> <title> <file.md>",
       "Creates a new page inside that page. Use \"\" or top for the top of Pages.",
       "The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook append <id> <file.md>",
+      "omarchy-shell grab-notebook append <id> <file.md>",
       "Adds the Markdown to the end of a page. The page as it was is saved in its history first.",
       "Refused for a locked page. The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook blocks <id>",
+      "omarchy-shell grab-notebook blocks <id>",
       "Lists the page's blocks in order: id, type, depth and text (as Markdown).",
       ""
      ],
      [
-      "omarchy-shell uber-notebook replace <page id> <block id> <file.md>",
+      "omarchy-shell grab-notebook replace <page id> <block id> <file.md>",
       "Replaces that block, and the blocks inside it, with the Markdown.",
       "Refused for a locked page, for a block that holds columns, and for a block with a page inside it. The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook insertAfter <page id> <block id> <file.md>",
+      "omarchy-shell grab-notebook insertAfter <page id> <block id> <file.md>",
       "Inserts the Markdown after that block (and the blocks inside it), at the same depth.",
       "The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook trash <id>",
+      "omarchy-shell grab-notebook trash <id>",
       "Moves the page, and the pages inside it, to the trash, where it can be restored.",
       "For the panel agent, you're asked in the panel first unless you chose Always."
      ],
      [
-      "omarchy-shell uber-notebook tags",
+      "omarchy-shell grab-notebook tags",
       "Lists every tag with how many pages and blocks have it, and its color.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook library <kind> <words>",
+      "omarchy-shell grab-notebook library <kind> <words>",
       "Lists what has been put on pages (the Library), newest first. kind is link, file, video, picture, audio, meeting, sketch, person or email, or \"\" (or all) for everything. words narrows the list by title, link or page.",
       "Plurals such as files, pictures and people work, but \"sketches\" doesn't: only a trailing s is dropped, which leaves \"sketche\". At most 500 results."
      ],
      [
-      "omarchy-shell uber-notebook contacts <words>",
+      "omarchy-shell grab-notebook contacts <words>",
       "Lists your People: id, name, company, title, phones, emails and birthday. Use \"\" for everyone.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook contact <id or name>",
+      "omarchy-shell grab-notebook contact <id or name>",
       "Shows one person with everything kept about them (address, website, notes), plus the pages they're named on. It finds the person by id, or else by the best match for a name, email or number.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook addContact <name> <phone> <email>",
+      "omarchy-shell grab-notebook addContact <name> <phone> <email>",
       "Adds someone to People (use \"\" for what you don't know). If someone with that email or number is already there, their details are filled in instead.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook importContacts <file>",
+      "omarchy-shell grab-notebook importContacts <file>",
       "Imports a .vcf (vCard) or .csv file into People. People already there are filled in, not added twice. Answers { read, added, filledIn }.",
       "A .csv needs a header row. The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook tagged <tag>",
+      "omarchy-shell grab-notebook tagged <tag>",
       "Lists every block with the tag: page id, page title, block id, type, text, and whether it's checked.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook tagColor <tag> <color>",
+      "omarchy-shell grab-notebook tagColor <tag> <color>",
       "Sets a tag's color: gray, brown, orange, yellow, green, blue, purple, pink, red, a hex like #ff8800, or \"\" for none.",
       "A tag with no color takes the color of the tag it's inside (#work/acme takes #work's)."
      ],
      [
-      "omarchy-shell uber-notebook projects",
+      "omarchy-shell grab-notebook projects",
       "Lists every project not in the archive: id, title, status, due date, progress, whether it's overdue, and its path.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook project <id> <status> <due>",
+      "omarchy-shell grab-notebook project <id> <status> <due>",
       "Makes the page a project or changes one. status is planning, active, paused or done (\"\" keeps it; none turns it back into a page). due is a date like 2026-10-12, \"\" for none, or - to keep it.",
       "Refused for a locked page."
      ],
      [
-      "omarchy-shell uber-notebook archive <id>",
+      "omarchy-shell grab-notebook archive <id>",
       "Puts the page, and the pages inside it, in the archive (unarchive brings it back).",
       ""
      ],
      [
-      "omarchy-shell uber-notebook unarchive <id>",
+      "omarchy-shell grab-notebook unarchive <id>",
       "Brings an archived page (and the pages in it) back from the archive.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook events <from> <to>",
+      "omarchy-shell grab-notebook events <from> <to>",
       "Lists calendar events from one date to another (2026-10-05). \"\" \"\" means today and the following week. It also lists the dates in your notes (reminders and projects' due dates).",
       "At most about 400 days at a time."
      ],
      [
-      "omarchy-shell uber-notebook addEvent <what and when> <repeat>",
+      "omarchy-shell grab-notebook addEvent <what and when> <repeat>",
       "Puts an event on the calendar, for example \"Dentist oct 12 3pm\" or \"Standup mon 9:30-9:45\". repeat is daily, weekdays, weekly, monthly, yearly or \"\".",
       "A timed event gets a 10-minute alert; an all-day event gets none."
      ],
      [
-      "omarchy-shell uber-notebook editEvent <id> <field> <value>",
+      "omarchy-shell grab-notebook editEvent <id> <field> <value>",
       "Changes an event. Fields: title, when (\"fri 3pm\"), start, end, allDay, place, notes, repeat, alert (0, 5, 10, 15, 30, 60, 120 or 1440 minutes before, or none) and color.",
       "For the panel agent, emptying the place or notes asks you first."
      ],
      [
-      "omarchy-shell uber-notebook removeEvent <id>",
+      "omarchy-shell grab-notebook removeEvent <id>",
       "Removes an event from the calendar, including every repeat.",
       "For the panel agent, you're asked first."
      ],
      [
-      "omarchy-shell uber-notebook importCalendar <file.ics>",
+      "omarchy-shell grab-notebook importCalendar <file.ics>",
       "Adds an .ics file's events to the calendar. Events already there are skipped. Answers { added, skipped }.",
       "The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook templates",
+      "omarchy-shell grab-notebook templates",
       "Lists your templates: id, title, icon, description and page count.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook addTemplate <title> <file.md> <description>",
+      "omarchy-shell grab-notebook addTemplate <title> <file.md> <description>",
       "Creates a template from Markdown. {{date}}, {{weekday}}, {{time}}, {{month}}, {{year}} and {{week}} are filled in when it's used. An empty title takes the file's first # heading.",
       "The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook describeTemplate <template> <text>",
+      "omarchy-shell grab-notebook describeTemplate <template> <text>",
       "Sets a one-line description of what a template is for, shown on its card in Templates.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook fromTemplate <template> <title> <parent>",
+      "omarchy-shell grab-notebook fromTemplate <template> <title> <parent>",
       "Creates a new page from a template (by name or id). A title of \"\" uses the template's title. A parent of \"\" puts the page in the Inbox and top puts it at the top of Pages; you can also give a page id.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook makeTemplate <id>",
+      "omarchy-shell grab-notebook makeTemplate <id>",
       "Saves a copy of the page, and the pages inside it, as one of your templates.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook preferences",
+      "omarchy-shell grab-notebook preferences",
       "Lists every user setting with its key, value, kind, choices and range. Change one with set <key> <value>.",
       "Leaves out the internal keys profiles, profile, folder, lastNotebook, lastPage, inbox, recentColors and space. set takes all of them but profiles, which is refused (use the profile commands)."
      ],
      [
-      "omarchy-shell uber-notebook rename <id> <title>",
+      "omarchy-shell grab-notebook rename <id> <title>",
       "Changes the page's title.",
       "Refused for a locked page."
      ],
      [
-      "omarchy-shell uber-notebook move <id> <parent> <position>",
+      "omarchy-shell grab-notebook move <id> <parent> <position>",
       "Moves the page inside another page (top or \"\" for the top of Pages), at a position among the pages there. 0 is first and \"\" is the end.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook icon <id> <emoji>",
+      "omarchy-shell grab-notebook icon <id> <emoji>",
       "Sets the page's icon to one emoji, or \"\" for none.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook cover <id> <cover>",
+      "omarchy-shell grab-notebook cover <id> <cover>",
       "Sets the page's cover to gradient:0 through gradient:11, or \"\" for none.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook lock <id> <true|false>",
+      "omarchy-shell grab-notebook lock <id> <true|false>",
       "Locks the page (it can be read but not changed) or unlocks it.",
       "lock is on the panel agent's list of allowed changes, so the panel agent can also unlock a page. false, no, off and 0 count as false; anything else counts as true."
      ],
      [
-      "omarchy-shell uber-notebook favorite <id> <true|false>",
+      "omarchy-shell grab-notebook favorite <id> <true|false>",
       "Adds the page to Favorites or takes it out.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook trashed",
+      "omarchy-shell grab-notebook trashed",
       "Lists what's in the trash: id, title, the page it was in, and when it was trashed.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook restore <id>",
+      "omarchy-shell grab-notebook restore <id>",
       "Takes a page out of the trash and puts it back where it was.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook duplicate <id>",
+      "omarchy-shell grab-notebook duplicate <id>",
       "Copies the page, and the pages inside it, right after the original.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook history <id>",
+      "omarchy-shell grab-notebook history <id>",
       "Lists the page's saved versions, newest first: name and when it was saved.",
       "The first time, it can answer \"reading its history: ask again in a moment\"."
      ],
      [
-      "omarchy-shell uber-notebook version <id> <name>",
+      "omarchy-shell grab-notebook version <id> <name>",
       "Returns one saved version of the page as Markdown.",
       "This isn't the app's version; for that, use appVersion."
      ],
      [
-      "omarchy-shell uber-notebook restoreVersion <id> <name>",
+      "omarchy-shell grab-notebook restoreVersion <id> <name>",
       "Restores the page to that version. The current page is saved in its history first.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook check <page id> <block id> <true|false>",
+      "omarchy-shell grab-notebook check <page id> <block id> <true|false>",
       "Checks or unchecks a to-do.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook color <page id> <block id> <color>",
+      "omarchy-shell grab-notebook color <page id> <block id> <color>",
       "Sets a block's color: gray, brown, orange, yellow, green, blue, purple, pink, red, or a hex such as #ff8800. Add _background for the background, or use \"\" for none.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook removeBlock <page id> <block id>",
+      "omarchy-shell grab-notebook removeBlock <page id> <block id>",
       "Removes the block, and the blocks inside it, from the page. The page as it was is saved in its history.",
       "Refused for a block that holds columns, and for a block with a page inside it."
      ],
      [
-      "omarchy-shell uber-notebook board <page id> <block id> <action> <a> <b>",
+      "omarchy-shell grab-notebook board <page id> <block id> <action> <a> <b>",
       "Changes a board. Actions: add <text> <column>, move <card> <column>, edit <card> <text>, remove <card>, addColumn <name>, renameColumn <column> <name>, removeColumn <column>, height <px>, columnWidth <column> <px>, cardColor <card> <color>, columnColor <column> <color>. A card or column can be given by its id or its text.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook picture <page id> <block id> <width> <align>",
+      "omarchy-shell grab-notebook picture <page id> <block id> <width> <align>",
       "Sets a picture's width (15 to 100 percent of the page) and alignment (left, center or right). \"\" keeps either one.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook addGallery <page id> <pictures> <columns>",
+      "omarchy-shell grab-notebook addGallery <page id> <pictures> <columns>",
       "Adds a gallery at the end of the page. pictures is a list of full paths (one per line or separated by |) or a folder. columns is 2, 3 or 4; anything else gives 3.",
       "At most 200 pictures. The panel agent can use pictures from its own folder, its own generated pictures, or ones you approve. It can't use a folder from outside its own."
      ],
      [
-      "omarchy-shell uber-notebook gallery <page id> <block id> <action> <a> <b>",
+      "omarchy-shell grab-notebook gallery <page id> <block id> <action> <a> <b>",
       "Changes a gallery. Actions: add <pictures or folder>, remove <n>, move <n> <to>, caption <n> <text>, columns <2|3|4>, height <px>. A picture can be given by its place (1 is first) or its src.",
       "For the panel agent, the pictures for add follow the same file rules as addGallery."
      ],
      [
-      "omarchy-shell uber-notebook setLink <page id> <block id> <link>",
+      "omarchy-shell grab-notebook setLink <page id> <block id> <link>",
       "Changes a bookmark's link (and reads its page again), or points a page link at another page by id or title.",
       "For the panel agent, the bookmark keeps only the link; its page is read only from a site you allowed, or after you're asked."
      ],
      [
-      "omarchy-shell uber-notebook attach <page id> <file>",
+      "omarchy-shell grab-notebook attach <page id> <file>",
       "Copies a file into Pages and puts it at the end of the page: a picture, a video, an .eml email, a PDF or any other file.",
       "Refused for a locked page. The panel agent can use a file from its own folder (or its own generated pictures), or one you approve."
      ],
      [
-      "omarchy-shell uber-notebook bookmark <page id> <url>",
+      "omarchy-shell grab-notebook bookmark <page id> <url>",
       "Adds a link at the end of the page as a card with its title, a line of text and its picture.",
       "A bare address like example.com/guide gets https:// added. For the panel agent, the site is contacted only if you allowed it, or after you're asked."
      ],
      [
-      "omarchy-shell uber-notebook editContact <id or name> <field> <value>",
+      "omarchy-shell grab-notebook editContact <id or name> <field> <value>",
       "Changes someone in People. Fields: name, company, title, birthday, address, website, notes. phone and email add one (\"mobile: +1 555 123 4567\"); removePhone and removeEmail take one off.",
       "For the panel agent, emptying a field or removing a phone or email asks you first."
      ],
      [
-      "omarchy-shell uber-notebook removeContact <id>",
+      "omarchy-shell grab-notebook removeContact <id>",
       "Removes someone from People. It needs their id.",
       "Undo in People can bring them back while Grab Notebook is running. For the panel agent, you're asked first."
      ],
      [
-      "omarchy-shell uber-notebook renameTag <tag> <new name>",
+      "omarchy-shell grab-notebook renameTag <tag> <new name>",
       "Renames a tag on every page that has it. Each page keeps its previous version.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook removeTag <tag>",
+      "omarchy-shell grab-notebook removeTag <tag>",
       "Takes a tag off every page and removes the #tag from the text.",
       "For the panel agent, you're asked first."
      ],
      [
-      "omarchy-shell uber-notebook notebooks",
+      "omarchy-shell grab-notebook notebooks",
       "Lists the notebooks on the shelf: id, title, page count and when each was last modified.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook notebook <id>",
+      "omarchy-shell grab-notebook notebook <id>",
       "Lists a notebook's pages in order: id, n, title, day and its first words.",
       "The first time, it can answer \"reading the notebook first: run the same command again in a moment\"."
      ],
      [
-      "omarchy-shell uber-notebook readNotebook <id> <page id>",
+      "omarchy-shell grab-notebook readNotebook <id> <page id>",
       "Returns a notebook page as Markdown.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook addToNotebook <id> <file.md>",
+      "omarchy-shell grab-notebook addToNotebook <id> <file.md>",
       "Adds a new page at the end of a notebook from a Markdown file.",
       "The panel agent can use it with a file from its own folder, or with your approval."
      ],
      [
-      "omarchy-shell uber-notebook profiles",
+      "omarchy-shell grab-notebook profiles",
       "Lists your profiles: id, name, folder, whether it's open, and whether it's the demo. Every other command works on the open profile.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook profile <name or id>",
+      "omarchy-shell grab-notebook profile <name or id>",
       "Opens another profile. Anything open is saved first.",
       "Refused while an audio note is recording or saving. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook addProfile <name> <folder> <open>",
-      "A new profile, its notes in folder, opened unless open is false, no, off or 0 (an empty \"\" opens it too). A folder of \"\" is ~/Documents/Uber Notebook <name>. It starts empty, with the templates.",
-      "The name must be new (up to 60 characters). The folder must be a full or ~/ path and can't be the same as, inside, or around another profile's folder. If this is the first profile, \"\" means ~/Documents/Uber Notebook. Opening is refused while an audio note records. Only 30 profiles are kept, and add doesn't check the count: a 31st is reported as ok but dropped. The panel agent can't use it."
+      "omarchy-shell grab-notebook addProfile <name> <folder> <open>",
+      "A new profile, its notes in folder, opened unless open is false, no, off or 0 (an empty \"\" opens it too). A folder of \"\" is ~/Documents/Grab Notebook <name>. It starts empty, with the templates.",
+      "The name must be new (up to 60 characters). The folder must be a full or ~/ path and can't be the same as, inside, or around another profile's folder. If this is the first profile, \"\" means ~/Documents/Grab Notebook. Opening is refused while an audio note records. Only 30 profiles are kept, and add doesn't check the count: a 31st is reported as ok but dropped. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook renameProfile <name or id> <new name>",
+      "omarchy-shell grab-notebook renameProfile <name or id> <new name>",
       "Renames a profile.",
       "The name must be new. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook profileFolder <name or id> <folder>",
+      "omarchy-shell grab-notebook profileFolder <name or id> <folder>",
       "Points a profile at another folder for its notes. Nothing is moved.",
       "Refused for the demo, for a folder another profile uses, and, for the open profile, while an audio note records. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook removeProfile <name or id>",
+      "omarchy-shell grab-notebook removeProfile <name or id>",
       "Takes a profile off the list. Its notes stay in their folder. The open profile can't be removed.",
       "The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook demo",
+      "omarchy-shell grab-notebook demo",
       "Opens the demo profile (example pages, people, events and templates), made the first time.",
       "Refused while an audio note records. Not for the panel's agent."
      ],
      [
-      "omarchy-shell uber-notebook restartDemo",
+      "omarchy-shell grab-notebook restartDemo",
       "Starts the demo over in a new folder; the demo as it was goes to the trash.",
       "Refused while an audio note records. Not for the panel's agent."
      ],
      [
-      "omarchy-shell uber-notebook backup <profile>",
+      "omarchy-shell grab-notebook backup <profile>",
       "Writes a backup (.tar.gz) to the backup folder. \"\" backs up the open profile, all puts every profile except the demo into one file, or you can give a profile's name or id.",
       "Refused while another backup or restore is running, and when no profile exists. It's written in the background, so backups shows the result. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook backups",
+      "omarchy-shell grab-notebook backups",
       "Lists the backups in the backup folder, newest first (name, file, made, size, automatic), with the folder, anything still running, and how the last one went.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook restoreBackup <file> <open>",
+      "omarchy-shell grab-notebook restoreBackup <file> <open>",
       "Restores a backup. Each profile in it comes back as a new profile in a new folder, and nothing you have now is changed. open true opens the first one.",
       "Needs a full path (/... or ~/...). Refused while another backup or restore is running. The panel agent can't use it."
      ],
      [
-      "omarchy-shell uber-notebook skill",
+      "omarchy-shell grab-notebook skill",
       "Prints Grab Notebook's skill (SKILL.md) as Markdown: how an AI uses these commands.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook appVersion",
+      "omarchy-shell grab-notebook appVersion",
       "Shows the version running and whether there's a newer one: latest, updateAvailable, status, problem, when it last checked, automatic, releases, and how to install an update.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook checkUpdate",
+      "omarchy-shell grab-notebook checkUpdate",
       "Asks GitHub for the newest version now. appVersion shows the result a few seconds later.",
       ""
      ],
      [
-      "omarchy-shell uber-notebook releaseNotes",
+      "omarchy-shell grab-notebook releaseNotes",
       "Shows what's new as Markdown: the notes for newer releases, or this version's notes from CHANGELOG.md when you're up to date.",
       ""
      ]
@@ -3811,29 +3811,29 @@ var SECTIONS = [
     "title": "Install and update",
     "rows": [
      [
-      "omarchy plugin add https://github.com/marcho78/ubernotebook.git --enable",
+      "omarchy plugin add https://github.com/brooklynkray/grab-notebook.git --enable",
       "Installs and enables Grab Notebook. There's no setup step and your Hyprland config isn't edited: shortcuts and window rules are registered while it runs.",
       ""
      ],
      [
       "Grab Notebook in the app launcher",
-      "While Grab Notebook runs, it adds an Grab Notebook entry with its icon to the app launcher, which opens the window (it runs omarchy-shell uber-notebook show). The entry is removed when it stops.",
+      "While Grab Notebook runs, it adds an Grab Notebook entry with its icon to the app launcher, which opens the window (it runs omarchy-shell grab-notebook show). The entry is removed when it stops.",
       "It's only created when nothing with that name exists, and only removed if it's still exactly what Grab Notebook made."
      ],
      [
-      "omarchy bar move marcho78.uber-notebook --section left",
+      "omarchy bar move brooklynkray.grab-notebook --section left",
       "Moves the notebook icon to another section of the top bar.",
       ""
      ],
      [
-      "omarchy plugin update marcho78.uber-notebook && omarchy restart shell",
+      "omarchy plugin update brooklynkray.grab-notebook && omarchy restart shell",
       "Installs a newer version, then restarts the Omarchy shell (either way) so all of it runs. Run it in a terminal; it shows what will change and asks first. Grab Notebook never installs anything itself.",
       "This works for a git checkout. Otherwise appVersion says to reinstall from git with `omarchy plugin add <its git URL>` first."
      ],
      [
-      "omarchy plugin remove marcho78.uber-notebook",
+      "omarchy plugin remove brooklynkray.grab-notebook",
       "Uninstalls Grab Notebook. It saves anything pending, removes its shortcuts, launcher entry and agent skill links, and deletes its settings entry and plugin folder. Your notes are never touched.",
-      "Your notes folders, backups (~/Documents/Uber Notebook Backups), the demo (~/.local/share/uber-notebook) and voxtype's meeting mode stay. Run `omarchy-shell uber-notebook profiles` first to see where every profile's notes are."
+      "Your notes folders, backups (~/Documents/Grab Notebook Backups), the demo (~/.local/share/grab-notebook) and voxtype's meeting mode stay. Run `omarchy-shell grab-notebook profiles` first to see where every profile's notes are."
      ],
      [
       "voxtype config set meeting.enabled false",

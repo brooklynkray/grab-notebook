@@ -56,7 +56,7 @@ check("every command from a terminal is in it", () => {
   const ipc = svc.slice(svc.indexOf("readonly property IpcHandler handler"));
   const own = [...ipc.matchAll(/\n {8}function ([a-z][A-Za-z]*)\(/g)].map((m) => m[1]);
   assert.ok(api.length > 30 && own.length > 10, api.length + " " + own.length);
-  const missing = [...new Set(api.concat(own))].filter((c) => !new RegExp("uber-notebook " + c + "\\b").test(terminal));
+  const missing = [...new Set(api.concat(own))].filter((c) => !new RegExp("grab-notebook " + c + "\\b").test(terminal));
   assert.deepEqual(missing, [], "commands not in Help");
 });
 

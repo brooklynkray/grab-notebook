@@ -13,7 +13,7 @@ import "@PLUGIN@/Scope.js" as Scope
 // protocol and answers, the same sandbox and folder rules), with every
 // question an agent asks answered "Allow once" (and kept, for the report).
 // The agent's `omarchy-shell` comes here (smoke.cjs puts one in its folder,
-// first on its PATH): uber-notebook-agent, as Service.qml's, scoped
+// first on its PATH): grab-notebook-agent, as Service.qml's, scoped
 // (Scope.js) to the agent working. smoke.cjs drives it over IPC ("smoke").
 ShellRoot {
   id: smoke
@@ -189,9 +189,9 @@ ShellRoot {
     function read(page: string): string { return api.read(page) }
   }
 
-  // The panel's agent's commands (Service.qml's uber-notebook-agent ones).
+  // The panel's agent's commands (Service.qml's grab-notebook-agent ones).
   IpcHandler {
-    target: "uber-notebook-agent"
+    target: "grab-notebook-agent"
 @HANDLERS@
   }
 }

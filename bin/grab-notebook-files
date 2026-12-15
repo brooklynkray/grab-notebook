@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -IS
-# uber-notebook-files - the archives Grab Notebook opens: a zip of notes to
+# grab-notebook-files - the archives Grab Notebook opens: a zip of notes to
 # import (a Notion or Obsidian export), and a backup to look into and put
 # back. Run as /usr/bin/python3 -I -S <this file> <command> ... (isolated:
 # no user site, no environment), by Workspace.qml and Backups.qml.
@@ -19,7 +19,7 @@
 #   inspect-backup <backup.tar.gz>
 #       What's in a backup: "readable:1", "types:<-d...>", "outside:<n>",
 #       "dots:<n>", "hash:<sha256 of the file>", "---", its
-#       uber-notebook-backup.json (at most 200 KB). "readable:0" when it
+#       grab-notebook-backup.json (at most 200 KB). "readable:0" when it
 #       isn't one.
 #   read <max bytes> <file> [<within>]
 #       A text file (a regular file, not a link to one, at most <max bytes>),
@@ -125,8 +125,8 @@
 #   export-html <assets folder> <work folder> <max bytes>
 #       A page made a document (Export.js wrote <work folder>/page.src.html,
 #       a folder of Grab Notebook's own) with its pictures put in, as
-#       <work folder>/page.html: each src="uber-notebook-asset:<name>" (in
-#       <assets folder>) and "uber-notebook-drawing:<name>" (in <work
+#       <work folder>/page.html: each src="grab-notebook-asset:<name>" (in
+#       <assets folder>) and "grab-notebook-drawing:<name>" (in <work
 #       folder>/drawings), read without following a link, a plain file that's
 #       a PNG, JPEG, GIF, WebP, BMP or SVG (one that names nothing outside
 #       it), within <max bytes> in all; one that can't be is said in its
@@ -203,7 +203,9 @@ import tarfile
 import zipfile
 import zlib
 
-MANIFEST = "uber-notebook-backup.json"
+MANIFEST = "grab-notebook-backup.json"
+# Backups made before the rename to Grab Notebook hold uber-notebook-backup.json.
+MANIFESTS = (MANIFEST, "uber-notebook-backup.json")
 CHUNK = 1024 * 1024
 
 
@@ -528,7 +530,7 @@ EXPORT_ATTRS = {"id", "class", "style", "href", "src", "alt", "width", "height",
 EXPORT_CSP = "default-src 'none'; img-src data:; style-src 'unsafe-inline'"
 # What would load something, in a style.
 STYLE_LOADS = re.compile(r"url\s*\(|@import|image-set\s*\(|expression\s*\(|\\|behavior\s*:|-moz-binding", re.I)
-PICTURE_PLACE = re.compile(r'<img src="uber-notebook-(asset|drawing):([A-Za-z0-9][A-Za-z0-9._-]{0,120})"[^<>]*/>')
+PICTURE_PLACE = re.compile(r'<img src="grab-notebook-(asset|drawing):([A-Za-z0-9][A-Za-z0-9._-]{0,120})"[^<>]*/>')
 DATA_PICTURE = re.compile(r"^data:image/(png|jpeg|gif|webp|bmp|svg\+xml);base64,[A-Za-z0-9+/]*={0,2}$")
 
 
@@ -988,7 +990,7 @@ def mirror_op(root_fd, op):
     try:
         tmp = None
         if kind == "write":
-            tmp = ".uber-notebook-new-%s" % tag
+            tmp = ".grab-notebook-new-%s" % tag
             fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=dfd)
             try:
                 view = memoryview(data)
@@ -997,7 +999,7 @@ def mirror_op(root_fd, op):
             finally:
                 os.close(fd)
         try:
-            aside = ".uber-notebook-aside-%s" % tag
+            aside = ".grab-notebook-aside-%s" % tag
             try:
                 os.rename(name, aside, src_dir_fd=dfd, dst_dir_fd=dfd)
             except FileNotFoundError:
@@ -1284,7 +1286,7 @@ def cmd_put(folder, path, follow_top=False):
     finally:
         os.close(root)
     try:
-        tmp = ".uber-notebook-new-%s" % os.urandom(6).hex()
+        tmp = ".grab-notebook-new-%s" % os.urandom(6).hex()
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=dfd)
         try:
             view = memoryview(data)
@@ -1354,7 +1356,7 @@ def take_aside(dfd, name):
     """`name` in dfd moved aside, one rename (what was there then is what's
     checked, not what's there by the time it's taken away): its new name,
     or None (nothing there)."""
-    aside = ".uber-notebook-aside-%s" % os.urandom(6).hex()
+    aside = ".grab-notebook-aside-%s" % os.urandom(6).hex()
     try:
         os.rename(name, aside, src_dir_fd=dfd, dst_dir_fd=dfd)
     except FileNotFoundError:
@@ -1378,7 +1380,7 @@ def cmd_remove_owned(path, text):
         os.close(dfd)
 
 
-SKILL_END = "/marcho78.uber-notebook/skills/uber-notebook"
+SKILL_END = "/brooklynkray.grab-notebook/skills/grab-notebook"
 
 
 def skill_lock(path):
@@ -1664,7 +1666,7 @@ def belongs(name):
     parts = parts_of(name)
     if parts is None or not parts:
         return False
-    if parts == [MANIFEST]:
+    if len(parts) == 1 and parts[0] in MANIFESTS:
         return True
     head = parts[0]
     return len(head) in (2, 3) and head[0] == "p" and head[1:].isdigit()
@@ -1690,7 +1692,7 @@ def cmd_inspect(path):
                         outside += 1
                 elif not belongs(raw):
                     outside += 1
-                if raw.strip("/") == MANIFEST and m.isreg():
+                if raw.strip("/") in MANIFESTS and m.isreg():
                     manifest = tf.extractfile(m).read(200000)
             digest = src.rest()
     except (OSError, Refused, tarfile.TarError, EOFError, zlib.error, gzip.BadGzipFile):
@@ -1972,7 +1974,7 @@ def _save_private(dest, write, replace=True):
         raise Refused("not a file name")
     dfd = os.open(folder or "/", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
     try:
-        tmp = ".uber-notebook-new-%s" % os.urandom(6).hex()
+        tmp = ".grab-notebook-new-%s" % os.urandom(6).hex()
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=dfd)
         refused = False
         try:
@@ -2053,7 +2055,7 @@ def _keeps_private(root_fd):
     # (A drive that refuses the change (a phone, through gvfs) doesn't keep
     # files private either: neither the Markdown copy nor a profile put back
     # is kept there, and that's what's said.)
-    probe = ".uber-notebook-probe-%s" % os.urandom(6).hex()
+    probe = ".grab-notebook-probe-%s" % os.urandom(6).hex()
     pfd = os.open(probe, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=root_fd)
     try:
         try:
@@ -2309,7 +2311,7 @@ def main(argv):
         elif len(argv) == 8 and argv[1] == "restore-backup":
             cmd_restore(argv[2], argv[3], argv[4], argv[5], argv[6], argv[7])
         else:
-            sys.stderr.write("usage: uber-notebook-files unzip|inspect-backup|restore-backup ...\n")
+            sys.stderr.write("usage: grab-notebook-files unzip|inspect-backup|restore-backup ...\n")
             return 2
     except (Refused, OSError, zipfile.BadZipFile, tarfile.TarError, EOFError, ValueError, zlib.error, MemoryError) as e:
         if argv[1:2] in (["unzip"], ["export-html"], ["copy-picture"], ["copy-file"], ["read-files"], ["read-glob"]):

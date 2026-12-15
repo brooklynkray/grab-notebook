@@ -8,7 +8,7 @@
 // The copy only goes one way: Grab Notebook writes it, and reads nothing from it.
 // It writes a file only when what's in it changed (so git sees real changes),
 // and takes away only files it wrote itself, as its manifest
-// (.uber-notebook-mirror.json) lists them: anything else in the folder is never
+// (.grab-notebook-mirror.json) lists them: anything else in the folder is never
 // touched, and a file of yours with a name it wants keeps it (Grab Notebook's
 // takes "Name (2).md").
 //
@@ -16,10 +16,12 @@
 // or Node APIs.
 .pragma library
 
-var MANIFEST = ".uber-notebook-mirror.json"
+var MANIFEST = ".grab-notebook-mirror.json"
 // A copy made before Grab Notebook was renamed: its manifest, read when
 // there's no new one (and written as the new one from then on).
 var LEGACY_MANIFEST = ".omanote-mirror.json"
+// The copy's list from before the rename to Grab Notebook.
+var UBER_MANIFEST = ".uber-notebook-mirror.json"
 // Folders in the notes folder that are Grab Notebook's own.
 var RESERVED = ["Pages", ".trash", "Exports", "assets"]
 

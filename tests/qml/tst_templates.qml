@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Workspace.js" as Workspace
 import "../../Html.js" as Html
@@ -19,7 +19,7 @@ Item {
   FakeFiles { id: files }
   FakeService { id: service; user: ({ sounds: false }) }
   Theme { id: th }
-  UberNotebook.Workspace { id: ws; files: files }
+  GrabNotebook.Workspace { id: ws; files: files }
   property string lastToast: ""
   property var lastUndo: null
 
@@ -39,7 +39,7 @@ Item {
     function addPageBlock(parentId, childId) { return view.pageAddedInto(parentId, childId) }
   }
 
-  UberNotebook.Api {
+  GrabNotebook.Api {
     id: api
     workspace: ws
     files: files
@@ -230,7 +230,7 @@ Item {
     }
 
     // One of Grab Notebook's, from its card: a new page, laid out.
-    function test_4b_uber_notebooks_from_templates() {
+    function test_4b_grab_notebooks_from_templates() {
       fresh()
       view.openTemplates()
       var card = null

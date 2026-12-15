@@ -113,7 +113,7 @@ function inline(inner, notes) {
     if (f.italic) body = "*" + body + "*"
     if (f.bold) body = "**" + body + "**"
     // (A link written before Grab Notebook was renamed comes out with its new name.)
-    if (g.href) body = "[" + body + "](" + g.href.replace(/^omanote:\/\//, "uber-notebook://").replace(/[()\s]/g, function(c) { return encodeURIComponent(c) }) + ")"
+    if (g.href) body = "[" + body + "](" + g.href.replace(/^(?:uber-notebook|omanote):\/\//, "grab-notebook://").replace(/[()\s]/g, function(c) { return encodeURIComponent(c) }) + ")"
     out += lead + body + trail
   })
   return out

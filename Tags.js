@@ -1,7 +1,7 @@
 // Tags.js - tags in Pages: "#idea" in any line. A tag is a link in the
-// block's text, uber-notebook://tag/<name>, its words "#Idea" as they were written;
+// block's text, grab-notebook://tag/<name>, its words "#Idea" as they were written;
 // its name is those words in lowercase, so #Idea and #idea are one tag. A
-// name is letters, digits, "_", "-" and "/" (#project/uber-notebook), not only
+// name is letters, digits, "_", "-" and "/" (#project/grab-notebook), not only
 // digits (#1 is a number), at most 60 long.
 //
 // It reads and writes tag links, finds the tags in a block and in a page,
@@ -11,9 +11,11 @@
 .pragma library
 .import "Html.js" as Html
 
-var PREFIX = "uber-notebook://tag/"
+var PREFIX = "grab-notebook://tag/"
 // (What tags' links said before Grab Notebook was renamed: read the same.)
 var LEGACY_PREFIX = "omanote://tag/"
+// (And from before the rename to Grab Notebook.)
+var UBER_PREFIX = "uber-notebook://tag/"
 var MAX = 60
 // What a tag's name is made of (no white space, no punctuation but _ - /).
 var CHARS = "[^\\s#,.;:!?()\\[\\]{}<>\"'`|\\\\@*~=+&^%$\\u2018\\u2019\\u201c\\u201d\\u00a0\\u2026]"
@@ -44,7 +46,7 @@ function href(name) {
 // The tag a link is, or "".
 function of(url) {
   var s = String(url || "")
-  var pre = s.indexOf(PREFIX) === 0 ? PREFIX : s.indexOf(LEGACY_PREFIX) === 0 ? LEGACY_PREFIX : ""
+  var pre = s.indexOf(PREFIX) === 0 ? PREFIX : s.indexOf(UBER_PREFIX) === 0 ? UBER_PREFIX : s.indexOf(LEGACY_PREFIX) === 0 ? LEGACY_PREFIX : ""
   if (!pre) return ""
   var name = ""
   try { name = decodeURIComponent(s.slice(pre.length)) } catch (e) { return "" }

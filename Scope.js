@@ -1,7 +1,7 @@
 // Scope.js - what an agent working in Grab Notebook's panel may do through
 // Grab Notebook's commands while it works: it calls them under their own
-// name (omarchy-shell uber-notebook-agent ..., Service.qml's IPC), so yours,
-// scripts' and a terminal's agent's (omarchy-shell uber-notebook ...) go on
+// name (omarchy-shell grab-notebook-agent ..., Service.qml's IPC), so yours,
+// scripts' and a terminal's agent's (omarchy-shell grab-notebook ...) go on
 // as always meanwhile.
 //
 // It works for you, on what you asked: it may read your notes and change
@@ -102,13 +102,13 @@ function paths(value) {
   return String(value || "").split(/\n|\|/).map(function(p) { return p.trim() }).filter(function(p) { return p !== "" })
 }
 
-// A command from you (`forAgent` false: the uber-notebook commands, from a
+// A command from you (`forAgent` false: the grab-notebook commands, from a
 // script, a terminal's agent or you) goes ahead as always; from the panel's
-// agent (the uber-notebook-agent commands), as check() says while it works,
+// agent (the grab-notebook-agent commands), as check() says while it works,
 // and not at all when no agent is working there. "" or why not.
 function forCaller(forAgent, scope, command, args) {
   if (!forAgent) return ""
-  if (!scope) return "no agent is working in Grab Notebook's panel: the uber-notebook-agent commands work only for the agent working there, while it works"
+  if (!scope) return "no agent is working in Grab Notebook's panel: the grab-notebook-agent commands work only for the agent working there, while it works"
   return check(scope, command, args)
 }
 

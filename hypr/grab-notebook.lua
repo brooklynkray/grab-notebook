@@ -1,9 +1,9 @@
--- Grab Notebook (marcho78.uber-notebook): the Hyprland half.
+-- Grab Notebook (brooklynkray.grab-notebook): the Hyprland half.
 --
 -- The service runs this inside Hyprland with `hyprctl eval` when the shell
 -- starts, after every Hyprland config reload, and when the settings change:
 --
---   return dofile("<plugin>/hypr/uber-notebook.lua")({ binds = { ... }, window = { ... } })
+--   return dofile("<plugin>/hypr/grab-notebook.lua")({ binds = { ... }, window = { ... } })
 --
 -- It registers the keyboard shortcuts, which send a message to the service
 -- over Hyprland's event socket (hl.dsp.event), and the window rules for the
@@ -17,9 +17,9 @@
 -- only "ok" for a returned value, but prints an error and fails, so the
 -- settings can say what went wrong.
 
-local PREFIX = "marcho78.uber-notebook|"
+local PREFIX = "brooklynkray.grab-notebook|"
 local EVENTS = { toggle = true, quick = true }
-local STATE = "__marcho78_uber_notebook"
+local STATE = "__brooklynkray_grab_notebook"
 local CLASS = "^org\\.quickshell$"
 local MAIN_TITLE = "^Grab Notebook$"
 local QUICK_TITLE = "^Grab Notebook Quick Note$"

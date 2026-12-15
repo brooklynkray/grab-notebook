@@ -5,7 +5,7 @@ import qs.Commons
 import "app"
 
 // The notebook window, and the quick-note card. The Omarchy shell summons
-// this (`omarchy-shell shell toggle marcho78.uber-notebook`, the shortcut, the bar
+// this (`omarchy-shell shell toggle brooklynkray.grab-notebook`, the shortcut, the bar
 // icon) and keeps it loaded, so the notebook opens instantly and stays where
 // you left it; what's in the window is made the first time it opens.
 Item {
@@ -17,7 +17,7 @@ Item {
   property var service: null
   property var manifest: null
 
-  readonly property string pluginId: "marcho78.uber-notebook"
+  readonly property string pluginId: "brooklynkray.grab-notebook"
   readonly property bool opened: window.visible
   property bool closingFromHost: false
   property var pendingPayload: ({})

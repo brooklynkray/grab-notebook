@@ -72,7 +72,7 @@ Column {
       objectName: "profileFolder"
       theme: form.theme
       width: form.width - choose.width - 6
-      placeholder: "~/Documents/Uber Notebook"
+      placeholder: "~/Documents/Grab Notebook"
       maximumLength: 1000
       onEdited: { form.folderTouched = true; form.error = "" }
       onAccepted: form.create()

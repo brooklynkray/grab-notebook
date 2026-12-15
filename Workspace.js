@@ -273,8 +273,23 @@ function cleanTree(rawContent, rawBlocks, pageId) {
 }
 
 // A page file as it may be used, or null. `id` is its file's name.
+// Links written before Grab Notebook's rename say uber-notebook://: read as
+// grab-notebook://, everywhere in the page (and written back that way).
+var OLD_SCHEME = /\buber-notebook:\/\//g
+function upgradeLinks(o) {
+  if (typeof o === "string") return o.indexOf("uber-notebook://") < 0 ? o : o.replace(OLD_SCHEME, "grab-notebook://")
+  if (Array.isArray(o)) return o.map(upgradeLinks)
+  if (o && typeof o === "object") {
+    var out = {}
+    for (var k in o) out[k] = upgradeLinks(o[k])
+    return out
+  }
+  return o
+}
+
 function cleanPage(raw, id) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw) || !isUuid(id)) return null
+  raw = upgradeLinks(raw)
   var created = cleanDate(raw.created, new Date(0).toISOString())
   var tree = cleanTree(raw.content, raw.blocks, id)
   var page = {
@@ -478,7 +493,7 @@ function linkedPages(page) {
 function pageReminders(page) {
   var out = []
   flatten(page).forEach(function(b) {
-    if (!Blocks.isText(b.type) || !b.html || !/(?:uber-notebook|omanote):\/\/remind\//.test(b.html)) return
+    if (!Blocks.isText(b.type) || !b.html || !/(?:grab-notebook|uber-notebook|omanote):\/\/remind\//.test(b.html)) return
     var text = Html.plainText(b.html).replace(/\s+/g, " ").trim().slice(0, 200)
     Html.links(b.html).forEach(function(l) {
       var d = Dates.fromHref(l.href)

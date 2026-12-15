@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Workspace.js" as Workspace
 import "../../Board.js" as Board
@@ -21,7 +21,7 @@ Item {
   FakeFiles { id: files }
   FakeService { id: service; user: ({ sounds: false }) }
   Theme { id: th }
-  UberNotebook.Workspace { id: ws; files: files }
+  GrabNotebook.Workspace { id: ws; files: files }
   property string lastToast: ""
 
   DocView {
@@ -188,9 +188,9 @@ Item {
         view.addFileTo(view.page.id, uid, "/home/me/Private video.mp4")
         tryVerify(function() { return files.heldReads.length > 0 }, 1000, "copying")
         files.rootPath = other
-        tryVerify(function() { files.answerReads(); return files.ran.some(function(a) { return a[3] === "uber-notebook-still" }) }, 2000, "its still made")
-        var still = files.ran.filter(function(a) { return a[3] === "uber-notebook-still" })[0]
-        var copied = files.ran.filter(function(a) { return a[3] === "uber-notebook-import-file" })[0]
+        tryVerify(function() { files.answerReads(); return files.ran.some(function(a) { return a[3] === "grab-notebook-still" }) }, 2000, "its still made")
+        var still = files.ran.filter(function(a) { return a[3] === "grab-notebook-still" })[0]
+        var copied = files.ran.filter(function(a) { return a[3] === "grab-notebook-import-file" })[0]
         verify(copied[5].indexOf(root0 + "/Pages/assets/") === 0, copied[5])
         verify(still[5].indexOf(root0 + "/Pages/assets/") === 0, "beside the video: " + still[5])
         verify(/private-video-still\.jpg$/.test(still[5]), still[5])

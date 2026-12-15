@@ -16,8 +16,8 @@ QtObject {
   property var service: null
   // Store.qml: home, and programs to run (exec).
   property var files: null
-  // Grab Notebook's own data folder ("~/.local/share/uber-notebook"): the demo's is in it.
-  property string dataFolder: "~/.local/share/uber-notebook"
+  // Grab Notebook's own data folder ("~/.local/share/grab-notebook"): the demo's is in it.
+  property string dataFolder: "~/.local/share/grab-notebook"
 
   readonly property var list: service ? service.settings.profiles : []
   readonly property var current: service ? Profiles.find(list, service.settings.profile) : null
@@ -106,10 +106,10 @@ QtObject {
     }
     // The folder set in Settings, or the default places.
     var set = service.settings.folder || ""
-    var places = set ? [set, "~/Documents/Uber Notebook"] : ["~/Documents/Uber Notebook", "~/Uber Notebook"]
+    var places = set ? [set, "~/Documents/Grab Notebook"] : ["~/Documents/Grab Notebook", "~/Grab Notebook"]
     var paths = places.map(function(p) { return Settings.resolveFolder(p, pm.home(), true) })
     var s = service.settings
-    files.exec(["/usr/bin/bash", "-c", notesScript, "uber-notebook-notes", s.inbox || "", s.lastPage || "", s.lastNotebook || ""].concat(paths), function(ok, out) {
+    files.exec(["/usr/bin/bash", "-c", notesScript, "grab-notebook-notes", s.inbox || "", s.lastPage || "", s.lastNotebook || ""].concat(paths), function(ok, out) {
       var rows = String(out || "").split("\n").filter(function(l) { return l.trim() }).map(function(l) { return l.trim().split(/\s+/).map(function(x) { return x === "1" }) })
       var had = rows.map(function(r) { return r[0] === true })
       var made = null
@@ -203,7 +203,7 @@ QtObject {
   // yet (then it's the folder the first one is made of, as before). The
   // profiles themselves: never set whole.
   function setByCommand(key, value) {
-    if (key === "profiles") return "Profiles are changed one at a time: addProfile, renameProfile, removeProfile, profileFolder (omarchy-shell uber-notebook help)"
+    if (key === "profiles") return "Profiles are changed one at a time: addProfile, renameProfile, removeProfile, profileFolder (omarchy-shell grab-notebook help)"
     if (key === "folder" && current) return current.demo ? "The demo keeps its own folder" : setFolder(current.id, String(value))
     if (key === "profile" && list.length) return use(String(value))
     return null

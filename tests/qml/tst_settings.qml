@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Settings.js" as Settings
 import "../../Backups.js" as Backups
@@ -21,23 +21,23 @@ Item {
   FakeStore { id: store }
   FakeService { id: service; store: files; user: ({ sounds: false }); profiles: profiles; updates: updates; backups: backups }
   FakeFiles { id: files; rootPath: profiles.current !== null ? Settings.resolveFolder(service.settings.folder, "/tmp", true) : "" }
-  UberNotebook.Profiles { id: profiles; service: service; files: files; dataFolder: "/tmp/uber-notebook-data" }
-  UberNotebook.Workspace {
+  GrabNotebook.Profiles { id: profiles; service: service; files: files; dataFolder: "/tmp/grab-notebook-data" }
+  GrabNotebook.Workspace {
     id: ws
     files: files
     starter: "templates"
   }
-  UberNotebook.Updates {
+  GrabNotebook.Updates {
     id: updates
     files: files
     current: "1.0.0"
     homepage: "https://github.com/marcho78/ubernotebook"
-    pluginDir: "/tmp/uber-notebook-plugin"
-    pluginId: "marcho78.uber-notebook"
+    pluginDir: "/tmp/grab-notebook-plugin"
+    pluginId: "brooklynkray.grab-notebook"
     automatic: false
   }
-  UberNotebook.Backups { id: backups; service: service; files: files; profiles: profiles; version: "1.0.0" }
-  UberNotebook.Api { id: api; workspace: ws; files: files; profiles: profiles; noProfile: profiles.firstRun; updates: updates; backups: backups }
+  GrabNotebook.Backups { id: backups; service: service; files: files; profiles: profiles; version: "1.0.0" }
+  GrabNotebook.Api { id: api; workspace: ws; files: files; profiles: profiles; noProfile: profiles.firstRun; updates: updates; backups: backups }
 
   App {
     id: app
@@ -311,14 +311,14 @@ Item {
         compare(named(notes.contentItem, "releaseNotesUpdate"), null, "no Update now")
         // (All of it shown, nothing cut out.)
         var cmd = named(notes.contentItem, "releaseNotesCommand")
-        compare(cmd.text, "omarchy plugin update marcho78.uber-notebook && omarchy restart shell")
+        compare(cmd.text, "omarchy plugin update brooklynkray.grab-notebook && omarchy restart shell")
         verify(!cmd.truncated && cmd.elide === Text.ElideNone, "whole")
         verify(cmd.parent.height >= cmd.height + 14, "its box as tall as its lines")
         var close = find(notes.contentItem, function(it) { return it.text === "Close" && it.clicked !== undefined })
         verify(close !== null)
         verify(cmd.parent.mapToItem(notes.contentItem, cmd.parent.width, 0).x <= close.mapToItem(notes.contentItem, 0, 0).x, "left of Close")
         click(named(notes.contentItem, "releaseNotesCopy"))
-        compare(files.copied, "omarchy plugin update marcho78.uber-notebook && omarchy restart shell")
+        compare(files.copied, "omarchy plugin update brooklynkray.grab-notebook && omarchy restart shell")
         click(named(notes.contentItem, "releaseNotesGitHub"))
         verify(files.opened.indexOf("https://github.com/marcho78/ubernotebook/releases/tag/v1.1.0") >= 0)
         keyClick(Qt.Key_Escape)
@@ -344,7 +344,7 @@ Item {
       verify(!updates.available)
       compare(named(win(), "footerUpdate"), null)
       // Up to date: the notes of the version running, from CHANGELOG.md.
-      files.disk["/tmp/uber-notebook-plugin/CHANGELOG.md"] = "# Changelog\n\n## 1.0.0 - Unreleased\n\nThe first version.\n"
+      files.disk["/tmp/grab-notebook-plugin/CHANGELOG.md"] = "# Changelog\n\n## 1.0.0 - Unreleased\n\nThe first version.\n"
       compare(updates.notes().markdown, "The first version.")
       compare(updates.notes().title, "What's in 1.0.0")
       files.http[root.releases] = { code: 404, body: "{\"message\":\"Not Found\"}" }
@@ -374,7 +374,7 @@ Item {
       tryVerify(function() { return backups.list.length === 1 }, 2000, "made, and listed")
       var b = backups.list[0]
       verify(/^Grab Notebook Personal \d{4}-\d{2}-\d{2} \d{4}\.tar\.gz$/.test(b.name), b.name)
-      compare(b.path, "/tmp/Documents/Uber Notebook Backups/" + b.name, "in the backup folder")
+      compare(b.path, "/tmp/Documents/Grab Notebook Backups/" + b.name, "in the backup folder")
       var held = JSON.parse(String(files.disk[b.path]).slice(9))
       compare(held.manifest.profiles.map(function(p) { return p.name }), ["Personal"])
       compare(held.manifest.profiles[0].saved.inbox, "inbox-1", "with its Inbox")
@@ -409,7 +409,7 @@ Item {
     function test_6_automatic_ones() {
       fresh()
       // Five automatic ones, a day apart, and one of yours, oldest of all.
-      var dir = "/tmp/Documents/Uber Notebook Backups/"
+      var dir = "/tmp/Documents/Grab Notebook Backups/"
       var day = 24 * 3600
       var t0 = Date.now() / 1000 - 10 * day
       files.disk[dir + "Grab Notebook Mine 2026-01-01 0900.tar.gz"] = "mine"
@@ -443,11 +443,11 @@ Item {
     // make yourself is said where you made it.
     function test_6b_automatic_ones_refused() {
       fresh()
-      var dir = "/tmp/Documents/Uber Notebook Backups"
+      var dir = "/tmp/Documents/Grab Notebook Backups"
       profiles.settled = false
       files.ran = []
       profiles.settled = true
-      verify(files.ran.some(function(a) { return a[3] === "uber-notebook-backups" && a[4] === dir }), "looked in once the profiles are in")
+      verify(files.ran.some(function(a) { return a[3] === "grab-notebook-backups" && a[4] === dir }), "looked in once the profiles are in")
       backups.warned = ({})
       files.openFolders[dir] = true
       var heard = []
@@ -462,7 +462,7 @@ Item {
       backups.automaticNow()
       tryVerify(function() { return files.notified.length === 1 }, 2000, "said, as a notification")
       compare(files.notified[0].title, "Backups stopped")
-      verify(files.notified[0].text.indexOf("Automatic backups stopped: ~/Documents/Uber Notebook Backups can't keep them private") === 0, files.notified[0].text)
+      verify(files.notified[0].text.indexOf("Automatic backups stopped: ~/Documents/Grab Notebook Backups can't keep them private") === 0, files.notified[0].text)
       compare(heard, [files.notified[0].text], "and in the window")
       wait(200)
       compare(Object.keys(files.disk).filter(function(p) { return p.indexOf(dir + "/") === 0 }).length, 0, "nothing written there")
@@ -508,9 +508,9 @@ Item {
       var names = profiles.list.map(function(p) { return p.name })
       compare(names.slice(2), ["Personal (restored)", "Work (restored)"], "their names taken: (restored)")
       var back = profiles.list[2]
-      compare(back.folder, "~/Documents/Uber Notebook Personal (restored)")
+      compare(back.folder, "~/Documents/Grab Notebook Personal (restored)")
       compare(back.saved.inbox, "inbox-1", "with its Inbox")
-      compare(files.disk["/tmp/Documents/Uber Notebook Personal (restored)/Pages/one.json"], "{\"page\":1}")
+      compare(files.disk["/tmp/Documents/Grab Notebook Personal (restored)/Pages/one.json"], "{\"page\":1}")
       compare(files.disk["/tmp/Notes/Personal/Pages/one.json"], "{\"page\":1}", "what was there, as it was")
       compare(profiles.current.name, "Personal", "still the one that was open")
       // Again: new folders beside those.
@@ -518,7 +518,7 @@ Item {
       backups.restore(made.path, false, function(x) { again = x })
       tryVerify(function() { return again !== null && again.ok }, 2000)
       compare(again.restored[0].name, "Personal (restored 2)")
-      compare(again.restored[0].folder, "~/Documents/Uber Notebook Personal (restored) 2")
+      compare(again.restored[0].folder, "~/Documents/Grab Notebook Personal (restored) 2")
       // Open one.
       var open = null
       tryVerify(function() { open = named(win(), "restoredOpen"); return open !== null }, 1000)
@@ -531,7 +531,7 @@ Item {
       tryVerify(function() { return panel() !== null }, 1000)
       click(reach(named(win(), "restoreFromFile")))
       compare(service.pickedKind, "backup")
-      compare(service.pickedFrom, "/tmp/Documents/Uber Notebook Backups", "it opens in the backup folder")
+      compare(service.pickedFrom, "/tmp/Documents/Grab Notebook Backups", "it opens in the backup folder")
       tryVerify(function() { ask = named(win(), "restoreAsk"); return ask !== null && ask.note.indexOf("isn't a backup") >= 0 }, 1000)
       compare(named(win(), "restoreYes"), null)
       compare(profiles.list.length, 6)
@@ -558,7 +558,7 @@ Item {
       compare(backups.note, why)
       verify(backups.failed)
       compare(profiles.list.length, 2, "no profile added")
-      verify(!Object.keys(files.disk).some(function(p) { return p.indexOf("/tmp/Documents/Uber Notebook Personal (restored)") === 0 }))
+      verify(!Object.keys(files.disk).some(function(p) { return p.indexOf("/tmp/Documents/Grab Notebook Personal (restored)") === 0 }))
       tryVerify(function() { return find(win(), function(it) { return it.text === why }) !== null }, 1000, "said in Settings")
       compare(named(win(), "restoredOpen"), null)
       closeAll()
@@ -584,7 +584,7 @@ Item {
       click(named(win(), "firstRunRestore"))
       tryVerify(function() { return !profiles.firstRun }, 2000, "put back, and open")
       compare(profiles.current.name, "Personal")
-      compare(service.settings.folder, "~/Documents/Uber Notebook Personal (restored)")
+      compare(service.settings.folder, "~/Documents/Grab Notebook Personal (restored)")
       compare(service.settings.inbox, "inbox-1")
       tryVerify(function() { return named(win(), "firstRun") === null }, 1000)
     }
@@ -653,14 +653,14 @@ Item {
       app.openSettings("ai")
       var line = null
       tryVerify(function() { line = named(win(), "aiSkill"); return panel() !== null && line !== null && line.visible }, 1000)
-      verify(line.note.indexOf("skills/uber-notebook/SKILL.md") > 0, line.note)
+      verify(line.note.indexOf("skills/grab-notebook/SKILL.md") > 0, line.note)
       var copied = service.skillCopied
       click(reach(named(line, "aiSkillCopy")))
       compare(service.skillCopied, copied + 1)
       verify(line.note.indexOf("Copied") === 0, line.note)
-      service.skillSaveTo = "/home/u/Documents/uber-notebook-skill.md"
+      service.skillSaveTo = "/home/u/Documents/grab-notebook-skill.md"
       click(reach(named(line, "aiSkillSave")))
-      compare(line.note, "Saved to ~/Documents/uber-notebook-skill.md")
+      compare(line.note, "Saved to ~/Documents/grab-notebook-skill.md")
       var shown = service.skillShown
       click(reach(named(line, "aiSkillShow")))
       compare(service.skillShown, shown + 1)
@@ -707,7 +707,7 @@ Item {
       var listed = JSON.parse(api.backupList())
       compare(listed.backups.length, 1)
       verify(/^Grab Notebook Personal/.test(listed.backups[0].name))
-      compare(listed.folder, "~/Documents/Uber Notebook Backups")
+      compare(listed.folder, "~/Documents/Grab Notebook Backups")
       compare(JSON.parse(api.backup("Nobody")).ok, false)
       compare(JSON.parse(api.restoreBackup("relative.tar.gz", "")).ok, false, "a full path")
       verify(JSON.parse(api.restoreBackup(listed.backups[0].file, "")).ok)
@@ -715,7 +715,7 @@ Item {
       compare(profiles.current.name, "Personal", "not opened unless asked")
       // Asked to open it while an audio note is being recorded: put back,
       // not opened (the note's page would be gone from under it).
-      compare(service.recorder.start("audio", "a-block", "/tmp/Documents/Uber Notebook/Pages/assets/note.ogg", function() {}), "")
+      compare(service.recorder.start("audio", "a-block", "/tmp/Documents/Grab Notebook/Pages/assets/note.ogg", function() {}), "")
       verify(JSON.parse(api.restoreBackup(listed.backups[0].file, "true")).ok)
       tryVerify(function() { return profiles.list.length === 4 }, 2000)
       compare(profiles.current.name, "Personal", "not opened")
@@ -733,7 +733,7 @@ Item {
       // Agents can't install it: they tell the user the command.
       compare(api.installUpdate, undefined)
       updates.managed = true
-      verify(JSON.parse(api.appVersion()).update.indexOf("omarchy plugin update marcho78.uber-notebook") >= 0)
+      verify(JSON.parse(api.appVersion()).update.indexOf("omarchy plugin update brooklynkray.grab-notebook") >= 0)
       verify(!JSON.parse(api.help()).commands.some(function(c) { return /install/i.test(c.use) }))
       updates.managed = false
       verify(JSON.parse(api.help()).commands.some(function(c) { return c.use.indexOf("restoreBackup") === 0 }))

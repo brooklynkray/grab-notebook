@@ -14,15 +14,15 @@ import "Dates.js" as Dates
 // blocks (Pages), on Omarchy.
 //
 // This service is the part that's always running. It keeps the shortcuts and
-// window rules registered with Hyprland (hypr/uber-notebook.lua, run with `hyprctl
+// window rules registered with Hyprland (hypr/grab-notebook.lua, run with `hyprctl
 // eval`), holds the settings, the notebooks on disk (Store.qml) and Pages
 // (Workspace.qml), and answers IPC. Notebook.qml is the window and the
 // quick-note card; BarWidget.qml is the icon in the top bar.
 //
-//   omarchy-shell uber-notebook toggle
-//   omarchy-shell uber-notebook quick "Call the dentist"
-//   omarchy-shell uber-notebook search "tram 28"
-//   omarchy-shell uber-notebook pages
+//   omarchy-shell grab-notebook toggle
+//   omarchy-shell grab-notebook quick "Call the dentist"
+//   omarchy-shell grab-notebook search "tram 28"
+//   omarchy-shell grab-notebook pages
 Item {
   id: root
 
@@ -35,15 +35,15 @@ Item {
   // entry off.
   property bool hyprIntegration: true
   property bool launcherEntry: true
-  // The uber-notebook skill (skills/uber-notebook), linked into agents' skill folders
+  // The grab-notebook skill (skills/grab-notebook), linked into agents' skill folders
   // while Grab Notebook runs, once you turn it on (Settings → AI: the
   // agentSkill setting), so whichever agent you use knows its commands. (The
   // development harness never links it, nor takes a link out.)
   property bool skillLinks: true
-  readonly property string skillDir: pluginDir + "/skills/uber-notebook"
+  readonly property string skillDir: pluginDir + "/skills/grab-notebook"
   readonly property string skillPath: skillDir + "/SKILL.md"
   // The skill, for any AI that can run commands on this computer: its text
-  // (omarchy-shell uber-notebook skill), onto the clipboard, saved where you
+  // (omarchy-shell grab-notebook skill), onto the clipboard, saved where you
   // say, or its folder shown (Settings → AI).
   function skillText() { return storeItem.readNow(skillPath, 1024 * 1024) || "" }
   function copySkill() {
@@ -52,7 +52,7 @@ Item {
     return t !== ""
   }
   function saveSkillCopy(done) {
-    pickSavePath("uber-notebook-skill.md", function(to) {
+    pickSavePath("grab-notebook-skill.md", function(to) {
       if (!to) { done("", ""); return }
       storeItem.copyFileTo(skillPath, to, function(ok, why) { done(ok ? to : "", ok ? "" : why || "it couldn't be saved there") })
     }, "document")
@@ -83,7 +83,7 @@ Item {
   // The panel's been shown: it doesn't open by itself again.
   function setupSeen() { if (settings.setupShown !== true) setSetting("setupShown", true) }
 
-  readonly property string pluginId: "marcho78.uber-notebook"
+  readonly property string pluginId: "brooklynkray.grab-notebook"
   readonly property string pluginDir: decodeURIComponent(Qt.resolvedUrl(".").toString().replace(/^file:\/\//, "").replace(/\/$/, ""))
   readonly property string home: Quickshell.env("HOME")
   // The manifest, as the shell hands it over (or, if it doesn't, as
@@ -136,7 +136,7 @@ Item {
     id: profilesItem
     service: root
     files: storeItem
-    dataFolder: { var d = Quickshell.env("XDG_DATA_HOME"); return d && d.indexOf("/") === 0 ? d.replace(/\/+$/, "") + "/uber-notebook" : "~/.local/share/uber-notebook" }
+    dataFolder: { var d = Quickshell.env("XDG_DATA_HOME"); return d && d.indexOf("/") === 0 ? d.replace(/\/+$/, "") + "/grab-notebook" : "~/.local/share/grab-notebook" }
   }
   property alias profiles: profilesItem
 
@@ -394,7 +394,7 @@ Item {
       var checked = Settings.checkBinds(Settings.wantedBinds(root.settings), existing)
       root.takenBinds = checked.taken
       registerRun.start(["/usr/bin/hyprctl", "eval",
-        Settings.hyprRegistration(root.pluginDir + "/hypr/uber-notebook.lua", Settings.hyprOptions(checked.free, root.settings))])
+        Settings.hyprRegistration(root.pluginDir + "/hypr/grab-notebook.lua", Settings.hyprOptions(checked.free, root.settings))])
     }
   }
 
@@ -403,7 +403,7 @@ Item {
     maxBytes: 16 * 1024
     timeoutMs: 4000
     onFinished: function(ok, output) {
-      // hypr/uber-notebook.lua raises what didn't register; hyprctl prints it as "error: …".
+      // hypr/grab-notebook.lua raises what didn't register; hyprctl prints it as "error: …".
       var text = String(output || "").trim().replace(/^error:\s*/i, "")
       root.hyprStatus = ok && (text === "" || text === "ok") ? "ok" : (text.slice(0, 600) || "Hyprland didn't answer")
       if (root.hyprStatus !== "ok") console.warn("Grab Notebook: registering with Hyprland:", root.hyprStatus)
@@ -447,7 +447,7 @@ Item {
     storeItem.flush()
     if (hyprIntegration)
       Quickshell.execDetached(["/usr/bin/hyprctl", "eval",
-        hyprText ? Settings.hyprRegistrationText(hyprText, { remove: true }) : Settings.hyprRegistration(pluginDir + "/hypr/uber-notebook.lua", { remove: true })])
+        hyprText ? Settings.hyprRegistrationText(hyprText, { remove: true }) : Settings.hyprRegistration(pluginDir + "/hypr/grab-notebook.lua", { remove: true })])
   }
 
   Connections {
@@ -469,7 +469,7 @@ Item {
   // ---- the window ------------------------------------------------------------------------
   //
   // Opening and closing go through the Omarchy shell (summon/hide/toggle), so
-  // `omarchy-shell shell toggle marcho78.uber-notebook` and the shortcut agree.
+  // `omarchy-shell shell toggle brooklynkray.grab-notebook` and the shortcut agree.
 
   property var ui: null
   readonly property bool windowOpen: !!ui && ui.opened === true
@@ -670,7 +670,7 @@ Item {
   // there's nothing of that name, and taken out only if it's exactly what was
   // made (the archive helper's create-owned and remove-owned).
 
-  readonly property string desktopFile: home + "/.local/share/applications/marcho78-uber-notebook.desktop"
+  readonly property string desktopFile: home + "/.local/share/applications/brooklynkray-grab-notebook.desktop"
   // What was made (or found there, the same), to take out when it stops.
   property string launcherText: ""
 
@@ -719,9 +719,9 @@ Item {
     agentScope = { agent: String(agent || "An agent"), id: String(id || ""), dir: String(dir || ""), pictures: pictures, frozen: false, grants: grants && typeof grants === "object" ? grants : {}, talk: String(talk || "") }
   }
   function endAgentScope() { agentScope = null }
-  // A command, from you (`forAgent` false: uber-notebook, a script's or a
+  // A command, from you (`forAgent` false: grab-notebook, a script's or a
   // terminal's agent's too: as always) or from the panel's agent
-  // (uber-notebook-agent: as Scope.js says while it works, none otherwise),
+  // (grab-notebook-agent: as Scope.js says while it works, none otherwise),
   // the Api told which while it runs.
   // (A file from outside its folders, and nothing else in the way: you're
   // asked in the panel, and it's done when you say yes: Api.askForFiles.)
@@ -738,11 +738,14 @@ Item {
     try { return run() } finally { apiItem.caller = null }
   }
 
-  // The commands, under two names: uber-notebook (yours, a script's, a
-  // terminal's agent's: as always) and uber-notebook-agent (the panel's
+  // The commands, under two names: grab-notebook (yours, a script's, a
+  // terminal's agent's: as always) and grab-notebook-agent (the panel's
   // agent's: Scope.js), each made from this one handler.
   Instantiator {
-    model: [{ name: "uber-notebook", agent: false }, { name: "uber-notebook-agent", agent: true }]
+    // (The names from before the rename to Grab Notebook answer too, so scripts
+    // and agents set up with them keep working.)
+    model: [{ name: "grab-notebook", agent: false }, { name: "grab-notebook-agent", agent: true },
+            { name: "uber-notebook", agent: false }, { name: "uber-notebook-agent", agent: true }]
     // (Which one it is kept beside the handler, not on it: what's on an
     // IpcHandler goes out over IPC, and these can't.)
     delegate: QtObject {
@@ -755,8 +758,8 @@ Item {
         function toggle(): void { root.toggle({}) }
         function show(): void { if (!root.windowOpen) root.show({}) }
         function hide(): void { root.hide() }
-        // uber-notebook quick            opens the quick-note card
-        // uber-notebook quick "Buy milk"  saves it straight away
+        // grab-notebook quick            opens the quick-note card
+        // grab-notebook quick "Buy milk"  saves it straight away
         // ({ ok, note }, waiting: true if its profile's notes are still
         // opening; or { ok: false, error }: not kept, said why.)
         function quick(text: string): string {
@@ -767,11 +770,11 @@ Item {
         }
         function search(text: string): void { root.show({ search: String(text || "").slice(0, 200) }) }
         function shelf(): void { root.show({ shelf: true }) }
-        // uber-notebook pages: straight to Pages.
+        // grab-notebook pages: straight to Pages.
         function pages(): void { root.show({ pages: true }) }
         // The calendar, on a day ("" is today).
         function calendar(day: string): void { root.show({ calendar: /^\d{4}-\d{2}-\d{2}$/.test(String(day || "")) ? String(day) : "today" }) }
-        // uber-notebook importNotes ~/notes: files or a folder (a Notion or Obsidian export) into Pages.
+        // grab-notebook importNotes ~/notes: files or a folder (a Notion or Obsidian export) into Pages.
         // (Right after a profile switch, its notes still opening: not
         // imported, said; never into the profile before.)
         function importNotes(path: string): string {
@@ -789,10 +792,10 @@ Item {
           if (said) return JSON.stringify(said.indexOf("Imported") === 0 ? { ok: true, note: said } : { ok: false, error: said })
           return JSON.stringify({ ok: true, note: "importing: the OSD says how it went" })
         }
-        // uber-notebook open <page id>: a page in Pages (a reminder's notification does this).
+        // grab-notebook open <page id>: a page in Pages (a reminder's notification does this).
         function open(id: string): void { if (/^[0-9a-f-]{36}$/.test(String(id || ""))) root.show({ page: String(id) }) }
         function settings(): void { root.show({ settings: true }) }
-        // omarchy-shell uber-notebook set paper grid   (values are checked like the settings panel's)
+        // omarchy-shell grab-notebook set paper grid   (values are checked like the settings panel's)
         function set(key: string, value: string): string {
           if (commands.agent) return "not for the panel's agent: Grab Notebook's settings are yours"
           if (!root.defaults || !Object.prototype.hasOwnProperty.call(root.defaults, key)) return "unknown setting"
@@ -807,16 +810,16 @@ Item {
           return JSON.stringify(root.settings[key])
         }
         function reset(): void { if (!commands.agent) root.resetSettings() }
-        // omarchy-shell uber-notebook mirror: the Markdown copy made up to date now, and how it is.
+        // omarchy-shell grab-notebook mirror: the Markdown copy made up to date now, and how it is.
         function mirror(): string {
           if (commands.agent) return JSON.stringify({ ok: false, error: "not for the panel's agent: the Markdown copy is yours to make" })
-          if (!mirrorItem.on) return JSON.stringify({ ok: false, error: "the Markdown copy is off: omarchy-shell uber-notebook set mirror true" })
+          if (!mirrorItem.on) return JSON.stringify({ ok: false, error: "the Markdown copy is off: omarchy-shell grab-notebook set mirror true" })
           mirrorItem.sync()
           return JSON.stringify({ ok: !mirrorItem.problem, folder: root.mirrorPath, status: mirrorItem.status, files: mirrorItem.files })
         }
 
         // For AI agents and scripts: pages in and out, answered in JSON
-        // (omarchy-shell uber-notebook help lists them; Api.qml does them).
+        // (omarchy-shell grab-notebook help lists them; Api.qml does them).
         function help(): string { return root.scoped(commands.agent, "help", [], function() { return apiItem.help() }) }
         function list(): string { return root.scoped(commands.agent, "list", [], function() { return apiItem.list() }) }
         function find(words: string): string { return root.scoped(commands.agent, "find", [words], function() { return apiItem.find(words) }) }
@@ -881,9 +884,9 @@ Item {
         function notebook(id: string): string { return root.scoped(commands.agent, "notebook", [id], function() { return apiItem.notebook(id) }) }
         function readNotebook(id: string, page: string): string { return root.scoped(commands.agent, "readNotebook", [id, page], function() { return apiItem.readNotebook(id, page) }) }
         function addToNotebook(id: string, file: string): string { return root.scoped(commands.agent, "addToNotebook", [id, file], function() { return apiItem.addToNotebook(id, file) }) }
-        // omarchy-shell uber-notebook profiles: [{ id, name, folder, open, demo }].
+        // omarchy-shell grab-notebook profiles: [{ id, name, folder, open, demo }].
         function profiles(): string { return root.scoped(commands.agent, "profiles", [], function() { return apiItem.profileList() }) }
-        // omarchy-shell uber-notebook profile Business: another profile open (its name or id).
+        // omarchy-shell grab-notebook profile Business: another profile open (its name or id).
         function profile(which: string): string { return root.scoped(commands.agent, "profile", [which], function() { return apiItem.openProfile(which) }) }
         function addProfile(name: string, folder: string, open: string): string { return root.scoped(commands.agent, "addProfile", [name, folder, open], function() { return apiItem.addProfile(name, folder, open) }) }
         function renameProfile(which: string, name: string): string { return root.scoped(commands.agent, "renameProfile", [which, name], function() { return apiItem.renameProfile(which, name) }) }
@@ -895,7 +898,7 @@ Item {
         function backups(): string { return root.scoped(commands.agent, "backups", [], function() { return apiItem.backupList() }) }
         function restoreBackup(file: string, open: string): string { return root.scoped(commands.agent, "restoreBackup", [file, open], function() { return apiItem.restoreBackup(file, open) }) }
         function appVersion(): string { return root.scoped(commands.agent, "appVersion", [], function() { return apiItem.appVersion() }) }
-        // omarchy-shell uber-notebook skill: Grab Notebook's skill, for any AI.
+        // omarchy-shell grab-notebook skill: Grab Notebook's skill, for any AI.
         function skill(): string { return root.scoped(commands.agent, "skill", [], function() { return root.skillText() || JSON.stringify({ ok: false, error: "the skill couldn't be read" }) }) }
         function checkUpdate(): string { return root.scoped(commands.agent, "checkUpdate", [], function() { return apiItem.checkUpdate() }) }
         function releaseNotes(): string { return root.scoped(commands.agent, "releaseNotes", [], function() { return apiItem.releaseNotes() }) }
@@ -932,7 +935,7 @@ Item {
     Dates.setTwelveHour(twelveHour)
     try { ownManifest = JSON.parse(storeItem.readNow(pluginDir + "/manifest.json", 64 * 1024) || "null") } catch (e) { ownManifest = null }
     helperText = storeItem.readNow(storeItem.filesHelper, 512 * 1024) || ""
-    hyprText = storeItem.readNow(pluginDir + "/hypr/uber-notebook.lua", 256 * 1024) || ""
+    hyprText = storeItem.readNow(pluginDir + "/hypr/grab-notebook.lua", 256 * 1024) || ""
     scheduleRegister()
     if (launcherEntry) launcherTimer.start()
     if (skillLinks) skillTimer.restart()

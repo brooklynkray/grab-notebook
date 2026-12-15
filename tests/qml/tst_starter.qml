@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../app"
 import "../../Workspace.js" as Workspace
 
@@ -17,7 +17,7 @@ Item {
   FakeFiles { id: files }
   FakeService { id: service; user: ({ sounds: false }) }
   Theme { id: th }
-  UberNotebook.Workspace { id: ws; files: files; starter: "examples" }
+  GrabNotebook.Workspace { id: ws; files: files; starter: "examples" }
 
   DocView {
     id: view
@@ -122,10 +122,10 @@ Item {
       view.open(old)
       tryVerify(function() { return view.page && view.page.id === old }, 2000)
       view.markDirty()
-      files.rootPath = "/tmp/uber-notebook-other"
+      files.rootPath = "/tmp/grab-notebook-other"
       tryVerify(function() { return ws.ready && view.page !== null && view.page.title === "Welcome to Grab Notebook" && ws.index.pages[view.page.id] !== undefined }, 3000, "the new folder's examples, open")
-      verify(view.page.id !== titled("Reading list") || ws.folder === "/tmp/uber-notebook-other/Pages")
-      compare(Object.keys(files.disk).filter(function(p) { return p.indexOf("/tmp/uber-notebook-other/Pages/" + old) === 0 }).length, 0, "nothing of the old folder's written here")
+      verify(view.page.id !== titled("Reading list") || ws.folder === "/tmp/grab-notebook-other/Pages")
+      compare(Object.keys(files.disk).filter(function(p) { return p.indexOf("/tmp/grab-notebook-other/Pages/" + old) === 0 }).length, 0, "nothing of the old folder's written here")
       compare(ws.contacts.contacts.length, 4)
       // Back.
       files.rootPath = home

@@ -51,7 +51,7 @@ Item {
     // (And, while waiting, when voxtype's daemon started: Meeting.DAEMON_SCRIPT.)
     var script = "[ -x /usr/bin/voxtype ] || exit 0; echo voxtype; /usr/bin/voxtype config get meeting.enabled 2>/dev/null; "
       + (mt.waiting ? Meeting.DAEMON_SCRIPT + "; " : "") + "exit 0"
-    files.exec(["/usr/bin/bash", "-c", script, "uber-notebook-meetings"], function(ok, out) {
+    files.exec(["/usr/bin/bash", "-c", script, "grab-notebook-meetings"], function(ok, out) {
       var o = String(out || "")
       mt.available = /^voxtype$/m.test(o)
       mt.enabled = mt.available && /\btrue\b/.test(o)

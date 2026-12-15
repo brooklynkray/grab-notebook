@@ -7,7 +7,7 @@ import "../Agent.js" as Agent
 // you picked, the words you selected, or the line you're on; or a new page
 // (the switch at the top; with no page open, Ctrl+J, a new page only), at
 // the top of Pages or inside the page you're on. Omarchy's default coding
-// agent does it (whichever `omarchy default agent` chose), through Uber
+// agent does it (whichever `omarchy default agent` chose), through Grab
 // Notebook's commands, so what it changes shows up here as it goes.
 Pop {
   id: pop

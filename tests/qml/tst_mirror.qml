@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../.." as UberNotebook
+import "../.." as GrabNotebook
 import "../../Workspace.js" as Workspace
 import "../../Mirror.js" as Mirror
 
@@ -13,7 +13,7 @@ Item {
 
   FakeFiles { id: files }
   FakeStore { id: nbs }
-  UberNotebook.Workspace { id: ws; files: files }
+  GrabNotebook.Workspace { id: ws; files: files }
 
   // Store.qml as the copy uses it: the files (FakeFiles), and the notebooks (FakeStore).
   QtObject {
@@ -40,7 +40,7 @@ Item {
     function parseJson(text) { return files.parseJson(text) }
   }
 
-  UberNotebook.Mirror {
+  GrabNotebook.Mirror {
     id: mirror
     workspace: ws
     store: shim
@@ -92,7 +92,7 @@ Item {
       var list = copied()
       verify(list.indexOf("Pages/Getting started.md") >= 0, list.join(", "))
       verify(list.indexOf("Pages/Getting started/A page inside a page.md") >= 0, "a page's pages in its folder")
-      verify(list.indexOf(".uber-notebook-mirror.json") >= 0, "and what it wrote, listed")
+      verify(list.indexOf(".grab-notebook-mirror.json") >= 0, "and what it wrote, listed")
       var nb = list.filter(function(p) { return p.indexOf("Notebooks/Field Journal/001 ") === 0 })
       compare(nb.length, 1, "a notebook's pages, in order")
       verify(list.some(function(p) { return p.indexOf("Notebooks/Recipes/001 ") === 0 && /Shakshuka\.md$/.test(p) }))
@@ -100,7 +100,7 @@ Item {
       verify(top.indexOf("# ") === 0, "a page as Markdown")
       verify(top.indexOf("](Getting%20started/A%20page%20inside%20a%20page.md)") >= 0, "the page inside it, a link to its file")
       verify(text(list.filter(function(p) { return p.indexOf("Notebooks/Recipes/") === 0 })[0]).indexOf("**20 minutes**") >= 0, "a notebook page's formatting")
-      var man = JSON.parse(text(".uber-notebook-mirror.json"))
+      var man = JSON.parse(text(".grab-notebook-mirror.json"))
       compare(Object.keys(man.files).length, mirror.files)
     }
 
@@ -170,7 +170,7 @@ Item {
       compare(text("Pages/Mine.md"), "my own notes", "yours stays")
       compare(text("notes.txt"), "keep me")
       // A manifest that names files that aren't the copy's: never touched.
-      files.disk["/tmp/copy/.uber-notebook-mirror.json"] = JSON.stringify({ files: { "notes.txt": "x", "../escape.md": "y" } })
+      files.disk["/tmp/copy/.grab-notebook-mirror.json"] = JSON.stringify({ files: { "notes.txt": "x", "../escape.md": "y" } })
       mirror.manifest = null
       mirror.manifestFor = ""
       syncNow()
