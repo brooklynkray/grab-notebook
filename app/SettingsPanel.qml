@@ -45,7 +45,7 @@ Popup {
     { id: "appearance", label: "Appearance", icon: icons.palette || "", note: "Colors of your own over the Omarchy theme's, what the sidebar shows, and motion." },
     { id: "writing", label: "Writing", icon: icons.pen || "", note: "Checklists, exports, and a Markdown copy of your notes." },
     { id: "ai", label: "AI", icon: icons.agent || "", note: "Your agent, and the model and effort it works with." },
-    { id: "audio", label: "Audio", icon: icons.mic || "", note: "The microphone, dictation, and meetings." },
+    { id: "audio", label: "Audio", icon: icons.mic || "", note: "Reading aloud, the microphone, dictation, and meetings." },
     { id: "profiles", label: "Profiles", icon: icons.people || "", note: "Notes kept apart, each profile in a folder of its own." },
     { id: "backups", label: "Backups", icon: icons.archive || "", note: "Your profiles in one file each, to keep safe or move, and put back." },
     { id: "notifications", label: "Notifications", icon: icons.bell || "", note: "What reminders' and events' notifications show." },
