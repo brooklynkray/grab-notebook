@@ -1,8 +1,6 @@
 # Grab Notebook for Omarchy
 
-![Grab Notebook in 45 seconds: Pages and blocks, your agent on the page, paper notebooks, the calendar and habits, plain files](motion-graphics/uber-notebook-loop.gif)
-
-![Grab Notebook: Pages with Ctrl+J asking your agent, a paper notebook behind](screenshots/00-banner.png)
+![Grab Notebook's Home: the GRAB banner, Brooklyn's Notebook, your topics and the pages you were on last](screenshots/01-home.webp)
 
 Your notes, in your Omarchy shell. Press **Super+N**, or click the notebook in
 the top bar, and **Pages** opens: a workspace of pages made of blocks, the
@@ -74,95 +72,34 @@ shelf.
 
 ## Screenshots
 
-**The welcome screen**, and the demo's first page with an audio note:
+**Home**, the front page: your topics as cards, today at a glance, and the
+pages you were on last (shown above).
 
-![The welcome screen: a name and a folder for your first profile, or the demo, or a backup put back](screenshots/01-welcome-screen.webp)
+**A study hub**: a callout, columns side by side, to-dos and a mind map:
 
-![The demo's welcome page in Pages: the sidebar with projects, tags and pages, and an audio note with its words](screenshots/02-pages.webp)
+![A CEH v13 study hub page: an exam tip in a callout, this week's to-dos beside weak spots, and a mind map of the attack phases](screenshots/02-study-hub.webp)
 
-**Your agent, on the page**: Ctrl+J, and every agent it can ask:
+**A cheat sheet** with a table, a callout and a code block:
 
-![Ask your agent: what to do with this page, suggestions, and Claude with its model and effort](screenshots/03-ask-your-agent.webp)
+![An Nmap cheat sheet: a table of flags, a note about the Xmas scan, and a Bash code block](screenshots/03-nmap-cheat-sheet.webp)
 
-![The agent menu: Claude, Grok and Codex work here; Copilot, Gemini, OpenCode and others open in a terminal](screenshots/04-agent-choices.webp)
+**A project** with its status, due date, a board and its to-dos:
 
-**An audio note** as it records, and **This week**: the day's agenda, your top three, habits and what's due:
+![The Grab Notebook roadmap project: Active, due 31 Jan 2027, a board of ideas, doing and done, and to-dos](screenshots/04-project-board.webp)
 
-![An audio note recording under a page, with its waveform](screenshots/05-audio-note.webp)
+**A trip plan** with a cover, a numbered plan and a packing list:
 
-![This week: today's and tomorrow's events, the top three, habits to tick and to-dos due soon](screenshots/06-this-week.webp)
+![A Bangkok trip page: a cover, an important callout, a numbered plan and a packing checklist](screenshots/05-trip.webp)
 
-**The calendar**, by month and compact, and an event:
+**The calendar**, by month:
 
-![The calendar's month: weekly syncs, a dentist, run club and a trip across three days](screenshots/07-calendar-month.webp)
+![The calendar's month for December 2026: a week-long course, a study group, a mock exam, gym sessions and a flight](screenshots/06-calendar.webp)
 
-![The compact calendar: the month beside the days' events](screenshots/08-calendar-compact.webp)
+**Search** every page with Ctrl+P:
 
-![An event: its time, how it repeats, an alert, where, and notes for it](screenshots/11-event-editor.webp)
+![Searching every page for "scan": the study hub and the Nmap cheat sheet, with the words highlighted](screenshots/07-search.webp)
 
-**The Library**, everything on your pages, and **People**:
-
-![The Library: files, pictures, audio, sketches, people and emails from every page, with filters](screenshots/09-library.webp)
-
-![People: a person's contact details, birthday, notes and the pages they're on](screenshots/10-people.webp)
-
-**The `/` menu**, and **templates**:
-
-![The "/" menu: callout, divider, code, table, sketch, and planning blocks: agenda, event, habit](screenshots/12-slash-menu.webp)
-
-![Templates: your own, and Grab Notebook's planners, journal, habit tracker and to-do list](screenshots/13-templates.webp)
-
-**Settings**: general, and AI:
-
-![Settings, General: shortcuts, where quick notes go, the window and scrolling](screenshots/14-settings-general.webp)
-
-![Settings, AI: Claude, Grok and Codex side by side, the agents that open in a terminal, and each one's model and effort](screenshots/15-settings-ai.webp)
-
-**The shelf**, and a notebook **opening**:
-
-![The shelf: five notebooks, cover up](screenshots/shelf.png)
-
-![A leather notebook's cover swinging open](screenshots/opening.png)
-
-**Turning a page**, and **drawing** on one:
-
-![A page turning over the binding](screenshots/turning.png)
-
-![A circled word, an arrow and a highlighter stroke drawn on a page](screenshots/drawing.png)
-
-**Templates**, a **monthly planner** in the handwriting pen, and a **habit
-tracker**:
-
-![Every kind of page in miniature: planners, a habit tracker, a journal, lists, meeting and lecture notes and more](screenshots/templates.png)
-
-![A monthly planner on dotted paper: the month's calendar with circled dates, goals, and a line for each day](screenshots/planner.png)
-
-![A week of habits, each day's circle ticked by hand](screenshots/habits.png)
-
-**Pages**: blocks inside blocks, toggles, callouts, colors, code, and the
-`/` menu:
-
-![A page in Pages: a toggle heading with a callout and to-dos inside it, colored blocks, lists, a quote, code, a folded toggle and a link to a page](screenshots/pages.png)
-
-![The "/" menu: text, headings, lists, to-dos, toggles](screenshots/pages-slash.png)
-
-Code in its language's colors, and a new page's templates:
-
-![JavaScript, Python and YAML code blocks, each in its colors, on a dark page](screenshots/pages-code.png)
-
-![An empty page with "Start with a template" and a chip for each template](screenshots/pages-templates.png)
-
-**Papers and pens**:
-
-![Ruled, grid, dots, legal, graph, blank, night and theme papers, in different pens](screenshots/papers.png)
-
-**A new notebook**, a **quick note**, and **search**:
-
-![Choosing a new notebook's cover, binding, paper and pen](screenshots/new-notebook.png)
-
-![A quick note: a yellow sticky note over the desk](screenshots/quick-note.png)
-
-![Searching every page for "tram"](screenshots/search.png)
+*The screenshots show a showcase profile filled with sample pages.*
 
 ## Requirements
 
