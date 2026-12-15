@@ -1,0 +1,85 @@
+#!/bin/bash
+# grab-notebook-speak: Grab Notebook's read-aloud, offline.
+#
+#   grab-notebook-speak start <voice> <speed>   reads the text on its input; returns at once
+#   grab-notebook-speak stop                    stops reading
+#   grab-notebook-speak status                  "reading" or "idle"
+#   grab-notebook-speak voices                  "engine:<piper|espeak|spd|none>", then the
+#                                               Piper voices, one a line, the default first
+#
+# With Piper (https://github.com/rhasspy/piper) and voices in
+# ~/.local/share/piper-voices, a natural voice; else espeak-ng, else
+# speech-dispatcher's spd-say. <voice>: a Piper voice's name, or "" for the
+# default (the one `say --set-voice` chose, in ~/.config/say/voice, else the
+# first). <speed>: slower, normal or faster.
+set -u
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/grab-notebook-speak.pid"
+VOICES="${XDG_DATA_HOME:-$HOME/.local/share}/piper-voices"
+SAY_VOICE="${XDG_CONFIG_HOME:-$HOME/.config}/say/voice"
+export PATH="$HOME/.local/bin:$PATH"
+
+engine() {
+  if command -v piper >/dev/null && compgen -G "$VOICES/*.onnx" >/dev/null && command -v paplay >/dev/null; then echo piper
+  elif command -v espeak-ng >/dev/null; then echo espeak
+  elif command -v spd-say >/dev/null; then echo spd
+  else echo none; fi
+}
+
+voices() {
+  local d=""
+  [[ -r $SAY_VOICE ]] && d=$(head -c 200 "$SAY_VOICE" | tr -cd 'A-Za-z0-9_.-')
+  [[ -n $d && -f $VOICES/$d.onnx ]] && echo "$d"
+  for f in "$VOICES"/*.onnx; do
+    [[ -f $f ]] || continue
+    n=${f##*/}; n=${n%.onnx}
+    [[ $n == "$d" ]] || echo "$n"
+  done
+}
+
+running() {
+  [[ -f $PIDFILE ]] || return 1
+  local p; p=$(cat "$PIDFILE" 2>/dev/null)
+  [[ $p =~ ^[0-9]+$ ]] && kill -0 -- "-$p" 2>/dev/null
+}
+
+stop() {
+  if [[ -f $PIDFILE ]]; then
+    local p; p=$(cat "$PIDFILE" 2>/dev/null)
+    [[ $p =~ ^[0-9]+$ ]] && kill -- "-$p" 2>/dev/null
+    rm -f "$PIDFILE"
+  fi
+  command -v spd-say >/dev/null && [[ $(engine) == spd ]] && spd-say -C 2>/dev/null
+  return 0
+}
+
+case "${1:-}" in
+  status) running && echo reading || echo idle ;;
+  stop) stop; echo stopped ;;
+  voices) echo "engine:$(engine)"; [[ $(engine) == piper ]] && voices ;;
+  start)
+    voice=$(printf '%s' "${2:-}" | tr -cd 'A-Za-z0-9_.-')
+    speed=${3:-normal}
+    case $speed in slower) scale=1.25; wpm=140; spd=-30 ;; faster) scale=0.8; wpm=210; spd=30 ;; *) scale=1.0; wpm=175; spd=0 ;; esac
+    text=$(head -c 200000)
+    [[ -z ${text//[[:space:]]/} ]] && { echo "nothing"; exit 0; }
+    stop
+    tmp=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/grab-notebook-speak-XXXXXX") || exit 1
+    printf '%s' "$text" > "$tmp"
+    case $(engine) in
+      piper)
+        [[ -n $voice && -f $VOICES/$voice.onnx ]] || voice=$(voices | head -1)
+        model="$VOICES/$voice.onnx"
+        rate=$(python3 -I -S -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["audio"]["sample_rate"]))' "$model.json" 2>/dev/null || echo 22050)
+        setsid bash -c 'piper -m "$1" --length-scale "$2" --sentence-silence 0.3 --output-raw < "$3" 2>/dev/null | paplay --raw --format=s16le --rate="$4" --channels=1; rm -f "$3" "$5"' _ "$model" "$scale" "$tmp" "$rate" "$PIDFILE" >/dev/null 2>&1 < /dev/null &
+        ;;
+      espeak)
+        setsid bash -c 'espeak-ng -s "$1" -f "$2" 2>/dev/null; rm -f "$2" "$3"' _ "$wpm" "$tmp" "$PIDFILE" >/dev/null 2>&1 < /dev/null & ;;
+      spd)
+        setsid bash -c 'spd-say -w -r "$1" -- "$(cat "$2")" 2>/dev/null; rm -f "$2" "$3"' _ "$spd" "$tmp" "$PIDFILE" >/dev/null 2>&1 < /dev/null & ;;
+      *) rm -f "$tmp"; echo "none"; exit 0 ;;
+    esac
+    echo $! > "$PIDFILE"
+    echo started
+    ;;
+  *) sed -n '2,15p' "$0"; exit 2 ;;
+esac

@@ -392,6 +392,28 @@ A footnote's words are plain text: Markdown's marks in them (`*italics*`,
 `read` gives them back as `[^1]` with their words at the end; `blocks`, a
 block at a time, as `^[its words]`.
 
+## Flashcards (Quiz me)
+
+Quiz me (Ctrl+Shift+Q, a page's ⋯ menu) quizzes the user on a page and the
+pages inside it. Its cards are toggles: the question as the toggle's line,
+the answer inside it. Write flashcards that way, under a `## Flashcards`
+heading:
+
+```markdown
+## Flashcards
+
+<details><summary>Which Nmap flag runs a SYN scan?</summary>
+
+`-sS` (needs root; the default scan when run as root)
+
+</details>
+```
+
+A glossary table counts too: one whose second column's header says what the
+first means (`| Term | What it means | Example |`), each row a card. Keep
+questions short and answers exact; add to a page's flashcards rather than
+making a second set, and don't repeat a question it has.
+
 ## Tables
 
 A Markdown table is a table in Grab Notebook, its first row the header row. A
@@ -596,6 +618,14 @@ Grab Notebook starts again): just their words, or first where they are now
 when that's changed ("I'm on another page now: … (page id …)", the blocks or words
 they've picked since). If you need something from them to do it well (which
 city, which pages), ask in your answer and stop: they'll reply.
+
+## Private pages
+
+The user can make a page private (behind a PIN). Private pages, and the
+pages inside them, aren't there for you: commands don't list, find or read
+them, and one asked for by id answers that there's no such page. Don't try
+to reach them another way (their files included), and don't ask the user
+to unlock one for you.
 
 ## Rules
 

@@ -43,6 +43,24 @@ function suggestions(scope) {
   return ["Turn this into to-dos", "Summarize this page", "Continue writing", "Link related pages"]
 }
 
+// One-click asks (the row of buttons in Ask your agent): what's asked most
+// of a page or what's picked on it, each a full request so it comes out the
+// same way every time. [{ id, label, request }]; none for a new page.
+function quickActions(scope) {
+  if (scope === "new") return []
+  var what = scope === "words" ? "the words I selected" : scope === "blocks" ? "the blocks I picked" : "this page"
+  var after = scope === "page" || scope === "line" ? "at the end of the page" : "right after them"
+  return [
+    { id: "organise", label: "\ud83e\uddf9 Organise", request: "Organise " + what + " (it's a brain dump) into clear notes: headings, short paragraphs, bullet points, and to-dos for anything I need to do. Keep every fact I wrote, fix spelling and grammar, don't add anything I didn't say, and put the organised version in place of the messy text." },
+    { id: "mindmap", label: "\ud83e\udde0 Mind map", request: "Make a mind map of " + what + " as a mindmap block, a few words an idea, with its main branches coloured. Put it " + after + "." },
+    { id: "diagram", label: "\ud83d\udcca Diagram", request: "Make a diagram of " + what + " as a Mermaid flowchart: the steps, decisions or how the parts connect, with icons where they help and a few colours that mean something. Put it " + after + "." },
+    { id: "glossary", label: "\ud83d\udcd6 Glossary", request: "Pull the key terms out of " + what + " and make a glossary: a table with Term, What it means (plain English) and Example, A to Z, under a \"## Glossary\" heading " + after + ". If the page has a glossary already, add to it instead of making a second one." },
+    { id: "flashcards", label: "\u2753 Flashcards", request: "Make 10 to 15 exam-style flashcards from " + what + ": each one a toggle with the question as its line and the answer inside it (short, exact, with the command or flag where there is one). Put them under a \"## Flashcards\" heading " + after + "; if there's one already, add new questions to it, not ones it has. Only facts that are right: check anything you're unsure of. Then tell me I can press Quiz me (in the page's \u22ef menu) to test myself." },
+    { id: "keypoints", label: "\u2b50 Key points", request: "Write the key points of " + what + " as a short [!SUMMARY] callout of 3 to 6 bullets, at the top of the page (or right before what I picked)." },
+    { id: "explain", label: "\ud83d\udca1 Explain simply", request: "Explain " + what + " in plain, simple English, as if to a friend who's new to it, with one everyday example. Put it in a [!TIP] callout " + after + "." }
+  ]
+}
+
 var MAX_REQUEST = 4000
 var MAX_WORDS = 1500
 // What's said again of a conversation that can't be picked up: its last

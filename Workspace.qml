@@ -443,6 +443,14 @@ Item {
     touched()
   }
 
+  // A page made private (with the pages in it), or not.
+  function setPrivate(id, on) {
+    var e = index.pages[id]
+    if (!e || e.private === !!on) return
+    e.private = !!on
+    touched()
+  }
+
   // ---- tags -------------------------------------------------------------------------------
 
   // Every tag (not the trash's): [{ name, label, pages, blocks }].
@@ -1498,8 +1506,10 @@ Item {
         if (gen !== ws.generation || files.switching === true) { done([]); return }
         var results = []
         pages.forEach(function(p) {
-          var score = Workspace.score(p.title || "Untitled", p.text, query)
-          if (score > 0) results.push({ id: p.id, title: p.title, icon: p.icon, snippet: Workspace.snippet(p.text.slice((p.title || "").length), query), score: score, modified: p.modified })
+          // (A private page: found by its title, never by what's on it.)
+          var hidden = Workspace.isPrivate(ws.index, p.id)
+          var score = Workspace.score(p.title || "Untitled", hidden ? (p.title || "") : p.text, query)
+          if (score > 0) results.push({ id: p.id, title: p.title, icon: p.icon, snippet: hidden ? "\ud83d\udd12 Private" : Workspace.snippet(p.text.slice((p.title || "").length), query), score: score, modified: p.modified })
         })
         results.sort(function(a, b) { return b.score - a.score || (a.modified < b.modified ? 1 : -1) })
         done(results.slice(0, 50))

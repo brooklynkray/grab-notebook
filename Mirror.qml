@@ -211,9 +211,9 @@ Item {
   // Every page of Pages not in the trash: those changed since they were last
   // read, read again. done({ id: page }).
   function readPages(done) {
-    var ix = workspace.index
+    var ix = Workspace.withoutPrivate(workspace.index)
     var root = notesRoot
-    // (Not the templates: they're no one's notes.)
+    // (Not the templates: they're no one's notes. Not the private pages.)
     var ids = Object.keys(ix.pages).filter(function(id) { return !Workspace.inTrash(ix, id) && !Workspace.inTemplates(ix, id) })
     var need = ids.filter(function(id) { var c = pageCache[id]; return !c || c.modified !== ix.pages[id].modified || workspace.written[id] })
     workspace.readPages(need, function(list) {
@@ -255,7 +255,7 @@ Item {
 
   // The files the copy should have: { path: text }, and the notebooks' folders.
   function build(existing, pages, notebooks) {
-    var ix = workspace.index
+    var ix = Workspace.withoutPrivate(workspace.index)
     var man = manifest || {}
     var paths = Mirror.claim(Mirror.pagePaths(ix), man, existing)
     var desired = {}

@@ -245,6 +245,25 @@ Pop {
       }
     }
 
+    // One click: what's asked most (Agent.quickActions), sent at once.
+    Flow {
+      objectName: "quickActions"
+      visible: pop.mode === "here" && quickRepeater.count > 0
+      width: parent.width
+      spacing: 6
+      Repeater {
+        id: quickRepeater
+        model: Agent.quickActions(pop.mode === "new" ? "new" : pop.ask.scope)
+        delegate: Chip {
+          required property var modelData
+          objectName: "quick_" + modelData.id
+          theme: pop.theme
+          text: modelData.label
+          onClicked: pop.send(modelData.request)
+        }
+      }
+    }
+
     Column {
       width: parent.width
       spacing: 2

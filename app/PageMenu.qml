@@ -88,9 +88,18 @@ Pop {
     Rectangle { width: parent.width; height: 1; color: menu.theme.line }
 
     Switch { text: "Lock the page"; checked: menu.format.locked === true; onToggled: function(on) { menu.view.setFormat("locked", on) } }
+    Switch {
+      objectName: "privateSwitch"
+      text: "Private (PIN)"
+      checked: { var r = menu.view && menu.view.workspace ? menu.view.workspace.revision : 0; return !!(menu.view && menu.view.page && menu.view.workspace && menu.view.workspace.index.pages[menu.view.page.id] && menu.view.workspace.index.pages[menu.view.page.id].private) }
+      onToggled: function(on) { menu.close(); menu.view.setPagePrivate(menu.view.page.id, on) }
+    }
     Rectangle { width: parent.width; height: 1; color: menu.theme.line }
     MenuRow { width: parent.width; theme: menu.theme; icon: menu.view && menu.view.favorite ? menu.theme.icons.star : menu.theme.icons.starOutline; text: menu.view && menu.view.favorite ? "Out of Favorites" : "Add to Favorites"; onClicked: { menu.close(); menu.view.toggleFavorite(menu.view.page.id) } }
     MenuRow { width: parent.width; theme: menu.theme; icon: menu.theme.icons.agent; text: "Ask agent about this page"; hint: "Ctrl+J"; onClicked: { menu.close(); menu.view.openAgent("page") } }
+    MenuRow { objectName: "quizMe"; width: parent.width; theme: menu.theme; icon: menu.theme.icons.school; text: "Quiz me"; hint: "Ctrl+Shift+Q"; onClicked: { menu.close(); menu.view.openQuiz() } }
+    MenuRow { objectName: "readAloud"; width: parent.width; theme: menu.theme; icon: menu.theme.icons.volume; text: "Read aloud"; hint: "Ctrl+Shift+L"; onClicked: { menu.close(); menu.view.readAloud() } }
+    MenuRow { objectName: "talkItIn"; width: parent.width; theme: menu.theme; icon: menu.theme.icons.transcript; text: "Talk it in"; hint: "Ctrl+Shift+T"; active: menu.view && !menu.view.locked; onClicked: { menu.close(); menu.view.talkItIn() } }
     MenuRow { width: parent.width; theme: menu.theme; icon: menu.theme.icons.history; text: "Page history"; onClicked: { menu.close(); menu.view.openHistory() } }
     MenuRow {
       objectName: "makeProject"

@@ -80,7 +80,7 @@ Popup {
 
   Overlay.modal: Rectangle { color: Qt.rgba(0, 0, 0, panel.theme && panel.theme.dark ? 0.5 : 0.3) }
 
-  onClosed: if (testing) recorder.cancel()
+  onClosed: { if (testing) recorder.cancel(); if (settingsSpeaker.reading) settingsSpeaker.stop() }
   // (The Markdown copy's folder is the open profile's: filled again when
   // another opens while Settings is open, and never saved into another
   // than the one it was filled for.)
@@ -97,6 +97,7 @@ Popup {
   }
   onOpened: {
     heard = ""
+    settingsSpeaker.loadVoices()
     if (recorder) recorder.listSources()
     toggleField.text = s.shortcut || ""
     quickField.text = s.quickShortcut || ""
@@ -1169,6 +1170,60 @@ Popup {
         }
 
         // ======== Audio ========
+
+        Group {
+          visible: panel.section === "audio"
+          title: "Read aloud"
+          note: settingsSpeaker.engine === "piper" ? "Ctrl+Shift+L reads the words you selected, or the page; Quiz me reads a card with R. Offline, with Piper's voices in ~/.local/share/piper-voices."
+            : settingsSpeaker.engine === "none" ? "Read aloud needs a voice: Piper (with a voice in ~/.local/share/piper-voices) or espeak-ng."
+            : "Ctrl+Shift+L reads the words you selected, or the page. With Piper and its voices it reads in a natural voice."
+          Line {
+            visible: settingsSpeaker.voices.length > 0
+            label: "Voice"
+            note: "Default is the voice you chose for Super+R (say --set-voice), if you did."
+            Flow {
+              width: Math.min(440, panel.width * 0.5)
+              spacing: 6
+              layoutDirection: Qt.RightToLeft
+              Repeater {
+                model: [""].concat(settingsSpeaker.voices)
+                delegate: Chip {
+                  required property var modelData
+                  objectName: "readVoice_" + (modelData || "default")
+                  theme: panel.theme
+                  text: modelData ? settingsSpeaker.voiceLabel(modelData) : "Default"
+                  checked: (panel.s.readVoice || "") === modelData
+                  onClicked: panel.set("readVoice", modelData)
+                }
+              }
+            }
+          }
+          Line {
+            label: "Speed"
+            Choice {
+              prefix: "readSpeed_"
+              options: [{ label: "Slower", value: "slower" }, { label: "Normal", value: "normal" }, { label: "Faster", value: "faster" }]
+              value: panel.s.readSpeed || "normal"
+              onPicked: function(v) { panel.set("readSpeed", v) }
+            }
+          }
+          Line {
+            label: "Hear it"
+            TextButton {
+              objectName: "readTry"
+              theme: panel.theme
+              icon: settingsSpeaker.reading ? panel.theme.icons.pause : panel.theme.icons.play
+              text: settingsSpeaker.reading ? "Stop" : "Try it"
+              onClicked: settingsSpeaker.toggle("This is how Grab Notebook reads your notes aloud.")
+            }
+          }
+        }
+        Speaker {
+          id: settingsSpeaker
+          visible: false
+          files: panel.service && panel.service.store ? panel.service.store : null
+          settings: panel.s
+        }
 
         Group {
           visible: panel.section === "audio"

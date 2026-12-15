@@ -147,6 +147,21 @@ var SECTIONS = [
       "Needs a page open that isn't locked. Needs ffmpeg and voxtype. In a notebook, Ctrl+Shift+D means Draw instead."
      ],
      [
+      "Ctrl+Shift+T",
+      "Talk it in: say what's on your mind, press it again, and your agent organises it into notes on a line of its own",
+      "Needs a page open that isn't locked or private, voxtype, and an agent (Claude Code, Grok or Codex). Pages only."
+     ],
+     [
+      "Ctrl+Shift+L",
+      "Read aloud: the words you selected, or the whole page. Press it again to stop",
+      "Uses Piper's voices when they're installed (Settings, General, Read aloud), else espeak-ng. Pages only."
+     ],
+     [
+      "Ctrl+Shift+Q",
+      "Quiz me: flashcards from this page and the pages inside it (toggles, and glossary tables)",
+      "In the quiz: Space shows the answer, 1 or \u2190 you missed it, 2 or \u2192 you got it, R reads it aloud. Pages only."
+     ],
+     [
       "Ctrl+Shift+R",
       "Record an audio note where you are. Press it again to stop",
       "Needs a page open that isn't locked. Needs ffmpeg. Pages only."

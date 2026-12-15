@@ -1240,6 +1240,30 @@ FocusScope {
   // Words said (dictation), written where you are: at the cursor in the
   // block you're in (a space before them when they need one), or on a new
   // line at the end of the page.
+  // Talk it in: what you said, on a line of its own after where you are
+  // (or in place of the empty line you're on, or at the end): its uid, or "".
+  function addSaid(text) {
+    if (readOnly) return ""
+    var words = String(text || "").replace(/\s+/g, " ").trim()
+    if (!words) return ""
+    var index = indexOf(focusUid)
+    var r = index >= 0 ? blocksModel.get(index) : null
+    var at = blocksModel.count
+    var indent = 0
+    beginOp()
+    if (r && Blocks.isText(r.type) && Html.plainText(htmls[r.uid] || "") === "" && !(items[r.uid] && items[r.uid].edit.length > 0)) {
+      at = index
+      indent = r.indent
+      removeAt(index)
+    } else if (r) {
+      at = subtreeEnd(index) + 1
+      indent = r.indent
+    }
+    var made = insertBlock(at, { type: "p", indent: indent }, Html.escapeText(words))
+    endOp()
+    return made
+  }
+
   function dictated(text) {
     if (readOnly) return false
     var words = String(text || "").replace(/\s+/g, " ").trim()

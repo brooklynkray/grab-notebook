@@ -8,6 +8,9 @@ import "../Import.js" as Import
 import "../Html.js" as Html
 import "../Templates.js" as Templates
 import "../Agent.js" as Agent
+import "../Quiz.js" as Quiz
+import "../Kits.js" as Kits
+import "../Private.js" as Private
 import "../Permissions.js" as Permissions
 import "../Colors.js" as Colors
 import "../Tags.js" as Tags
@@ -1527,6 +1530,7 @@ FocusScope {
   }
   function openAgent(scope, uids) {
     if (!workspace || !workspace.ready) return
+    if (privateRefused()) return
     if (agentStillEnding()) return
     // (One at a time: while it works, its panel.)
     if (agentRun) { agentPanel.visible = true; if (agentTalk && page && agentTalk.owner !== page.id) toast(Agent.name(agentTalk.agent) + " is still working on what you asked before"); return }
@@ -1574,6 +1578,7 @@ FocusScope {
   // shorter name for a long one).
   function askAgentWith(agent, request, ctx, label, terminal) {
     if (!page || !workspace) return
+    if (privateRefused()) return
     var here = !terminal && Agent.runsHere(agent) && typeof workspace.files.stream === "function"
     if (here && agentStillEnding()) return
     if (here && agentRun) { agentPanel.visible = true; toast(Agent.name(agent) + " is still working on what you asked before"); return }
@@ -2449,6 +2454,157 @@ FocusScope {
     if (problem) toast(problem)
   }
 
+  // Talk it in (Ctrl+Shift+T, or the sparkle by the microphone): you say it,
+  // it's written on a line of its own, and your agent organises it there.
+  property bool talking: false
+  readonly property string talkRequest: "This is what I just said out loud (dictated, so expect missing punctuation and the odd misheard word). Organise it into clear notes in place of the line I picked: headings if it needs them, short paragraphs, bullet points, and to-dos for anything I need to do. Fix spelling and obvious mishearings, keep every fact I said, and don't add anything I didn't say. If what I said asks for something (a mind map, a diagram, a list, flashcards), make that too."
+  function talkItIn() {
+    if (!recorder) { toast("Talk it in isn't here: Grab Notebook runs without the shell"); return }
+    if (dictating) { if (recorder.phase === "recording") recorder.stop(); return }
+    if (!page || locked || tagShown !== "") { toast(locked ? "This page is locked: unlock it to talk into it" : "Open a page to talk into it"); return }
+    if (switching) { toast(switchingText); return }
+    if (agentRun) { agentPanel.visible = true; toast("Your agent is still working on what you asked before"); return }
+    if (privateRefused()) return
+    var gen = workspace.generation
+    var pid = page.id
+    talking = true
+    var problem = recorder.start("dictation", "page", "", function(ok, r) {
+      view.talking = false
+      if (!ok) { if (!r.canceled) view.toast(r.problem || "Nothing was written down"); return }
+      var here = view.workspace && gen === view.workspace.generation && !view.switching && view.page && view.page.id === pid && !view.locked && view.tagShown === ""
+      var made = here ? editor.addSaid(r.text) : ""
+      if (!made) { view.workspace.files.copyText(r.text); view.toast("Copied what you said: paste it where you want it"); return }
+      view.commit()
+      view.workspace.files.defaultAgent(function(name) {
+        if (!view.page || view.page.id !== pid) return
+        if (!name) { view.openAgentBox("blocks", [made]); return }
+        view.askAgentWith(name, view.talkRequest, { scope: "blocks", blocks: [made], words: "", line: "" }, "Talk it in: organise what I said", false)
+      })
+    })
+    if (problem) { talking = false; toast(problem) }
+  }
+
+  // Read aloud (Ctrl+Shift+L, the speaker at the top): the words you
+  // selected, else the page, in your voice (Settings: Read aloud).
+  function readAloud() {
+    if (speaker.reading) { speaker.stop(); return }
+    if (!page) { toast("Open a page to read it aloud"); return }
+    var item = editor.focusUid ? editor.items[editor.focusUid] : null
+    var words = item && item.isText ? String(item.edit.selectedText || "").replace(/[\u2028\u2029]/g, "\n") : ""
+    if (words.trim()) { speaker.speak(words); return }
+    commit()
+    var p = workspace.readPageNow(page.id) || page
+    var text = [Workspace.cleanTitle(titleEdit.text) || p.title || ""].concat((p.content || []).map(function(id) { return Quiz.textOf(p, id, 0) }))
+      .filter(function(t) { return t }).join("\n\n")
+    speaker.speak(text)
+  }
+
+  // ---- private pages ------------------------------------------------------------------------
+
+  // Unlocked with your PIN (till 10 minutes go by, or the window closes).
+  property bool privateOpen: false
+  // The page being made private while its PIN is chosen, or "".
+  property string pinFor: ""
+  readonly property bool pagePrivate: { var r = workspace ? workspace.revision : 0; return page !== null && workspace !== null && !!workspace.index.pages[page.id] && Workspace.isPrivate(workspace.index, page.id) }
+  readonly property bool gateShown: pinFor !== "" || (pagePrivate && !privateOpen && tagShown === "")
+  function lockPrivate() {
+    privateOpen = false
+    relock.stop()
+    if (pagePrivate && speaker.reading) speaker.stop()
+  }
+  function setPagePrivate(id, on) {
+    if (!workspace || !workspace.index.pages[id]) return
+    if (!on) { workspace.setPrivate(id, false); toast("Not private any more"); return }
+    if (agentRun) { toast("Your agent is still working: make it private once it's done"); return }
+    if (Private.hasLock(settings.privatePin)) {
+      commit()
+      workspace.setPrivate(id, true)
+      privateOpen = true
+      relock.restart()
+      toast("Private: behind your PIN, and kept from agents and commands")
+      return
+    }
+    pinFor = id
+  }
+  // (Kept open while you're on a private page.)
+  onPageChanged: if (pagePrivate && privateOpen) relock.restart()
+  Timer { id: relock; interval: Private.RELOCK_MS; onTriggered: view.lockPrivate() }
+  function privateRefused() {
+    if (!pagePrivate) return false
+    toast("This page is private: agents never read it")
+    return true
+  }
+
+  // ---- Home's kits: a course, the job tracker -------------------------------------------------
+
+  function kitBlocks(markdown) {
+    var got = Import.fromMarkdown(markdown, {
+      wiki: function(name) { return Workspace.pageNamed(workspace.index, name) },
+      contact: function() { return "" },
+      event: function() { return false }
+    }, { columns: true })
+    return got.blocks || []
+  }
+
+  // A course (Home's New course): "<name> Hub" at the top of Pages, with its
+  // Course Inbox, Study Notes, Glossary and Flashcards inside, and open.
+  function newCourse(name) {
+    if (!workspace || !workspace.ready) return
+    commit()
+    var pages = Kits.course(name)
+    var ids = {}
+    pages.forEach(function(p) { ids[p.key] = Workspace.uuid4() })
+    pages.forEach(function(p) {
+      var blocks = kitBlocks(p.markdown)
+      if (p.key === "hub") blocks = blocks.concat(pages.filter(function(c) { return c.parent === "hub" }).map(function(c) { return { type: "page", uid: ids[c.key], indent: 0 } }))
+      workspace.createPage({ id: ids[p.key], parent: p.parent ? ids[p.parent] : "", title: p.title, icon: p.icon, blocks: blocks.concat([{ type: "p", html: "", indent: 0 }]) })
+    })
+    open(ids.hub)
+    toast(pages[0].title + " is ready, with its inbox, notes, glossary and flashcards inside")
+  }
+
+  // The job tracker: the page called that (not the trash's), or "".
+  function jobTrackerId() {
+    var r = workspace ? workspace.revision : 0
+    return workspace ? Workspace.pageNamed(workspace.index, "Job Tracker") : ""
+  }
+  // Opened, or made: in the topic about jobs (at the top of it), its pages
+  // on the board as Applied; else at the top of Pages.
+  function openJobTracker() {
+    if (!workspace || !workspace.ready) return
+    var have = jobTrackerId()
+    if (have) { open(have); return }
+    commit()
+    var ix = workspace.index
+    var topic = ""
+    for (var id in ix.pages) {
+      var e = ix.pages[id]
+      if (!e.parent && !e.trashed && !e.template && !e.archived && /\bjobs?\b|applications?|career/i.test(e.title || "")) { topic = id; break }
+    }
+    var apps = topic ? (ix.pages[topic].children || []).filter(function(k) { var c = ix.pages[k]; return c && !c.trashed && !c.archived }).map(function(k) { return ix.pages[k].title || "" }) : []
+    var page = workspace.createPage({ parent: topic, at: 0, title: "Job Tracker", icon: "\ud83d\udcbc", blocks: kitBlocks(Kits.jobTracker(apps)).concat([{ type: "p", html: "", indent: 0 }]) })
+    if (!page) return
+    if (topic) {
+      var parent = workspace.readPageNow(topic)
+      if (parent) {
+        Workspace.appendBlocks(parent, [{ type: "page", uid: page.id, indent: 0 }])
+        parent.modified = new Date().toISOString()
+        workspace.savePage(parent)
+        workspace.pageChanged(topic)
+      }
+    }
+    open(page.id)
+    toast(apps.length ? "Your job tracker: " + apps.length + " applications from \u201c" + ix.pages[topic].title + "\u201d are under Applied. Drag each along as it moves on" : "Your job tracker is ready: add a card for each application")
+  }
+
+  // Quiz me (Ctrl+Shift+Q, the page's ⋯ menu): this page's flashcards and
+  // those of the pages inside it.
+  function openQuiz() {
+    if (!page || !workspace) { toast("Open a page to quiz yourself on it"); return }
+    commit()
+    quizPanel.openFor(page.id)
+  }
+
   // ---- meetings (voxtype's meeting mode) ------------------------------------------------------
 
   readonly property var meetings: service && service.meetings ? service.meetings : null
@@ -3115,6 +3271,23 @@ FocusScope {
           checked: view.dictating
           tip: view.dictating ? "Done dictating  Ctrl+Shift+D" : view.recorder && view.recorder.checked && !view.recorder.canTranscribe ? "Dictation needs voxtype (Omarchy's dictation)" : "Dictate: say it, and it's written where you are  Ctrl+Shift+D"
           onClicked: view.dictate()
+        }
+        IconButton {
+          objectName: "talkButton"
+          visible: view.page !== null && view.tagShown === "" && view.recorder !== null
+          theme: view.theme; icon: view.theme.icons.transcript; size: 30; iconSize: 16
+          tint: view.talking && view.dictating ? (view.theme.dark ? "#ff6b6b" : "#e5484d") : view.theme.text
+          checked: view.talking && view.dictating
+          tip: view.talking && view.dictating ? "Done: organise what I said  Ctrl+Shift+T" : "Talk it in: say it, and your agent organises it into notes  Ctrl+Shift+T"
+          onClicked: view.talkItIn()
+        }
+        IconButton {
+          objectName: "readAloudButton"
+          visible: view.page !== null && view.tagShown === "" && speaker.usable
+          theme: view.theme; icon: view.theme.icons.volume; size: 30; iconSize: 16
+          checked: speaker.reading
+          tip: speaker.reading ? "Stop reading  Ctrl+Shift+L" : "Read aloud: the words you selected, or the page  Ctrl+Shift+L"
+          onClicked: view.readAloud()
         }
         IconButton { visible: view.tagShown === "" && !view.calendarShown && !view.libraryShown && !view.peopleShown && !view.templatesShown && !view.homeShown; theme: view.theme; icon: view.theme.icons.search; size: 30; iconSize: 16; tip: "Find on this page  Ctrl+F"; checked: findBar.shown; onClicked: findBar.toggle() }
         IconButton {
@@ -3890,7 +4063,7 @@ FocusScope {
       readonly property bool elsewhere: view.recorder !== null && view.recorder.busy && view.recorder.kind === "audio"
         && !(view.page && editor.indexOf(view.recorder.owner) >= 0)
       visible: view.dictating || elsewhere
-      label: view.dictating ? "Listening" : "Recording an audio note"
+      label: view.dictating ? (view.talking ? "Listening: I'll organise it when you stop" : "Listening") : "Recording an audio note"
       listening: view.recorder !== null && view.recorder.phase === "recording"
       busyText: view.recorder && view.recorder.phase === "transcribing" ? "Writing it down\u2026" : "Saving\u2026"
       seconds: view.recorder ? view.recorder.elapsed : 0
@@ -4205,6 +4378,53 @@ FocusScope {
     parent: view
     onRestoreRequested: function(page, label) { view.restoreVersion(page, label) }
   }
+
+  PrivateGate {
+    id: privateGate
+    objectName: "privateGate"
+    z: 7
+    parent: homeView.parent
+    anchors.top: topBar.bottom
+    anchors.bottom: parent ? parent.bottom : undefined
+    width: parent ? parent.width : 0
+    visible: view.gateShown
+    theme: view.theme
+    mode: view.pinFor !== "" ? "create" : "unlock"
+    lock: view.settings.privatePin || ""
+    onVisibleChanged: if (visible) reset()
+    onModeChanged: if (visible) reset()
+    onUnlocked: { view.privateOpen = true; relock.restart() }
+    onCreated: function(made) {
+      var id = view.pinFor
+      view.pinFor = ""
+      if (view.service) view.service.setSetting("privatePin", made)
+      view.commit()
+      view.workspace.setPrivate(id, true)
+      view.privateOpen = true
+      relock.restart()
+      view.toast("Private: behind your PIN, and kept from agents and commands")
+    }
+    onCanceled: { if (view.pinFor !== "") view.pinFor = ""; else view.openHome() }
+  }
+  readonly property alias privateGate: privateGate
+
+  Speaker {
+    id: speaker
+    files: view.workspace ? view.workspace.files : null
+    settings: view.settings
+    onProblem: function(text) { view.toast(text) }
+  }
+
+  QuizPanel {
+    id: quizPanel
+    theme: view.theme
+    workspace: view.workspace
+    view: view
+    speaker: speaker
+    parent: view
+  }
+  readonly property alias quizPanel: quizPanel
+  readonly property alias speaker: speaker
 
   // A table's row or column menu (its handle).
   TableMenu {
@@ -5032,6 +5252,9 @@ FocusScope {
     if (ctrl && !shift && !alt && e.key === Qt.Key_F) { findBar.open(); return true }
     if (ctrl && !shift && !alt && e.key === Qt.Key_J) { openAgent("auto"); return true }
     if (ctrl && shift && !alt && e.key === Qt.Key_D) { dictate(); return true }
+    if (ctrl && shift && !alt && e.key === Qt.Key_T) { talkItIn(); return true }
+    if (ctrl && shift && !alt && e.key === Qt.Key_L) { readAloud(); return true }
+    if (ctrl && shift && !alt && e.key === Qt.Key_Q) { openQuiz(); return true }
     if (ctrl && shift && !alt && e.key === Qt.Key_R) { newAudioNote(); return true }
     if (ctrl && shift && !alt && e.key === Qt.Key_C) { openCalendar("", false); return true }
     // Undo and redo on the page shown, with the keyboard on the page itself.

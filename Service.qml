@@ -90,7 +90,7 @@ Item {
   // manifest.json says): the version, and the homepage updates are asked of.
   property var ownManifest: null
   readonly property var about: manifest && manifest.version ? manifest : ownManifest
-  readonly property string version: about && about.version ? about.version : "1.1.2"
+  readonly property string version: about && about.version ? about.version : "1.2.0"
 
   // ---- settings ----------------------------------------------------------------------
   //
@@ -799,6 +799,7 @@ Item {
         function set(key: string, value: string): string {
           if (commands.agent) return "not for the panel's agent: Grab Notebook's settings are yours"
           if (!root.defaults || !Object.prototype.hasOwnProperty.call(root.defaults, key)) return "unknown setting"
+          if (key === "privatePin") return "private pages' PIN is set in Grab Notebook's window, not by a command"
           // (The open profile's folder, or another profile opened: as
           // Settings does them, Profiles.qml.)
           var said = key === "folder" || key === "profile" || key === "profiles" ? profilesItem.setByCommand(key, value) : null

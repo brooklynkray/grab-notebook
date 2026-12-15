@@ -157,6 +157,7 @@ Item {
     onVisibleChanged: {
       if (!visible) {
         root.saveNow()
+        if (content.item && content.item.docView && typeof content.item.docView.lockPrivate === "function") content.item.docView.lockPrivate()
         if (root.service && typeof root.service.windowClosed === "function") root.service.windowClosed()
         if (!root.closingFromHost && root.shell && typeof root.shell.hide === "function") root.shell.hide(root.pluginId)
       }

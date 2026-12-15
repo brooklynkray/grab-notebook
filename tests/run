@@ -60,6 +60,9 @@ node tests/export.test.cjs
 node tests/markdownview.test.cjs
 node tests/overlays.test.cjs
 node tests/help.test.cjs
+node tests/quiz.test.cjs
+node tests/kits.test.cjs
+node tests/private.test.cjs
 lua tests/hypr.test.lua
 
 # Running programs (Run.qml, Stream.qml) for real, in a Quickshell started

@@ -1,5 +1,8 @@
 import QtQuick
 import QtQuick.Controls
+import "../Kits.js" as Kits
+import "../Calendar.js" as Calendar
+import "../Workspace.js" as Workspace
 
 // Grab Notebook's front page (the sidebar's Home): the name at the top, your
 // topics (the pages at the top of the tree) as cards to click into, a card
@@ -27,6 +30,16 @@ Item {
   }
 
   function plain(e) { return e && !e.trashed && !e.template && !e.archived && !e.synced }
+
+  // Coming up: the next exams, courses, interviews and deadlines (Kits.js).
+  readonly property var upcoming: {
+    var r = workspace ? workspace.revision + workspace.calendarRevision : 0
+    if (!workspace || !workspace.ready) return []
+    var now = new Date(nowMs)
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    var occ = Calendar.occurrences(workspace.calendar, start, new Date(start.getTime() + 120 * 86400000))
+    return Kits.comingUp(occ, Workspace.projectList(workspace.index, now), now, 4)
+  }
 
   // A page's pages, those shown (not in the trash, the archive, the templates).
   function kids(ix, id) {
@@ -234,6 +247,122 @@ Item {
         }
       }
 
+      // ---- coming up: days to go -------------------------------------------------------------
+      Column {
+        objectName: "homeComingUp"
+        width: parent.width
+        spacing: 12
+        Text {
+          textFormat: Text.PlainText
+          text: "Coming up"
+          font.family: home.theme.uiFont
+          font.pixelSize: 15
+          font.weight: Font.DemiBold
+          color: home.theme.muted
+        }
+        Row {
+          id: upRow
+          visible: home.upcoming.length > 0
+          width: parent.width
+          spacing: 14
+          readonly property real cardW: (width - spacing * (Math.max(1, home.upcoming.length) - 1)) / Math.max(1, home.upcoming.length)
+          Repeater {
+            model: home.upcoming
+            Rectangle {
+              id: upCard
+              required property var modelData
+              width: Math.min(upRow.cardW, 320)
+              height: 92
+              radius: 14
+              readonly property color tint: modelData.days <= 3 ? "#f7768e" : modelData.days <= 14 ? "#e0af68" : home.theme.accent
+              color: upHover.hovered ? Qt.alpha(tint, 0.2) : Qt.alpha(tint, 0.1)
+              border.width: 1
+              border.color: Qt.alpha(tint, 0.45)
+              HoverHandler { id: upHover; cursorShape: Qt.PointingHandCursor }
+              TapHandler { onTapped: upCard.modelData.kind === "due" ? home.view.open(upCard.modelData.id) : home.view.openCalendar(Calendar.dayIso(upCard.modelData.date), false) }
+              Row {
+                anchors.fill: parent
+                anchors.margins: 14
+                spacing: 14
+                Column {
+                  anchors.verticalCenter: parent.verticalCenter
+                  width: 58
+                  Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    textFormat: Text.PlainText
+                    text: upCard.modelData.days <= 0 ? "!" : String(upCard.modelData.days)
+                    font.family: home.theme.uiFont
+                    font.pixelSize: 34
+                    font.weight: Font.Bold
+                    color: upCard.tint
+                  }
+                  Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    textFormat: Text.PlainText
+                    text: upCard.modelData.days <= 0 ? "today" : upCard.modelData.days === 1 ? "day" : "days"
+                    font.family: home.theme.uiFont
+                    font.pixelSize: 11
+                    color: home.theme.muted
+                  }
+                }
+                Column {
+                  anchors.verticalCenter: parent.verticalCenter
+                  width: parent.width - 72
+                  spacing: 4
+                  Text {
+                    width: parent.width
+                    textFormat: Text.PlainText
+                    text: upCard.modelData.title
+                    elide: Text.ElideRight
+                    maximumLineCount: 2
+                    wrapMode: Text.Wrap
+                    font.family: home.theme.uiFont
+                    font.pixelSize: 15
+                    font.weight: Font.DemiBold
+                    color: home.theme.text
+                  }
+                  Text {
+                    width: parent.width
+                    textFormat: Text.PlainText
+                    text: upCard.modelData.when + "  \u00b7  " + Qt.formatDate(upCard.modelData.date, "ddd d MMM")
+                    elide: Text.ElideRight
+                    font.family: home.theme.uiFont
+                    font.pixelSize: 12
+                    color: home.theme.muted
+                  }
+                }
+              }
+            }
+          }
+        }
+        // Nothing coming up: where to put it.
+        Rectangle {
+          objectName: "homeComingUpEmpty"
+          visible: home.upcoming.length === 0
+          width: parent.width
+          height: 54
+          radius: 14
+          color: emptyHover.hovered ? home.theme.hover : "transparent"
+          border.width: 1
+          border.color: home.theme.line
+          HoverHandler { id: emptyHover; cursorShape: Qt.PointingHandCursor }
+          TapHandler { onTapped: home.view.openCalendar("", false) }
+          Text {
+            anchors.left: parent.left
+            anchors.leftMargin: 18
+            anchors.right: parent.right
+            anchors.rightMargin: 18
+            anchors.verticalCenter: parent.verticalCenter
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+            text: "No exams, interviews or deadlines coming up. Put them on the calendar (Ctrl+Shift+C) and they count down here."
+            font.family: home.theme.uiFont
+            font.pixelSize: 13
+            color: home.theme.muted
+          }
+        }
+      }
+
       // ---- your topics ----------------------------------------------------------------------
       Column {
         width: parent.width
@@ -393,6 +522,58 @@ Item {
               }
             }
           }
+
+          // One click: a course's hub with its pages, or the job tracker.
+          Repeater {
+            model: [
+              { id: "course", icon: "\ud83c\udf93", title: "New course", line: "A hub with inbox, notes, glossary, flashcards" },
+              { id: "jobs", icon: "\ud83d\udcbc", title: home.view && home.view.jobTrackerId() ? "Job tracker" : "New job tracker", line: "Your applications on a board, Applied to Offer" }
+            ]
+            Rectangle {
+              id: kit
+              required property var modelData
+              objectName: "homeKit_" + modelData.id
+              width: grid.cardW
+              height: 176
+              radius: 14
+              color: kitHover.hovered ? home.theme.hover : "transparent"
+              border.width: 2
+              border.color: kitHover.hovered ? home.theme.accent : home.theme.line
+              Behavior on color { ColorAnimation { duration: 120 } }
+              HoverHandler { id: kitHover; cursorShape: Qt.PointingHandCursor }
+              TapHandler { onTapped: kit.modelData.id === "course" ? home.askCourse() : home.view.openJobTracker() }
+              Column {
+                anchors.centerIn: parent
+                width: parent.width - 32
+                spacing: 8
+                Text {
+                  anchors.horizontalCenter: parent.horizontalCenter
+                  textFormat: Text.PlainText
+                  text: kit.modelData.icon
+                  font.pixelSize: 30
+                }
+                Text {
+                  anchors.horizontalCenter: parent.horizontalCenter
+                  textFormat: Text.PlainText
+                  text: kit.modelData.title
+                  font.family: home.theme.uiFont
+                  font.pixelSize: 15
+                  font.weight: Font.DemiBold
+                  color: home.theme.text
+                }
+                Text {
+                  width: parent.width
+                  horizontalAlignment: Text.AlignHCenter
+                  wrapMode: Text.Wrap
+                  textFormat: Text.PlainText
+                  text: kit.modelData.line
+                  font.family: home.theme.uiFont
+                  font.pixelSize: 11
+                  color: home.theme.muted
+                }
+              }
+            }
+          }
         }
       }
 
@@ -475,6 +656,54 @@ Item {
             }
           }
         }
+      }
+    }
+  }
+
+  // A new course: its name first.
+  function askCourse() {
+    courseName.text = ""
+    coursePop.x = (home.width - coursePop.width) / 2
+    coursePop.y = 120
+    coursePop.open()
+    courseName.focusField()
+  }
+  Pop {
+    id: coursePop
+    objectName: "coursePop"
+    theme: home.theme
+    width: Math.min(460, home.width - 40)
+    padding: 16
+    modal: true
+    contentItem: Column {
+      spacing: 12
+      Text {
+        textFormat: Text.PlainText
+        text: "\ud83c\udf93  A new course"
+        font.family: home.theme.uiFont
+        font.pixelSize: 15
+        font.weight: Font.DemiBold
+        color: home.theme.text
+      }
+      Field {
+        id: courseName
+        theme: home.theme
+        width: parent.width
+        height: 40
+        fontSize: 15
+        maximumLength: 80
+        placeholder: "Its name: CompTIA CySA+, BTL1, First aid\u2026"
+        onAccepted: { if (courseName.text.trim()) { coursePop.close(); home.view.newCourse(courseName.text) } }
+        onEscaped: coursePop.close()
+      }
+      Text {
+        width: parent.width
+        wrapMode: Text.Wrap
+        textFormat: Text.PlainText
+        text: "Makes \u201c<name> Hub\u201d at the top of Pages, with a Course Inbox, Study Notes, a Glossary and Flashcards inside it."
+        font.family: home.theme.uiFont
+        font.pixelSize: 12
+        color: home.theme.muted
       }
     }
   }

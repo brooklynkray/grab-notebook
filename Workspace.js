@@ -597,6 +597,9 @@ function entry(raw) {
     checks: e.checks && typeof e.checks === "object" ? cleanChecks(e.checks) : null,
     // Put away in the archive (with the pages in it).
     archived: e.archived === true,
+    // Private: behind your PIN in the window, never read by agents or
+    // commands (with the pages in it).
+    private: e.private === true,
     // A template (with the pages in it), and the template new pages inside
     // this one start from.
     template: e.template === true,
@@ -1069,6 +1072,7 @@ function indexJson(index) {
     if (e.project) out.project = e.project
     if (e.checks) out.checks = e.checks
     if (e.archived) out.archived = true
+    if (e.private) out.private = true
     if (e.template) out.template = true
     if (e.description) out.description = e.description
     if (e.synced) out.synced = true
@@ -1631,6 +1635,34 @@ function archived(index) {
     var e = index.pages[id]
     return e.archived && !inTrash(index, id) && !(e.parent && inArchive(index, e.parent))
   }).sort(function(a, b) { return index.pages[a].modified < index.pages[b].modified ? 1 : -1 })
+}
+
+// ---- private pages ---------------------------------------------------------------------------
+
+// Private (or inside a page that is)?
+function isPrivate(index, id) {
+  var seen = {}
+  var p = id
+  while (p && index.pages[p] && !seen[p]) {
+    if (index.pages[p].private) return true
+    seen[p] = true
+    p = index.pages[p].parent
+  }
+  return false
+}
+
+// The index without the private pages (and the pages in them): what
+// agents and commands see.
+function withoutPrivate(index) {
+  var pages = {}
+  var any = false
+  for (var id in index.pages) { if (isPrivate(index, id)) any = true; else pages[id] = index.pages[id] }
+  if (!any) return index
+  var out = {}
+  for (var k in index) out[k] = index[k]
+  out.pages = pages
+  out.top = (index.top || []).filter(function(t) { return !!pages[t] })
+  return out
 }
 
 // ---- templates -------------------------------------------------------------------------------

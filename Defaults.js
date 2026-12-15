@@ -39,6 +39,11 @@ var DEFAULTS = {
   // How fast a page scrolls with a trackpad or a wheel: slower, normal, faster
   // (a trackpad's quicker strokes go further, as on a MacBook, whichever).
   scrollSpeed: "normal",
+  // Read aloud: the voice (one of Piper's, "" the default) and how fast.
+  readVoice: "",
+  readSpeed: "normal",
+  // Private pages' PIN, as Private.js keeps it ("salt:hash"; "" none yet).
+  privatePin: "",
   // Draw a line through checked items, like crossing them off.
   strikeDone: true,
   // Where the last session left off, so the notebook opens there again.
@@ -152,6 +157,9 @@ var SCHEMA = {
     sounds: "bool",
     reduceMotion: "bool",
     scrollSpeed: "string",
+    readVoice: "string",
+    readSpeed: "string",
+    privatePin: "string",
     strikeDone: "bool",
     clock: "string",
     reminderWords: "bool",
@@ -210,6 +218,7 @@ var SCHEMA = {
     peopleLayout: ["list", "cards"],
     peopleGroup: ["letter", "company"],
     scrollSpeed: ["slower", "normal", "faster"],
+    readSpeed: ["slower", "normal", "faster"],
     backupEvery: ["off", "daily", "weekly"],
     backupKeep: [3, 5, 10, 20, 50]
   },

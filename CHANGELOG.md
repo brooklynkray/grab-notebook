@@ -4,6 +4,32 @@ Every notable change to Grab Notebook is listed here, newest first. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version
 numbers follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 - 2026-12-15
+
+### Added
+
+- **One-click asks in Ctrl+J**: Organise, Mind map, Diagram, Glossary,
+  Flashcards, Key points and Explain simply.
+- **Quiz me** (Ctrl+Shift+Q, a page's ⋯ menu): flashcards from a page and the
+  pages inside it (toggles and glossary tables), with the ones you miss coming
+  back first (`Pages/quiz.json`).
+- **Read aloud** (Ctrl+Shift+L, the speaker at the top of a page): offline,
+  with Piper's voices (Settings → Audio → Read aloud) or espeak-ng.
+- **Talk it in** (Ctrl+Shift+T): dictate, and your agent organises what you
+  said into notes.
+- **Home**: *Coming up* counts down to exams, interviews and deadlines; *New
+  course* makes a course's hub with its inbox, notes, glossary and
+  flashcards; *Job tracker* puts your applications on a board.
+- **Private pages** (a page's ⋯ menu): behind a PIN in the window, and never
+  listed, found or read by agents and commands, nor put in the Markdown copy.
+
+### Changed
+
+- Grab Notebook is its own project now: plugin id `brooklynkray.grab-notebook`,
+  `omarchy-shell grab-notebook`, `grab-notebook://` links and
+  `~/Documents/Grab Notebook`. Notes, links, backups and commands from before
+  keep working.
+
 ## 1.1.2 - 2026-10-09
 
 ### Changed

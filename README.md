@@ -74,6 +74,37 @@ shelf.
 * **Plain files.** Every notebook is a folder of JSON files in
   `~/Documents/Grab Notebook`, pictures beside them; export any notebook as Markdown.
 
+## Made for studying
+
+Grab Notebook is built around how I study for courses like CEH and BTL1:
+
+* **One-click asks.** Ctrl+J has buttons for what you ask most: 🧹
+  Organise a brain dump, 🧠 Mind map, 📊 Diagram, 📖 Glossary, ❓
+  Flashcards, ⭐ Key points and 💡 Explain simply. One click, worded so the
+  result is good every time.
+* **Quiz me (Ctrl+Shift+Q).** Flashcards from a page and every page inside
+  it: toggles (the question on the line, the answer folded inside) and
+  glossary tables. Space shows the answer, 1 or 2 says if you got it. Missed
+  cards come back later in the round and first next time (a Leitner box
+  each, kept in `Pages/quiz.json`), so a course's hub quizzes the whole
+  course and the weak spots come up most.
+* **Read aloud (Ctrl+Shift+L).** The words you selected, or the page, read
+  out offline in a natural Piper voice (or espeak-ng). Pick the voice and
+  speed in Settings, Audio. In a quiz, R reads the card.
+* **Talk it in (Ctrl+Shift+T).** Say what's on your mind; when you stop,
+  it's written on its own line and your agent organises it into notes there.
+* **New course.** On Home: a hub named after the course with a Course Inbox,
+  Study Notes, a Glossary and Flashcards inside it.
+* **Coming up.** Home counts down the days to your next exams, courses,
+  interviews and deadlines from the calendar, and your projects' due dates.
+* **Job tracker.** On Home: a board of your applications, To apply, Applied,
+  Interview, Offer, built from the pages in your jobs topic.
+* **Private pages.** A page's ⋯ menu, *Private (PIN)*: the page and the
+  pages inside it are hidden behind a PIN in the window (locked again after
+  10 minutes or when the window closes), and agents and commands never list,
+  find or read them, nor does the Markdown copy. A screen, not a safe: the
+  files on disk are plain like every page's.
+
 ## Brain dump, then Ctrl+J
 
 The way I use Grab Notebook most: **write first, organise later.** In a

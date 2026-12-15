@@ -286,8 +286,10 @@ QtObject {
 
   function live(id) {
     var ix = workspace.index
-    return Workspace.isUuid(id) && !!ix.pages[id] && !Workspace.inTrash(ix, id)
+    return Workspace.isUuid(id) && !!ix.pages[id] && !Workspace.inTrash(ix, id) && !Workspace.isPrivate(ix, id)
   }
+  // The pages as agents and commands see them: not the private ones.
+  function shownIndex() { return Workspace.withoutPrivate(workspace.index) }
 
   function where(id) {
     var d = Workspace.describe(workspace.index, id)
@@ -491,7 +493,7 @@ QtObject {
   function list() {
     var not = unready()
     if (not) return fail(not)
-    return answer(Workspace.allPages(workspace.index))
+    return answer(Workspace.allPages(shownIndex()))
   }
 
   function find(words) {
@@ -499,7 +501,7 @@ QtObject {
     if (not) return fail(not)
     var query = String(words || "")
     if (Workspace.terms(query).length === 0) return fail("find needs words to look for")
-    var ix = workspace.index
+    var ix = shownIndex()
     var found = []
     for (var id in ix.pages) {
       if (Workspace.inTrash(ix, id) || Workspace.inTemplates(ix, id)) continue
@@ -522,7 +524,7 @@ QtObject {
   function projects() {
     var not = unready()
     if (not) return fail(not)
-    return answer(Workspace.projectList(workspace.index, new Date()).map(function(p) {
+    return answer(Workspace.projectList(shownIndex(), new Date()).map(function(p) {
       return { id: p.id, title: p.title || "Untitled", status: p.status, due: p.due, progress: p.progress.done + "/" + p.progress.total, overdue: p.overdue, path: where(p.id) }
     }))
   }
@@ -571,7 +573,7 @@ QtObject {
     if (k === "all") k = ""
     if (k === "people") k = "person"
     if (k && !Collection.isKind(k)) return fail("a kind is one of " + Collection.KINDS.map(function(x) { return x.id }).join(", ") + ", or \"\" for all")
-    return answer(Collection.filter(Workspace.collected(workspace.index), k, words).slice(0, 500).map(function(r) {
+    return answer(Collection.filter(Workspace.collected(shownIndex()), k, words).slice(0, 500).map(function(r) {
       var o = { kind: r.kind, title: r.title, page: r.page, pageTitle: r.pageTitle, block: r.block }
       var d = Collection.detail(r)
       if (d) o.detail = d
@@ -656,7 +658,7 @@ QtObject {
     var not = unready()
     if (not) return fail(not)
     var colors = workspace.index.tagColors || {}
-    return answer(Workspace.tagList(workspace.index).map(function(t) {
+    return answer(Workspace.tagList(shownIndex()).map(function(t) {
       var c = Workspace.tagColorOf(colors, t.name)
       var o = { tag: t.label, name: t.name, pages: t.pages, blocks: t.blocks, color: c.color }
       if (c.from && c.from !== t.name) o.colorFrom = "#" + c.from
@@ -685,7 +687,7 @@ QtObject {
     if (!name) return fail("give a tag: tagged \"#idea\" (or tags, for every tag)")
     writeOpen()
     var out = []
-    var ids = Workspace.pagesTagged(workspace.index, name)
+    var ids = Workspace.pagesTagged(shownIndex(), name)
     var pages = ids.map(function(id) { return workspace.readPageNow(id) })
     if (stillReading(ids)) return fail("reading pages first: run the same command again in a moment")
     ids.forEach(function(id, i) {
@@ -782,7 +784,7 @@ QtObject {
         end: o.allDay ? Calendar.dayIso(new Date(o.end.getTime() - 86400000)) : Calendar.timeIso(o.end),
         allDay: o.allDay, place: o.place, repeats: o.repeats, notes: o.page || "" }
     })
-    var dated = Workspace.datedNotes(workspace.index, a, b).map(function(d) {
+    var dated = Workspace.datedNotes(shownIndex(), a, b).map(function(d) {
       return { kind: d.kind, page: d.page, title: d.title, text: d.text, at: Dates.iso(d.at, d.time) }
     })
     return answer({ events: list, notes: dated })
@@ -1048,7 +1050,7 @@ QtObject {
   function trashed() {
     var not = unready()
     if (not) return fail(not)
-    var ix = workspace.index
+    var ix = shownIndex()
     return answer(Workspace.trashed(ix).map(function(id) {
       return { id: id, title: ix.pages[id].title || "Untitled", in: ix.pages[id].parent || "", trashed: ix.pages[id].modified }
     }))
@@ -1629,7 +1631,7 @@ QtObject {
   // ---- settings ----
 
   // Every setting there is to change (with `set`): [{ key, value, kind, choices, range }].
-  readonly property var internalSettings: ["profiles", "profile", "folder", "lastNotebook", "lastPage", "inbox", "recentColors", "space"]
+  readonly property var internalSettings: ["profiles", "profile", "folder", "lastNotebook", "lastPage", "inbox", "recentColors", "space", "privatePin"]
   function preferences() {
     var s = settings || {}
     return answer(Object.keys(Defaults.DEFAULTS).filter(function(k) { return internalSettings.indexOf(k) < 0 }).map(function(k) {
