@@ -407,7 +407,7 @@ function desktopEntry(pluginDir) {
     + "Icon=" + dir.replace(/\\/g, "\\\\") + "/icon.svg\n"
     + "Terminal=false\n"
     + "Categories=Office;\n"
-    + "Keywords=notes;notebook;journal;diary;paper;writing;sketch;\n"
+    + "Keywords=notes;notebooks;journal;diary;paper;writing;sketch;\n"
     + "StartupNotify=false\n"
 }
 

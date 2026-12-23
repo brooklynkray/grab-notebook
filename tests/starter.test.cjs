@@ -20,6 +20,8 @@ const made = plain(S.build(now, { folder: "~/Documents/Grab Notebook" }));
 const byTitle = (t) => made.pages.find((m) => m.page.title === t);
 
 check("StarterContent.js is made from starter/", () => {
+  // the tool that makes it is not part of the published plugin
+  if (!require("node:fs").existsSync("dev/starter")) return;
   execFileSync(process.execPath, ["dev/starter", "--check"], { stdio: "pipe" });
 });
 
