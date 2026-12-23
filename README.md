@@ -657,8 +657,8 @@ updated), so all of a new version runs. Grab Notebook never installs
 anything itself. *Release notes* in About shows what's in the version you
 have, from `CHANGELOG.md`.
 
-At the foot of the sidebar (and the shelf's corner) is *Follow me on X
-@devsec_ai*: a click opens the profile in your browser.
+At the foot of the sidebar (and the shelf's corner) is *Follow me on
+GitHub*: a click opens the profile in your browser.
 
 ## Settings
 

@@ -602,7 +602,7 @@ The first version.
   shows what changes and asks first (Grab Notebook never installs anything
   itself); *Release notes* for the version you have, from `CHANGELOG.md`;
   `appVersion`, `checkUpdate` and `releaseNotes` for agents.
-- **Follow me on X** (@devsec_ai) at the foot of Pages' sidebar, in the
+- **Follow me on GitHub** at the foot of Pages' sidebar, in the
   shelf's corner and in Settings → About.
 - **Profiles**: notes kept apart (personal, work, the demo...), each a
   folder of its own with its notebooks, Pages, calendar, People, templates

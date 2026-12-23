@@ -3064,7 +3064,7 @@ var SECTIONS = [
      ],
      [
       "Settings → About → Contact",
-      "Follow me on GitHub (brooklynkray), Based on Grab Notebook, Project page",
+      "Follow me on GitHub (brooklynkray), Project page",
       ""
      ],
      [
